@@ -392,7 +392,7 @@
 
     <!-- Game Over / Victory -->
     <div id="end-card" class="game-card" style="display: none;">
-      <h2 id="end-header" tabindex="-1">Round Result</h2>
+      <h2 id="end-header">Round Result</h2>
       <div id="catchphrase-container"></div>
       <p id="end-text" style="margin-bottom: 20px; font-size: 1.1rem;"></p>
       <div class="end-actions" style="display: flex; gap: 12px; flex-wrap: wrap;">
@@ -756,6 +756,7 @@ const VALID_WORDS = {
     let guessesUsed = 0;
     let lastWordByGrade = {};
     let lastFeedbackSentence = "";
+    let roundOver = false;
 
     let lifelines = { reveal: true, category: true };
     let lifelinesUsedThisRound = 0;
@@ -790,6 +791,7 @@ const VALID_WORDS = {
 
     const endCard = document.getElementById('end-card');
     const endHeader = document.getElementById('end-header');
+    const submitGuessBtn = document.getElementById('submit-guess-btn');
     const catchphraseContainer = document.getElementById('catchphrase-container');
     const endText = document.getElementById('end-text');
     const playAgainBtn = document.getElementById('play-again-btn');
@@ -855,6 +857,9 @@ const VALID_WORDS = {
       categoryRevealed = false;
       lastFeedbackSentence = "";
       sessionStartTime = Date.now();
+      roundOver = false;
+      guessInput.readOnly = false;
+      submitGuessBtn.removeAttribute('aria-disabled');
 
       setLifelineUsed(btnReveal, false);
       setLifelineUsed(btnCategory, false);
@@ -976,6 +981,10 @@ const VALID_WORDS = {
 
     guessForm.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (roundOver) {
+        announce('This word is done. Your next choices are after the guess history.');
+        return;
+      }
       const raw = normalizeWord(guessInput.value);
       const len = currentWordEntry.word.length;
 
@@ -1008,19 +1017,23 @@ const VALID_WORDS = {
 
       const sentence = buildFeedbackSentence(raw, statuses);
       lastFeedbackSentence = 'Guess ' + guessesUsed + ' of ' + maxGuesses + '. ' + sentence;
-      announce(lastFeedbackSentence);
 
       const won = statuses.every(s => s === 'correct');
 
       guessInput.value = '';
       updateCharCounter();
 
-      if (won) {
-        setTimeout(() => handleVictory(), 700);
-      } else if (guessesUsed >= maxGuesses) {
-        setTimeout(() => handleGameOver(), 700);
+      if (won || guessesUsed >= maxGuesses) {
+        // The round is over: lock the form now so a second guess can't slip in,
+        // and let endRound give one announcement with the result.
+        roundOver = true;
+        guessInput.readOnly = true;
+        submitGuessBtn.setAttribute('aria-disabled', 'true');
+        setTimeout(() => endRound(won), 700);
+      } else {
+        announce(lastFeedbackSentence);
       }
-      // Otherwise focus stays where it is, in the guess field or on Submit Guess.
+      // Focus stays where it is, in the guess field or on Submit Guess.
     });
 
     // Lifelines (one-time use each, reset every round)
@@ -1157,8 +1170,8 @@ const VALID_WORDS = {
           '<button type="button" class="btn btn-secondary" id="res-skip-btn">Skip</button></div>';
         document.body.appendChild(d);
         document.getElementById('res-skip-btn').addEventListener('click', () => d.close());
-        // When the pop-up closes, focus goes to the round result heading behind it.
-        d.addEventListener('close', () => { setTimeout(() => endHeader.focus(), 60); });
+        // When the pop-up closes, focus goes back to the button that opened it.
+        d.addEventListener('close', () => { setTimeout(() => reopenResultsBtn.focus(), 60); });
       }
       document.getElementById('results-heading').textContent = 'Word Guess Results';
       document.getElementById('results-sub').textContent = 'Your results for every word this visit';
@@ -1189,7 +1202,8 @@ const VALID_WORDS = {
       recordSession(won ? 'win' : 'loss');
       if (won) sfxWin(); else sfxLoss();
 
-      guessSection.style.display = 'none';
+      // The guess form and history stay on screen so focus stays where it is.
+      // The result card appears after the guess history.
       lifelineSection.style.display = 'none';
       lifelineOutput.classList.remove('active');
       endCard.style.display = 'block';
@@ -1211,11 +1225,13 @@ const VALID_WORDS = {
         guesses: guessesUsed, max: maxGuesses,
         lifelines: lifelinesUsedThisRound, seconds: roundSeconds()
       });
-      // The guess screen is gone, so focus moves to the round result heading.
-      setTimeout(() => endHeader.focus(), 60);
+      // Focus does not move. One announcement gives the result and says where to go next.
+      const result = won
+        ? 'You solved it. The word was ' + word + ', from the ' + cat + ' category, in ' + guessesUsed + ' of ' + maxGuesses + ' tries.'
+        : lastFeedbackSentence + ' Good effort. The word was ' + word + ', from the ' + cat + ' category.';
+      lastFeedbackSentence = result;
+      announce(result + ' Your next choices are after the guess history.');
     }
-    function handleVictory() { endRound(true); }
-    function handleGameOver() { endRound(false); }
 
     playAgainBtn.addEventListener('click', () => {
       startRound();
