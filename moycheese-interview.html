@@ -23,7 +23,7 @@ h2{margin-top:2rem;}
   padding:.7rem .85rem;font-family:var(--font);font-size:1rem;
 }
 .field textarea{min-height:16rem;}
-#code-form{max-width:22rem;margin-bottom:1.5rem;}
+#code-form,#offer-form{max-width:22rem;margin-bottom:1.5rem;}
 .details{list-style:none;padding:0;margin:0 0 1rem;}
 .details li{padding:.3rem 0;}
 .step{margin-bottom:1.75rem;}
@@ -55,7 +55,9 @@ h2{margin-top:2rem;}
       </div>
       <button type="submit" class="btn primary">Open My Invitation</button>
     </form>
-    <p>No code yet? <a href="form-moycheese-application.html">Fill out the MoyCheese Crew Member Application</a> to get one.</p>
+    <p>No interview code yet? <a href="form-moycheese-application.html">Fill out the MoyCheese Crew Member Application</a> to get one.</p>
+    <p>Already heard back from the manager?</p>
+    <button type="button" class="btn to-offer-code">Enter My Offer Code</button>
   </div>
 
   <!-- ============ 2. THE INVITATION ============ -->
@@ -83,12 +85,29 @@ h2{margin-top:2rem;}
       </div>
     </div>
     <div class="step">
-      <p>After you send your answers, come back to this page.</p>
-      <button type="button" class="btn" id="sent-btn">I Sent My Answers</button>
+      <p>After you send your answers, wait for the manager's reply. It will have an offer code. You can come back to this page any day to enter it.</p>
+      <button type="button" class="btn to-offer-code">Enter My Offer Code</button>
     </div>
   </div>
 
-  <!-- ============ 3. THE JOB OFFER ============ -->
+  <!-- ============ 3. THE OFFER CODE, FROM THE MANAGER'S REPLY ============ -->
+  <div id="reply-section" hidden>
+    <p class="eyebrow">MoyCheese</p>
+    <h1 id="reply-title" tabindex="-1">Enter Your Offer Code</h1>
+    <p>Your offer code is in the email from the manager.</p>
+    <form id="offer-form" novalidate>
+      <div class="field" id="offer-field">
+        <label for="offer-input">Offer code <span class="req-text">(required)</span></label>
+        <input type="text" id="offer-input" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" aria-required="true">
+        <p class="field-error" id="offer-error" hidden></p>
+      </div>
+      <button type="submit" class="btn primary">Open My Job Offer</button>
+    </form>
+    <p>Not interviewed yet?</p>
+    <button type="button" class="btn" id="to-interview-code">Enter My Interview Code</button>
+  </div>
+
+  <!-- ============ 4. THE JOB OFFER ============ -->
   <div id="offer-section" hidden>
     <p class="eyebrow">MoyCheese</p>
     <h1 id="offer-title" tabindex="-1">You Got the Job!</h1>
@@ -109,9 +128,10 @@ h2{margin-top:2rem;}
 'use strict';
 // The interview happens in the student's own email app. This page writes the email, and never sees,
 // saves, or sends an answer. Moy's design, December 2026: written answers only, sent to the student's TVI.
+// The TVI replies as the manager with an offer code, and that code opens the job offer here.
 // No audio, no scoring, no tips.
 
-// The same five storybook applicants as form-moycheese-application.html. Keep names, codes, and details matching.
+// The same five storybook applicants as form-moycheese-application.html. Keep names, interview codes, and details matching.
 var APPLICANTS = [
   { code:'CREW 47', name:'Tom Sawyer', role:'Cashier', start:'June 7, 2027',
     shifts:'Monday evening, Wednesday evening, Friday evening, Saturday morning, and Saturday afternoon',
@@ -135,6 +155,10 @@ var APPLICANTS = [
     why:'You are curious about how a restaurant works, and you stay calm when things get busy.' }
 ];
 
+// Any of these opens the job offer. Moy chose them, December 2026. The For Teachers page lists them too
+// (in tools/build.py), so change both places together.
+var OFFER_CODES = ['MoyCheese 2027', 'Hired 2027', 'Welcome 2027'];
+
 // To change the interview, edit this list. The numbering follows along.
 var QUESTIONS = [
   'Tell me about yourself.',
@@ -147,7 +171,7 @@ var QUESTIONS = [
 ];
 
 var OPEN_KEY = 'sp_moycheese_interview_open';
-var applicant = null, openedAt = 0;
+var applicant = null;
 function $(id) { return document.getElementById(id); }
 
 // ── The email: plain text, one question at a time, with room to answer under each ──
@@ -160,9 +184,9 @@ function emailBody(a) {
   return lines.join('\r\n').replace(/\s+$/, '') + ' ';
 }
 
-// ── Moving between the three steps. The page itself changes, so focus moves to the new heading. ──
+// ── Moving between the steps. The page itself changes, so focus moves to the new heading. ──
 function show(section, title, pageTitle) {
-  ['code-section', 'invite-section', 'offer-section'].forEach(function (id) { $(id).hidden = id !== section; });
+  ['code-section', 'invite-section', 'reply-section', 'offer-section'].forEach(function (id) { $(id).hidden = id !== section; });
   document.title = pageTitle + ' on ScreenPath';
   window.scrollTo(0, 0);
   $(title).focus();
@@ -180,9 +204,22 @@ function clean(s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '
 function findApplicant(typed) {
   return APPLICANTS.filter(function (a) { return clean(a.code) === clean(typed); })[0] || null;
 }
+function isOfferCode(typed) { return OFFER_CODES.some(function (c) { return clean(c) === clean(typed); }); }
+
+// The offer codes are the same for everyone, so the applicant comes from the interview code saved on this device.
+// This is the same saved code that My Progress shows and clears.
+var CODE_KEY = 'sp_moycheese_interview_code';
+function savedApplicant() {
+  try { return findApplicant((JSON.parse(localStorage.getItem(CODE_KEY)) || {}).code); } catch (e) { return null; }
+}
+function saveApplicant(a) {
+  var now = savedApplicant();
+  if (now && now.code === a.code) return;
+  try { localStorage.setItem(CODE_KEY, JSON.stringify({ code: a.code, date: new Date().toISOString() })); } catch (e) {}
+}
 
 function openInvitation(a) {
-  applicant = a; openedAt = Date.now(); remember(a.code);
+  applicant = a; remember(a.code); saveApplicant(a);
   writeMessage($('invite-message'), [
     'Hi ' + a.name.split(' ')[0] + ',',
     'Thank you for applying to MoyCheese. We liked your application, and we would like to interview you for the ' + a.role + ' position.',
@@ -199,22 +236,30 @@ function openInvitation(a) {
   show('invite-section', 'invite-title', 'Your MoyCheese Interview Invitation');
 }
 
-function codeError(message) {
-  var input = $('code-input'), alreadyThere = document.activeElement === input;
-  $('code-error').textContent = message; $('code-error').hidden = !message;
-  $('code-field').classList.toggle('invalid', !!message);
-  if (message) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', 'code-error');
-    // Moving to the field reads the message with it. When focus never left the field, announce it instead, so it is heard once.
-    if (alreadyThere) FL.announce(message); else input.focus(); }
-  else { input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); }
+// ── The two code boxes. A code that does not match leaves the box open for another try. ──
+function codeError(kind, message) {
+  var input = $(kind + '-input'), error = $(kind + '-error'), alreadyThere = document.activeElement === input;
+  error.textContent = message; error.hidden = !message;
+  $(kind + '-field').classList.toggle('invalid', !!message);
+  if (!message) { input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); return; }
+  input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', kind + '-error');
+  // Moving to the field reads the message with it. When focus never left the field, announce it instead, so it is heard once.
+  if (alreadyThere) FL.announce(message); else input.focus();
 }
+function clearBox(kind) { $(kind + '-input').value = ''; codeError(kind, ''); }
 
 $('code-form').addEventListener('submit', function (e) {
   e.preventDefault();
   var typed = $('code-input').value, a = findApplicant(typed);
-  if (a) { codeError(''); openInvitation(a); return; }
-  codeError((clean(typed) ? 'That code does not match. Check it and try again.' : 'Enter your interview code.') +
-    ' You can find your code on the last page of the application or on My Progress.');
+  if (a) { codeError('code', ''); openInvitation(a); return; }
+  codeError('code', (clean(typed) ? 'That code doesn\'t match.' : 'Enter your interview code.') +
+    ' Your interview code is on the last page of the application and on My Progress.');
+});
+$('offer-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var typed = $('offer-input').value;
+  if (isOfferCode(typed)) { codeError('offer', ''); openOffer(savedApplicant()); return; }
+  codeError('offer', (clean(typed) ? 'That code doesn\'t match.' : 'Enter your offer code.') + ' Check your email from the manager.');
 });
 
 // ── Copy, for devices with no email app ──
@@ -229,24 +274,38 @@ $('copy-btn').addEventListener('click', function () {
   else byHand();
 });
 
-// ── The page cannot tell whether an email was sent, so the student says when it was ──
-$('sent-btn').addEventListener('click', function () {
-  var a = applicant;
-  FL.saveSession({ category: 'MoyCheese Interview', attempts: null, elapsedSeconds: Math.round((Date.now() - openedAt) / 1000) });
+// ── The job offer, opened with the code in the TVI's reply. It may be entered on another day.
+//    On another device there is no saved applicant, so the offer leaves out the name, position, and first day. ──
+function openOffer(a) {
   remember('');
+  saveOnce(a);
   writeMessage($('offer-message'), [
-    'Hi ' + a.name.split(' ')[0] + ',',
-    'Thank you for your interview. We would like to offer you the ' + a.role + ' position at MoyCheese. Your first day is ' + a.start + '.',
+    a ? 'Hi ' + a.name.split(' ')[0] + ',' : 'Hi,',
+    'Thank you for your interview. ' + (a ? 'We would like to offer you the ' + a.role + ' position at MoyCheese. Your first day is ' + a.start + '.'
+      : 'We would like to offer you a Crew Member position at MoyCheese.'),
     'Welcome to the team!',
     'The MoyCheese Manager'
   ]);
   show('offer-section', 'offer-title', 'You Got the Job at MoyCheese');
-});
+}
+// Opening the same offer twice in one day is one interview, so My Progress gets one row for it
+function saveOnce(a) {
+  var last = null, who = a ? a.name : '';
+  try { last = JSON.parse(localStorage.getItem('sp_formskills_sessions') || '[]').pop(); } catch (e) {}
+  if (last && last.category === 'MoyCheese Interview' && last.applicant === who && new Date(last.date).toDateString() === new Date().toDateString()) return;
+  FL.saveSession({ category: 'MoyCheese Interview', attempts: null, applicant: who });
+}
 
-$('again-btn').addEventListener('click', function () {
-  applicant = null; $('code-input').value = '';
-  show('code-section', 'code-title', 'MoyCheese Interview');
-});
+function askInterviewCode() { clearBox('code'); show('code-section', 'code-title', 'MoyCheese Interview'); }
+function askOfferCode() { clearBox('offer'); show('reply-section', 'reply-title', 'Enter Your MoyCheese Offer Code'); }
+document.querySelectorAll('.to-offer-code').forEach(function (b) { b.addEventListener('click', askOfferCode); });
+$('to-interview-code').addEventListener('click', askInterviewCode);
+$('again-btn').addEventListener('click', askInterviewCode);
+
+// The link in the manager's reply ends in #offer-code and opens straight to the offer code box
+function openFromLink() { if (location.hash === '#offer-code') askOfferCode(); }
+window.addEventListener('hashchange', openFromLink);
+openFromLink();
 
 // Web email can replace this page. Coming back then reopens the same invitation, so the code is not needed twice.
 (function () {

@@ -390,6 +390,37 @@ tw_css = """
 .faq-answer p:last-child{margin-bottom:0;}
 .after-faq{margin-top:1.5rem;}
 """
+# The reply a TVI sends after a MoyCheese Interview. The offer codes must match OFFER_CODES in moycheese-interview.html.
+mc_reply_html = """<div class="mc-reply"><label for="mc-reply">Reply to copy</label>
+<textarea id="mc-reply" rows="11" readonly>Hi,
+
+Thank you for your interview. We enjoyed reading your answers, and we have good news for you.
+
+Your offer code: MoyCheese 2027
+
+Enter it here to continue:
+https://helloscreenpath.github.io/screenpath/moycheese-interview.html#offer-code
+
+The MoyCheese Manager</textarea>
+<button type="button" class="mc-copy" id="mc-copy">Copy the Reply</button>
+<p id="mc-status" role="status"></p></div>"""
+mc_reply_css = """
+.mc-reply label{display:block;font-weight:700;margin:0 0 .4rem;}
+.mc-reply textarea{display:block;width:100%;max-width:36rem;margin-bottom:1.1rem;padding:.7rem .85rem;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:1rem;}
+.mc-reply textarea:focus-visible{outline:3px solid var(--green);outline-offset:3px;}
+.mc-copy{background:var(--green);color:#000;border:none;border-radius:100px;padding:.75rem 1.5rem;font-family:var(--font);font-size:1rem;font-weight:700;cursor:pointer;}
+.mc-reply p{margin:.75rem 0 0;}
+"""
+mc_reply_js = """
+(function(){
+var box=document.getElementById('mc-reply'),status=document.getElementById('mc-status');
+function done(){status.textContent='';setTimeout(function(){status.textContent='Reply copied.';},100);}
+function byHand(){box.focus();box.select();}
+document.getElementById('mc-copy').addEventListener('click',function(){
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(box.value).then(done,byHand);else byHand();
+});
+})();
+"""
 FAQ = [
  ("Which screen readers and devices work with it?",
   ["ScreenPath runs in any current web browser, so it works with screen readers on computers, tablets, and phones, and nothing needs to be installed. It has been tested with JAWS and NVDA on Windows and VoiceOver on Mac and iPhone.",
@@ -407,11 +438,15 @@ FAQ = [
  ("What are the MoyCheese interview codes?",
   ["When a student submits the MoyCheese Crew Member Application, the confirmation page gives an interview code. The code opens the MoyCheese Interview, the next activity in Form Lab, and it is saved on the student's My Progress page.",
    "Each practice run uses one of five storybook applicants, and each applicant has a code: Tom Sawyer is CREW 47, Jo March is GRILL 82, Anne Shirley is FRIES 36, Huck Finn is MELT 59, and Alice Carroll is SHAKE 21. The interview accepts any of the five, so you can give a student a code if they lose theirs."]),
+ ("How do I reply to a MoyCheese Interview?",
+  ["Students answer the MoyCheese Interview in an email to you. Reply as the manager with an offer code. The student enters it on the MoyCheese Interview page to open their job offer.",
+   "Any of these offer codes works for any applicant: MoyCheese 2027, Hired 2027, or Welcome 2027. Here is a reply you can copy.",
+   mc_reply_html]),
  ("What if a student is still learning the basics?",
   ["ScreenPath builds speed, confidence, and independence on top of skills a student already has, so it works best once the foundation is in place.",
    "A structured teaching packet is in development, with lessons, practice exercises, and instructional videos that take a student from no screen reader experience to ready for ScreenPath. To hear when it is available, email <a href=\"mailto:helloscreenpath@gmail.com\">helloscreenpath@gmail.com</a>."]),
 ]
-faq_html=''.join(f'<details class="faq"><summary>{q}</summary><div class="faq-answer">'+''.join(f'<p>{p}</p>' for p in ans)+'</div></details>\n' for q,ans in FAQ)
+faq_html=''.join(f'<details class="faq"><summary>{q}</summary><div class="faq-answer">'+''.join(p if p.startswith('<div') else f'<p>{p}</p>' for p in ans)+'</div></details>\n' for q,ans in FAQ)
 tw_body = hero('For Teachers','Bring ScreenPath into your classroom.',
   ['ScreenPath is free and needs no account. It is made for learners who already know the basics and want to become more independent.']) + f"""<div class="main-wrap"><div class="guide">
 
@@ -443,7 +478,7 @@ tw_body = hero('For Teachers','Bring ScreenPath into your classroom.',
 <p class="after-faq">Have a question that is not here, or something not working the way you expect? <a href="feedback.html">Send feedback</a> and I will get back to you.</p>
 
 </div></div>"""
-page('teachers.html','For Teachers on ScreenPath','teachers.html',tw_body,tw_css)
+page('teachers.html','For Teachers on ScreenPath','teachers.html',tw_body,tw_css+mc_reply_css,mc_reply_js)
 
 
 # ---------------- ABOUT ----------------
