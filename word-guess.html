@@ -18,9 +18,6 @@
       --red-dim: #2e0d0d;
       --amber: #39d98a;
       --amber-dim: #0d2e1c;
-      --blue: #4da6ff;
-      --blue-dim: #0d2438;
-      --gold: #ffd700;
       --radius: 12px;
       --font: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
@@ -59,7 +56,8 @@
     }
     .skip-link:focus { top: 10px; }
 
-    a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 3px; }
+    /* One thick focus ring everywhere, the same 3px green ring as the rest of ScreenPath */
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 
     main {
       max-width: 840px;
@@ -149,16 +147,15 @@
       transition: opacity 0.2s ease, transform .15s ease;
       text-decoration: none;
     }
-    button:disabled { opacity: 0.35; cursor: not-allowed; text-decoration: line-through; }
+    button:disabled, button[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
 
     .btn-primary { background: var(--green); color: #000; }
     .btn-primary:hover:not(:disabled) { transform: translateY(-1px); }
     .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
     .btn-secondary:hover:not(:disabled) { background: var(--surface); }
     .btn-amber { background: var(--amber); color: #000; }
-    .btn-gold { background: var(--gold); color: #000; font-weight: 700; }
-    .btn-lifeline { background: var(--blue-dim); color: var(--blue); border: 1px solid var(--blue); }
-    .btn-lifeline:hover:not(:disabled) { background: var(--blue); color: #000; }
+    .btn-lifeline { background: var(--green-dim); color: var(--green); border: 1px solid var(--green); }
+    .btn-lifeline:hover:not([aria-disabled="true"]) { background: var(--green); color: #000; }
 
     /* Grade Grid */
     .grade-grid {
@@ -179,13 +176,12 @@
       text-align: center;
       cursor: pointer;
     }
-    .grade-btn:hover, .grade-btn:focus {
-      border-color: var(--amber);
-      background: var(--amber-dim);
-      outline: none;
+    .grade-btn:hover, .grade-btn:focus-visible {
+      border-color: var(--green);
+      background: var(--green-dim);
     }
     .grade-btn .grade-sub { display: block; font-weight: 400; font-size: .8rem; color: var(--text-muted); margin-top: 4px; }
-    .grade-btn:hover .grade-sub, .grade-btn:focus .grade-sub { color: var(--amber); }
+    .grade-btn:hover .grade-sub, .grade-btn:focus-visible .grade-sub { color: var(--green); }
 
     /* Guess Form */
     .guess-input {
@@ -202,24 +198,24 @@
       text-align: center;
       margin-bottom: 10px;
     }
-    .guess-input:focus { border-color: var(--green); outline: none; }
+    .guess-input:focus { border-color: var(--green); }
     .char-counter { font-size: .85rem; color: var(--text-muted); margin-bottom: 16px; display: block; }
     .guess-hint { font-size: .85rem; color: var(--text-muted); margin-bottom: 10px; }
 
     .helper-box {
       background: var(--surface-2);
-      border-left: 4px solid var(--blue);
+      border-left: 4px solid var(--green);
       border-radius: 0 var(--radius) var(--radius) 0;
       padding: 14px 18px;
       margin-bottom: 16px;
       display: none;
     }
     .helper-box.active { display: block; }
-    .helper-box strong { color: var(--blue); }
+    .helper-box strong { color: var(--green); }
 
     /* Guess History Table */
     .guess-table-wrap { overflow-x: auto; margin-bottom: 8px; }
-    table.guess-table { border-collapse: collapse; width: 100%; min-width: 320px; }
+    table.guess-table { border-collapse: collapse; width: 100%; }
     table.guess-table caption { text-align: left; font-size: .85rem; color: var(--text-muted); margin-bottom: 8px; }
     table.guess-table th, table.guess-table td {
       padding: 10px 6px;
@@ -238,7 +234,7 @@
     td.tile-correct { background: var(--green-dim); color: var(--green); font-weight: 800; font-size: 1.15rem; }
     td.tile-present { background: var(--amber-dim); color: var(--amber); font-weight: 800; font-size: 1.15rem; }
     td.tile-absent { background: var(--surface); color: var(--text-muted); font-weight: 800; font-size: 1.15rem; }
-    .tile-status-text { display: block; font-size: .55rem; text-transform: uppercase; letter-spacing: .03em; font-weight: 600; margin-top: 2px; }
+    .tile-status-text { display: block; font-size: .72rem; font-weight: 600; margin-top: 2px; line-height: 1.2; }
 
     /* Catchphrase / Result Display */
     .catchphrase {
@@ -250,30 +246,39 @@
       text-align: center;
     }
     .catchphrase-win { background: var(--green-dim); color: var(--green); border: 2px solid var(--green); }
-    .catchphrase-loss { background: var(--red-dim); color: var(--red); border: 2px solid var(--red); }
+    .catchphrase-loss { background: var(--surface-2); color: var(--text); border: 2px solid var(--border); }
 
-    /* Landing gate: non-modal entry screen */
+    /* Page heading and labels */
     .eyebrow { font-family: var(--mono); font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--amber); display: block; margin-bottom: .75rem; }
-    #landing-gate h1 { margin: .5rem 0 1.1rem; }
-    .synopsis { font-size: 1.05rem; color: var(--text-muted); max-width: 620px; line-height: 1.75; margin-bottom: 2rem; }
-    .gate-section { margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
-    .skills-summary { color: var(--text-muted); font-size: .98rem; margin-bottom: 1.25rem; }
-    .skills-tags { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem; padding: 0; margin: 0; }
-    .skill-tag { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--green); background: var(--green-dim); border: 1px solid rgba(57,217,138,.3); padding: .4rem .9rem; border-radius: 100px; }
-    .gate { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem 1.75rem 2rem; }
-    .gate .field { margin-bottom: 1.5rem; }
-    .gate .field:last-of-type { margin-bottom: 0; }
-    .gate .field label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: .5rem; color: var(--text); }
-    .gate .field .req { color: var(--amber); font-weight: 400; font-size: .82rem; }
-    .gate select { width: 100%; max-width: 420px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: .75rem .9rem; font-size: 1rem; font-family: var(--font); }
-    .gate select:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
-    .gate-actions { margin-top: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
-    .gate-note { color: var(--text-muted); font-size: .85rem; margin-top: 1rem; }
+    .page-header h1 { margin: .5rem 0 .5rem; }
+    .sound-note { font-size: .9rem; color: var(--text-muted); margin-top: 12px; max-width: 62ch; }
+    .status-bar p { margin: 0; }
+    .lifeline-heading { font-size: 1.1rem; }
+
+    /* Results pop-up at the end of a round: the same look and buttons as the escape room results */
+    .sp-dialog { width: min(640px, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; margin: auto; padding: 1.5rem; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 16px; }
+    .sp-dialog::backdrop { background: rgba(0,0,0,.8); }
+    .sp-dialog h2 { font-size: 1.5rem; margin-bottom: .5rem; }
+    .results-sub { color: var(--text-muted); margin-bottom: 1rem; }
+    .results-rows p { padding: .35rem 0; border-bottom: 1px solid var(--border); }
+    .results-btns { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.25rem; }
 
 
     @media (max-width: 768px) {
       main { padding: 1.25rem; }
       .guess-input { font-size: 1.25rem; letter-spacing: .25em; }
+    }
+    @media (max-width: 600px) {
+      .game-card { padding: 18px; }
+      .settings-row > *, .results-btns > * { flex: 1 1 100%; }
+      .volume-control { justify-content: space-between; }
+      .end-actions > * { flex: 1 1 100%; }
+      table.guess-table th, table.guess-table td { padding: 8px 3px; }
+    }
+    button, .btn, select, input:not([type="range"]) { min-height: 44px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
 
     /* ── Site navigation bar and footer, the same as every other ScreenPath page ── */
@@ -310,52 +315,27 @@
   <nav role="navigation" aria-label="Main navigation"><div class="nav-inner"><a class="sp-wordmark" href="index.html" aria-label="ScreenPath home">Screen<span>Path</span></a><ul class="nav-links"><li><a href="index.html">Activities</a></li><li><a href="progress.html">My Progress</a></li><li><a href="teachers.html">For Teachers</a></li><li><a href="about.html">About</a></li><li><a href="feedback.html">Feedback</a></li></ul><button id="menu-btn" class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open navigation menu">&#9776;</button></div><div class="nav-drawer" id="nav-drawer" hidden><a href="index.html">Activities</a><a href="progress.html">My Progress</a><a href="teachers.html">For Teachers</a><a href="about.html">About</a><a href="feedback.html">Feedback</a></div></nav>
 
   <main id="main-content" tabindex="-1">
-    <div id="landing-gate">
+    <div class="page-header">
       <span class="eyebrow">Arcade</span>
       <h1>Word Guess</h1>
       <p class="focus-label">Focus: Live Regions and Data Tables</p>
-      <p class="synopsis">Guess a hidden word one letter at a time. Pick a grade level, then type your guesses and listen for feedback after each try.</p>
-
-
-      <div class="gate-section" style="border-bottom:none;">
-        <h2 id="gate-heading">Before you start</h2>
-        <div class="gate">
-          <div class="field">
-            <label for="gate-screen-reader">Screen reader <span class="req">(required)</span></label>
-            <select id="gate-screen-reader" required aria-required="true">
-              <option value="">Choose one&hellip;</option>
-              <option value="JAWS">JAWS</option>
-              <option value="NVDA">NVDA</option>
-              <option value="VoiceOver">VoiceOver</option>
-              <option value="Narrator">Narrator</option>
-              <option value="ChromeVox">ChromeVox</option>
-              <option value="TalkBack">TalkBack</option>
-              <option value="Prefer not to say">Prefer not to say</option>
-            </select>
-          </div>
-          <div class="gate-actions">
-            <button type="button" id="gate-continue-btn" class="btn btn-amber" disabled aria-describedby="gate-note">Continue to Word Guess</button>
-            <p class="gate-note" id="gate-note">Choose a screen reader above to continue. You will not be asked again.</p>
-          </div>
-        </div>
-      </div>
     </div>
 
-    <div id="game-content" hidden>
-    <h1 class="game-title">Word Guess</h1>
+    <div id="game-content">
 
     <!-- Game Settings -->
     <div class="game-card">
       <h2 id="settings-header">Game Settings</h2>
       <div class="settings-row">
-        <button id="sfx-toggle" class="btn btn-secondary toggle-btn" role="switch" aria-checked="true">Sound Effects: On</button>
-        <button id="music-toggle" class="btn btn-secondary toggle-btn" role="switch" aria-checked="false">Music: Off</button>
+        <button type="button" id="sfx-toggle" class="btn btn-secondary toggle-btn" role="switch" aria-checked="true">Sound Effects: On</button>
+        <button type="button" id="music-toggle" class="btn btn-secondary toggle-btn" role="switch" aria-checked="false">Music: Off</button>
         <div class="volume-control">
           <label for="music-volume">Music volume</label>
           <input type="range" id="music-volume" min="0" max="100" value="45" aria-valuetext="45 percent">
         </div>
-        <button id="repeat-narration-btn" class="btn btn-secondary" aria-label="Repeat Feedback, hear the most recent guess feedback again">Repeat Feedback</button>
+        <button type="button" id="repeat-narration-btn" class="btn btn-secondary">Repeat Feedback</button>
       </div>
+      <p class="sound-note">With sound effects on, each letter of a guess plays a tone after you submit: a high tone for a letter in the right spot, a middle tone for a letter in the wrong spot, and a low tone for a letter not in the word. Music starts off.</p>
     </div>
 
     <!-- Status Header -->
@@ -363,21 +343,23 @@
       <h2 id="status-header">Current Status</h2>
       <div class="status-bar">
         <div class="status-group">
-          <div class="status-item">Grade: <span id="stat-grade" class="status-val">Not chosen yet</span></div>
-          <div class="status-item">Word Length: <span id="stat-length" class="status-val">Not chosen yet</span></div>
-          <div class="status-item">Guesses: <span id="stat-guesses" class="status-val">0 / 0</span></div>
-          <div class="status-item">Category: <span id="stat-category" class="status-val">Hidden</span></div>
+          <p class="status-item">Grade: <span id="stat-grade" class="status-val">Not yet</span></p>
+          <p class="status-item">Word length: <span id="stat-length" class="status-val">Not yet</span></p>
+          <p class="status-item">Guesses: <span id="stat-guesses" class="status-val">None</span></p>
+          <p class="status-item">Category: <span id="stat-category" class="status-val">Hidden</span></p>
         </div>
       </div>
     </div>
 
     <!-- Lifelines Toolbar -->
     <div id="lifeline-section" style="margin-bottom: 16px; display: none;">
+      <h2 id="lifeline-header" class="lifeline-heading">Lifelines</h2>
+      <p class="guess-hint">Each lifeline works once per word.</p>
       <div class="lifeline-bar">
-        <button id="btn-reveal" class="btn btn-lifeline" aria-label="Lifeline: Reveal a Letter">Reveal a Letter</button>
-        <button id="btn-category" class="btn btn-lifeline" aria-label="Lifeline: Hear the Category">Hear Category</button>
+        <button type="button" id="btn-reveal" class="btn btn-lifeline">Reveal a Letter</button>
+        <button type="button" id="btn-category" class="btn btn-lifeline">Reveal the Category</button>
       </div>
-      <div id="lifeline-output" class="helper-box" aria-live="polite"></div>
+      <div id="lifeline-output" class="helper-box"></div>
     </div>
 
     <!-- Step 1: Grade Selection -->
@@ -393,15 +375,15 @@
       <p id="guess-instructions" class="guess-hint"></p>
 
       <form id="guess-form">
-        <label for="guess-input" class="sr-only">Type your guess</label>
-        <input type="text" id="guess-input" class="guess-input" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="guess-instructions char-counter">
+        <label for="guess-input" class="sr-only">Your guess</label>
+        <input type="text" id="guess-input" class="guess-input" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-describedby="guess-instructions">
         <span id="char-counter" class="char-counter" aria-hidden="true"></span>
         <button type="submit" id="submit-guess-btn" class="btn btn-primary">Submit Guess</button>
       </form>
 
       <div id="guess-history-wrap" class="guess-table-wrap" style="margin-top: 20px;">
         <table id="guess-history-table" class="guess-table">
-          <caption>Guess history: a full written record of every letter you have guessed this round.</caption>
+          <caption>Guess history</caption>
           <thead id="guess-history-head"></thead>
           <tbody id="guess-history-body"></tbody>
         </table>
@@ -413,9 +395,10 @@
       <h2 id="end-header" tabindex="-1">Round Result</h2>
       <div id="catchphrase-container"></div>
       <p id="end-text" style="margin-bottom: 20px; font-size: 1.1rem;"></p>
-      <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-        <button id="play-again-btn" class="btn btn-amber">Play Again (Same Grade)</button>
-        <button id="change-grade-btn" class="btn btn-secondary">Choose a Different Grade</button>
+      <div class="end-actions" style="display: flex; gap: 12px; flex-wrap: wrap;">
+        <button type="button" id="play-again-btn" class="btn btn-amber">Play Again, Same Grade</button>
+        <button type="button" id="change-grade-btn" class="btn btn-secondary">Choose a Different Grade</button>
+        <button type="button" id="reopen-results-btn" class="btn btn-secondary">Show My Results</button>
         <a href="progress.html" class="btn btn-secondary">View My Progress</a>
       </div>
     </div>
@@ -449,7 +432,7 @@
 
     /* ===================================================================
        WORD BANK: organized by grade, each entry has a category used by
-       the "Hear the Category" lifeline. Word length grows with grade
+       the "Reveal the Category" lifeline. Word length grows with grade
        level: 1st=3 letters up through 6th=8 letters.
        =================================================================== */
     const GRADE_WORDS = {
@@ -813,75 +796,31 @@ const VALID_WORDS = {
     const changeGradeBtn = document.getElementById('change-grade-btn');
     const repeatNarrationBtn = document.getElementById('repeat-narration-btn');
 
-    // ── Landing gate: screen reader choice, once per student ──
-    (function () {
-      var gate = document.getElementById('landing-gate');
-      var gameContent = document.getElementById('game-content');
-      var srSelect = document.getElementById('gate-screen-reader');
-      var continueBtn = document.getElementById('gate-continue-btn');
-
-      function checkReady() {
-        continueBtn.disabled = (srSelect.value === '');
-      }
-      srSelect.addEventListener('change', checkReady);
-
-      function revealGameContent(isFirstEntry) {
-        gate.hidden = true;
-        gameContent.hidden = false;
-        if (musicEnabled) startBgMusic();
-        showGradePicker();
-        if (isFirstEntry) {
-          announce('Welcome to Word Guess. Choose a grade level below to begin.');
-        }
-      }
-
-      continueBtn.addEventListener('click', function () {
-        var sr = srSelect.value;
-        if (!sr) return;
-        try { localStorage.setItem('sp_word_guess_screenreader', sr); } catch (e) {}
-        revealGameContent(true);
-      });
-
-      window.addEventListener('DOMContentLoaded', () => {
-        if (!gate.hidden) {
-          var gateH1 = gate.querySelector('h1');
-          if (gateH1) {
-            if (!gateH1.hasAttribute('tabindex')) gateH1.setAttribute('tabindex', '-1');
-            gateH1.focus();
-          }
-        }
-      });
-
-      // If a student already chose a screen reader before, skip straight to Word Guess.
-      try {
-        var savedSR = localStorage.getItem('sp_word_guess_screenreader');
-        if (savedSR) {
-          revealGameContent(false);
-        }
-      } catch (e) {}
-    })();
+    const reopenResultsBtn = document.getElementById('reopen-results-btn');
+    const SKILL_NAME = 'Live Regions and Data Tables';
 
     repeatNarrationBtn.addEventListener('click', () => {
       if (lastFeedbackSentence) announce(lastFeedbackSentence); else announce('No feedback yet. Make a guess first.');
     });
 
-    function showGradePicker() {
+    function showGradePicker(moveFocus) {
       guessSection.style.display = 'none';
       endCard.style.display = 'none';
       lifelineSection.style.display = 'none';
       gradeSection.style.display = 'block';
 
-      statGrade.textContent = 'Not chosen yet';
-      statLength.textContent = 'Not chosen yet';
-      statGuesses.textContent = '0 / 0';
+      statGrade.textContent = 'Not yet';
+      statLength.textContent = 'Not yet';
+      statGuesses.textContent = 'None';
       statCategory.textContent = 'Hidden';
 
       gradeGrid.innerHTML = '';
       for (let g = 1; g <= 6; g++) {
         const info = GRADE_WORDS[g];
         const btn = document.createElement('button');
+        btn.type = 'button';
         btn.className = 'grade-btn';
-        btn.innerHTML = gradeLabels[g] + ' <span class="grade-sub">' + info.length + '-letter words, ' + (info.length + 1) + ' tries</span>';
+        btn.innerHTML = gradeLabels[g] + '<span class="sr-only">, </span><span class="grade-sub">' + info.length + ' letter words, ' + (info.length + 1) + ' tries</span>';
         btn.addEventListener('click', () => {
           sfxNote(500, 'triangle', 0.08, 0.25);
           currentGrade = g;
@@ -890,11 +829,9 @@ const VALID_WORDS = {
         gradeGrid.appendChild(btn);
       }
 
-      // Focus moves to the section heading rather than a specific grade button, so no
-      // grade ever appears highlighted just because the page put focus there for
-      // screen reader and keyboard users. Buttons only take on the amber highlight from
-      // an actual mouse hover or from a student tabbing/arrowing onto them themselves.
-      setTimeout(() => gradeHeader.focus(), 60);
+      // The page changed (the round ended), so focus moves to the grade heading.
+      // On page load focus stays where the browser puts it.
+      if (moveFocus) setTimeout(() => gradeHeader.focus(), 60);
     }
 
     function pickWord(grade) {
@@ -919,15 +856,15 @@ const VALID_WORDS = {
       lastFeedbackSentence = "";
       sessionStartTime = Date.now();
 
-      btnReveal.disabled = false;
-      btnCategory.disabled = false;
+      setLifelineUsed(btnReveal, false);
+      setLifelineUsed(btnCategory, false);
       lifelineOutput.className = 'helper-box';
       lifelineOutput.innerHTML = '';
       lifelineSection.style.display = 'block';
 
       statGrade.textContent = gradeLabels[currentGrade];
       statLength.textContent = currentWordEntry.word.length + ' letters';
-      statGuesses.textContent = guessesUsed + ' / ' + maxGuesses;
+      statGuesses.textContent = guessesUsed + ' of ' + maxGuesses;
       statCategory.textContent = 'Hidden';
 
       guessHistoryHead.innerHTML = '';
@@ -938,13 +875,13 @@ const VALID_WORDS = {
       endCard.style.display = 'none';
       guessSection.style.display = 'block';
 
-      guessInstructions.textContent = 'Type a real ' + currentWordEntry.word.length + '-letter English word using only the letters A through Z. You have ' + maxGuesses + ' tries. Guesses that are not recognized words will not be counted.';
+      guessInstructions.textContent = 'Type a real ' + currentWordEntry.word.length + ' letter word, then submit it. You have ' + maxGuesses + ' tries. A guess that is not a real word does not use a try.';
       guessInput.setAttribute('maxlength', currentWordEntry.word.length);
       guessInput.value = '';
       updateCharCounter();
 
-      announce('Round started. ' + gradeLabels[currentGrade] + '. Guess the ' + currentWordEntry.word.length + '-letter secret word. You have ' + maxGuesses + ' tries.');
-
+      // The grade choices disappear, so focus moves to the guess field. Its description
+      // gives the word length and tries, so no announcement is needed on top of it.
       setTimeout(() => guessInput.focus(), 100);
     }
 
@@ -1008,14 +945,14 @@ const VALID_WORDS = {
       const parts = statuses.map((st, i) => {
         const letter = guess[i];
         const posWord = NUM_WORDS[i + 1] || (i + 1).toString();
-        if (st === 'correct') return letter + ' is correct and in position ' + posWord + '.';
+        if (st === 'correct') return letter + ' is in the right spot, position ' + posWord + '.';
         if (st === 'present') return letter + ' is in the word but in the wrong position.';
         return letter + ' is not in the word.';
       });
       const correctCount = statuses.filter(s => s === 'correct').length;
       const presentCount = statuses.filter(s => s === 'present').length;
       const absentCount = statuses.filter(s => s === 'absent').length;
-      parts.push('Summary: ' + correctCount + ' correct, ' + presentCount + ' present, ' + absentCount + ' not in the word.');
+      parts.push('Summary: ' + correctCount + ' in the right spot, ' + presentCount + ' in the wrong spot, ' + absentCount + ' not in the word.');
       return parts.join(' ');
     }
 
@@ -1029,9 +966,8 @@ const VALID_WORDS = {
       statuses.forEach((st, i) => {
         const td = document.createElement('td');
         td.className = 'tile-' + st;
-        const statusWord = st === 'correct' ? 'Correct' : (st === 'present' ? 'Present' : 'Absent');
-        td.innerHTML = guess[i] + '<span class="tile-status-text">' + statusWord + '</span>';
-        td.setAttribute('aria-label', guess[i] + ': ' + statusWord);
+        const statusWord = st === 'correct' ? 'Right spot' : (st === 'present' ? 'Wrong spot' : 'Not in word');
+        td.innerHTML = guess[i] + '<span class="sr-only">, </span><span class="tile-status-text">' + statusWord + '</span>';
         tr.appendChild(td);
       });
 
@@ -1044,16 +980,14 @@ const VALID_WORDS = {
       const len = currentWordEntry.word.length;
 
       if (raw.length !== len) {
-        announce('Please enter exactly ' + len + ' letters, using only the letters A through Z. You typed ' + raw.length + '.');
-        guessInput.focus();
+        announce('Type exactly ' + len + ' letters, then try again. You typed ' + raw.length + '.');
         return;
       }
 
       const wordList = VALID_WORDS[len];
       if (wordList && !wordList.has(raw) && raw !== currentWordEntry.word) {
         sfxAbsentLetter();
-        announce(raw + ' is not a word I recognize. Try a different ' + len + '-letter word. This attempt was not counted.');
-        guessInput.focus();
+        announce(raw + ' is not on the word list. Try a different ' + len + ' letter word. That guess did not use a try.');
         return;
       }
 
@@ -1070,7 +1004,7 @@ const VALID_WORDS = {
         }, i * 90);
       });
 
-      statGuesses.textContent = guessesUsed + ' / ' + maxGuesses;
+      statGuesses.textContent = guessesUsed + ' of ' + maxGuesses;
 
       const sentence = buildFeedbackSentence(raw, statuses);
       lastFeedbackSentence = 'Guess ' + guessesUsed + ' of ' + maxGuesses + '. ' + sentence;
@@ -1085,18 +1019,22 @@ const VALID_WORDS = {
         setTimeout(() => handleVictory(), 700);
       } else if (guessesUsed >= maxGuesses) {
         setTimeout(() => handleGameOver(), 700);
-      } else {
-        setTimeout(() => {
-          guessInput.focus();
-        }, 900);
       }
+      // Otherwise focus stays where it is, in the guess field or on Submit Guess.
     });
 
     // Lifelines (one-time use each, reset every round)
+    // A used lifeline stays focusable (aria-disabled) so focus never drops off the page.
+    function setLifelineUsed(btn, used) {
+      const name = btn === btnReveal ? 'Reveal a Letter' : 'Reveal the Category';
+      btn.textContent = used ? name + ', used' : name;
+      if (used) btn.setAttribute('aria-disabled', 'true'); else btn.removeAttribute('aria-disabled');
+    }
+
     btnReveal.addEventListener('click', () => {
-      if (!lifelines.reveal) return;
+      if (!lifelines.reveal) { announce('Reveal a Letter is already used for this word.'); return; }
       lifelines.reveal = false;
-      btnReveal.disabled = true;
+      setLifelineUsed(btnReveal, true);
       lifelinesUsedThisRound++;
       sfxLifeline();
 
@@ -1117,25 +1055,31 @@ const VALID_WORDS = {
       const pos = openPositions.length ? openPositions[Math.floor(Math.random() * openPositions.length)] : 0;
       const posWord = NUM_WORDS[pos + 1] || (pos + 1).toString();
       const msg = 'The letter in position ' + posWord + ' is ' + word[pos] + '.';
-      lifelineOutput.innerHTML = '<strong>Lifeline Used (Reveal a Letter):</strong> ' + msg;
-      lifelineOutput.classList.add('active');
-      announce('Lifeline used. Reveal a Letter. ' + msg);
+      appendLifelineNote('Reveal a Letter', msg);
+      announce(msg);
     });
 
     btnCategory.addEventListener('click', () => {
-      if (!lifelines.category) return;
+      if (!lifelines.category) { announce('Reveal the Category is already used for this word.'); return; }
       lifelines.category = false;
-      btnCategory.disabled = true;
+      setLifelineUsed(btnCategory, true);
       lifelinesUsedThisRound++;
       categoryRevealed = true;
       sfxLifeline();
 
       statCategory.textContent = currentWordEntry.category;
-      const msg = 'This word\'s category is ' + currentWordEntry.category + '.';
-      lifelineOutput.innerHTML = '<strong>Lifeline Used (Hear the Category):</strong> ' + msg;
-      lifelineOutput.classList.add('active');
-      announce('Lifeline used. Hear the Category. ' + msg);
+      const msg = 'The category is ' + currentWordEntry.category + '.';
+      appendLifelineNote('Reveal the Category', msg);
+      announce(msg);
     });
+
+    // Each lifeline result stays on the page as its own line, "Lifeline: result".
+    function appendLifelineNote(name, msg) {
+      const p = document.createElement('p');
+      p.textContent = name + ': ' + msg;
+      lifelineOutput.appendChild(p);
+      lifelineOutput.classList.add('active');
+    }
 
     function recordSession(result) {
       try {
@@ -1163,49 +1107,120 @@ const VALID_WORDS = {
       }
     }
 
-    function handleVictory() {
-      recordSession('win');
-      sfxWin();
+    function formatDuration(sec) {
+      const m = Math.floor(sec / 60), r = sec % 60;
+      const parts = [];
+      if (m) parts.push(m + ' minute' + (m === 1 ? '' : 's'));
+      if (r || !m) parts.push(r + ' second' + (r === 1 ? '' : 's'));
+      return parts.join(' ');
+    }
+
+    // Results for one word, shown once when the round ends: the same pop-up,
+    // buttons and email subject as the escape room results.
+    let lastResult = null;
+    function roundResultLines(won) {
+      const sec = sessionStartTime ? Math.round((Date.now() - sessionStartTime) / 1000) : 0;
+      return [
+        'Result: ' + (won ? 'Solved' : 'Not solved'),
+        'Grade: ' + gradeLabels[currentGrade],
+        'Word: ' + currentWordEntry.word,
+        'Category: ' + currentWordEntry.category,
+        'Guesses used: ' + guessesUsed + ' of ' + maxGuesses,
+        'Lifelines used: ' + lifelinesUsedThisRound + ' of 2',
+        'Time used: ' + formatDuration(sec),
+        'Skill: ' + SKILL_NAME
+      ];
+    }
+
+    function showResults(result) {
+      let d = document.getElementById('results-dialog');
+      if (!d) {
+        d = document.createElement('dialog');
+        d.id = 'results-dialog';
+        d.className = 'sp-dialog';
+        d.setAttribute('aria-labelledby', 'results-heading');
+        d.innerHTML = '<h2 id="results-heading" tabindex="-1"></h2><p class="results-sub" id="results-sub"></p>' +
+          '<div class="results-rows" id="results-rows"></div>' +
+          '<div class="results-btns"><button type="button" class="btn btn-primary" id="res-email-btn">Email Results</button>' +
+          '<button type="button" class="btn btn-secondary" id="res-copy-btn">Copy Results</button>' +
+          '<button type="button" class="btn btn-secondary" id="res-skip-btn">Skip</button></div>';
+        document.body.appendChild(d);
+        document.getElementById('res-skip-btn').addEventListener('click', () => d.close());
+        // When the pop-up closes, focus goes to the round result heading behind it.
+        d.addEventListener('close', () => { setTimeout(() => endHeader.focus(), 60); });
+      }
+      document.getElementById('results-heading').textContent = 'Word Guess Results';
+      document.getElementById('results-sub').textContent = result.won ? 'You solved the word.' : 'Good effort on this word.';
+      const rows = document.getElementById('results-rows');
+      rows.innerHTML = '';
+      result.lines.forEach(t => { const p = document.createElement('p'); p.textContent = t; rows.appendChild(p); });
+      const body = ['ScreenPath: Word Guess', result.date, ''].concat(result.lines).join('\n');
+      document.getElementById('res-email-btn').onclick = () => {
+        window.location.href = 'mailto:?subject=' + encodeURIComponent('ScreenPath Activity Results') + '&body=' + encodeURIComponent(body);
+      };
+      const copyBtn = document.getElementById('res-copy-btn');
+      copyBtn.textContent = 'Copy Results';
+      copyBtn.onclick = () => {
+        function done() { copyBtn.textContent = 'Copied'; setTimeout(() => { copyBtn.textContent = 'Copy Results'; }, 2500); announce('Results copied.'); }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(body).then(done, fallback);
+        else fallback();
+        function fallback() {
+          const ta = document.createElement('textarea');
+          ta.value = body; ta.style.cssText = 'position:fixed;left:-9999px';
+          d.appendChild(ta); ta.select(); document.execCommand('copy'); d.removeChild(ta); done();
+        }
+      };
+      if (!d.open) d.showModal();
+      document.getElementById('results-heading').focus();
+    }
+
+    function endRound(won) {
+      recordSession(won ? 'win' : 'loss');
+      if (won) sfxWin(); else sfxLoss();
 
       guessSection.style.display = 'none';
       lifelineSection.style.display = 'none';
       lifelineOutput.classList.remove('active');
       endCard.style.display = 'block';
 
-      endHeader.textContent = 'Solved It!';
-      endHeader.style.color = 'var(--gold)';
-      catchphraseContainer.innerHTML = '<div class="catchphrase catchphrase-win">"' + currentWordEntry.word + '" SOLVED!</div>';
-      endText.textContent = 'You guessed "' + currentWordEntry.word + '" (' + currentWordEntry.category + ') in ' + guessesUsed + ' of ' + maxGuesses + ' tries, using ' + lifelinesUsedThisRound + ' lifeline' + (lifelinesUsedThisRound === 1 ? '' : 's') + '.';
+      const word = currentWordEntry.word;
+      const cat = currentWordEntry.category;
+      if (won) {
+        endHeader.textContent = 'You solved it';
+        catchphraseContainer.innerHTML = '<p class="catchphrase catchphrase-win">The word was ' + word + '</p>';
+        endText.textContent = 'It is from the ' + cat + ' category. You solved it in ' + guessesUsed + ' of ' + maxGuesses + ' tries.';
+      } else {
+        endHeader.textContent = 'Good effort';
+        catchphraseContainer.innerHTML = '<p class="catchphrase catchphrase-loss">The word was ' + word + '</p>';
+        endText.textContent = 'You used all ' + maxGuesses + ' tries on a word from the ' + cat + ' category. Play again to try a new word.';
+      }
 
-      announce('You solved it! The word was ' + currentWordEntry.word + '. Solved in ' + guessesUsed + ' of ' + maxGuesses + ' tries.');
-      setTimeout(() => endHeader.focus(), 60);
+      lastResult = {
+        won: won,
+        date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+        lines: roundResultLines(won)
+      };
+      // The guess screen is gone, so focus moves into the results pop-up.
+      setTimeout(() => showResults(lastResult), 60);
     }
-
-    function handleGameOver() {
-      recordSession('loss');
-      sfxLoss();
-
-      guessSection.style.display = 'none';
-      lifelineSection.style.display = 'none';
-      lifelineOutput.classList.remove('active');
-      endCard.style.display = 'block';
-
-      endHeader.textContent = 'Out of Guesses';
-      endHeader.style.color = 'var(--red)';
-      catchphraseContainer.innerHTML = '<div class="catchphrase catchphrase-loss">The word was "' + currentWordEntry.word + '"</div>';
-      endText.textContent = 'You used all ' + maxGuesses + ' tries. The secret word was "' + currentWordEntry.word + '" (' + currentWordEntry.category + '). Select "Play Again" to try a new word at the same grade.';
-
-      announce('Out of guesses. The word was ' + currentWordEntry.word + ', category ' + currentWordEntry.category + '.');
-      setTimeout(() => endHeader.focus(), 60);
-    }
+    function handleVictory() { endRound(true); }
+    function handleGameOver() { endRound(false); }
 
     playAgainBtn.addEventListener('click', () => {
       startRound();
     });
 
     changeGradeBtn.addEventListener('click', () => {
-      showGradePicker();
+      showGradePicker(true);
     });
+
+    reopenResultsBtn.addEventListener('click', () => {
+      if (lastResult) showResults(lastResult);
+    });
+
+    // Page load: show the grade choices without moving focus, so the student starts at the top of the page.
+    if (musicEnabled) startBgMusic();
+    showGradePicker(false);
   </script>
 <script>
 // Site menu button, the same as every other ScreenPath page
