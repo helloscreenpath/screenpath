@@ -398,7 +398,7 @@
       <div class="end-actions" style="display: flex; gap: 12px; flex-wrap: wrap;">
         <button type="button" id="play-again-btn" class="btn btn-amber">Play Again, Same Grade</button>
         <button type="button" id="change-grade-btn" class="btn btn-secondary">Choose a Different Grade</button>
-        <button type="button" id="reopen-results-btn" class="btn btn-secondary">Show My Results</button>
+        <button type="button" id="reopen-results-btn" class="btn btn-secondary">Finish and Show Results</button>
         <a href="progress.html" class="btn btn-secondary">View My Progress</a>
       </div>
     </div>
@@ -1115,21 +1115,32 @@ const VALID_WORDS = {
       return parts.join(' ');
     }
 
-    // Results for one word, shown once when the round ends: the same pop-up,
-    // buttons and email subject as the escape room results.
-    let lastResult = null;
-    function roundResultLines(won) {
-      const sec = sessionStartTime ? Math.round((Date.now() - sessionStartTime) / 1000) : 0;
-      return [
-        'Result: ' + (won ? 'Solved' : 'Not solved'),
-        'Grade: ' + gradeLabels[currentGrade],
-        'Word: ' + currentWordEntry.word,
-        'Category: ' + currentWordEntry.category,
-        'Guesses used: ' + guessesUsed + ' of ' + maxGuesses,
-        'Lifelines used: ' + lifelinesUsedThisRound + ' of 2',
+    // Results for every word played this visit. The pop-up opens once, when the
+    // student chooses to finish, with the same buttons and email subject as the
+    // escape room results. Rounds in between are never interrupted by it.
+    const roundsThisVisit = [];
+    function roundSeconds() {
+      return sessionStartTime ? Math.round((Date.now() - sessionStartTime) / 1000) : 0;
+    }
+    function visitResultLines() {
+      const n = roundsThisVisit.length;
+      const solved = roundsThisVisit.filter(r => r.won).length;
+      const sec = roundsThisVisit.reduce((t, r) => t + r.seconds, 0);
+      const guesses = roundsThisVisit.reduce((t, r) => t + r.guesses, 0);
+      const lifelines = roundsThisVisit.reduce((t, r) => t + r.lifelines, 0);
+      const lines = [
+        'Words solved: ' + solved + ' of ' + n,
+        'Percent solved: ' + Math.round(solved / n * 100) + ' percent',
+        'Guesses used: ' + guesses,
+        'Lifelines used: ' + lifelines + ' of ' + (n * 2),
         'Time used: ' + formatDuration(sec),
         'Skill: ' + SKILL_NAME
       ];
+      roundsThisVisit.forEach((r, i) => {
+        lines.push('Word ' + (i + 1) + ': ' + r.word + ', ' + r.grade + ', ' +
+          (r.won ? 'solved in ' + r.guesses + ' of ' + r.max + ' tries' : 'not solved in ' + r.max + ' tries'));
+      });
+      return lines;
     }
 
     function showResults(result) {
@@ -1150,7 +1161,7 @@ const VALID_WORDS = {
         d.addEventListener('close', () => { setTimeout(() => endHeader.focus(), 60); });
       }
       document.getElementById('results-heading').textContent = 'Word Guess Results';
-      document.getElementById('results-sub').textContent = result.won ? 'You solved the word.' : 'Good effort on this word.';
+      document.getElementById('results-sub').textContent = 'Your results for every word this visit';
       const rows = document.getElementById('results-rows');
       rows.innerHTML = '';
       result.lines.forEach(t => { const p = document.createElement('p'); p.textContent = t; rows.appendChild(p); });
@@ -1195,13 +1206,13 @@ const VALID_WORDS = {
         endText.textContent = 'You used all ' + maxGuesses + ' tries on a word from the ' + cat + ' category. Play again to try a new word.';
       }
 
-      lastResult = {
-        won: won,
-        date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-        lines: roundResultLines(won)
-      };
-      // The guess screen is gone, so focus moves into the results pop-up.
-      setTimeout(() => showResults(lastResult), 60);
+      roundsThisVisit.push({
+        won: won, word: word, grade: gradeLabels[currentGrade],
+        guesses: guessesUsed, max: maxGuesses,
+        lifelines: lifelinesUsedThisRound, seconds: roundSeconds()
+      });
+      // The guess screen is gone, so focus moves to the round result heading.
+      setTimeout(() => endHeader.focus(), 60);
     }
     function handleVictory() { endRound(true); }
     function handleGameOver() { endRound(false); }
@@ -1215,7 +1226,11 @@ const VALID_WORDS = {
     });
 
     reopenResultsBtn.addEventListener('click', () => {
-      if (lastResult) showResults(lastResult);
+      if (!roundsThisVisit.length) return;
+      showResults({
+        date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+        lines: visitResultLines()
+      });
     });
 
     // Page load: show the grade choices without moving focus, so the student starts at the top of the page.
