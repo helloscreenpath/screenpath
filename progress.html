@@ -1027,8 +1027,16 @@ function announce(msg){var el=document.getElementById('live');if(!el)return;el.t
     }
 
     // ── ARCADE: GRADE CLIMB ─────────────────
-    // sp_arcade_5th_grader_sessions = [ { date, result, highestGrade, highestGradeLabel,
-    //   questionsCorrect, lifelinesUsed, subjectsPlayed[], durationSeconds } ]
+    // sp_arcade_5th_grader_sessions = [ { id, date, result, highestGrade, highestGradeLabel,
+    //   questionsCorrect, incorrectTries, lifelinesUsed, subjectsPlayed[], durationSeconds } ]
+    // result is 'victory' or 'in progress'. Games saved before Dec 2026 ended on the first wrong answer.
+    function arcade5thGraderResult(session) {
+      return session.result === 'victory' ? 'Grand Champion' : 'Reached ' + (session.highestGradeLabel || '1st Grade');
+    }
+    function arcade5thGraderMisses(session) {
+      if (session.incorrectTries != null) return session.incorrectTries;
+      return session.result === 'victory' ? 0 : 1;
+    }
 
     function loadArcade5thGraderSessions() {
       return recall('sp_arcade_5th_grader_sessions', []);
@@ -1064,7 +1072,7 @@ function announce(msg){var el=document.getElementById('live');if(!el)return;el.t
 
       ordered.forEach(function(session, idx) {
         var sNum = sessions.length - idx;
-        var resultLabel = session.result === 'victory' ? 'Grand Champion' : 'Game Over';
+        var resultLabel = arcade5thGraderResult(session);
 
         var heading = document.createElement('h4');
         heading.id  = 'session-arcade-5th-grader-' + sNum;
@@ -1083,6 +1091,7 @@ function announce(msg){var el=document.getElementById('live');if(!el)return;el.t
           '<th scope="col">Result</th>' +
           '<th scope="col">Highest Grade Reached</th>' +
           '<th scope="col">Questions Correct</th>' +
+          '<th scope="col">Incorrect Tries</th>' +
           '<th scope="col">Lifelines Used</th>' +
           '<th scope="col">Subjects Played</th>' +
           '<th scope="col">Time Spent</th>' +
@@ -1095,6 +1104,7 @@ function announce(msg){var el=document.getElementById('live');if(!el)return;el.t
           '<td>' + resultLabel + '</td>' +
           '<td>' + (session.highestGradeLabel || 'None') + '</td>' +
           '<td class="td-attempts">' + (session.questionsCorrect != null ? session.questionsCorrect : 'None') + '</td>' +
+          '<td class="td-attempts">' + arcade5thGraderMisses(session) + '</td>' +
           '<td class="td-attempts">' + (session.lifelinesUsed != null ? session.lifelinesUsed : 'None') + '</td>' +
           '<td class="td-skill">' + subjectsPlayed + '</td>' +
           '<td class="td-time">' + fmtTime(session.durationSeconds) + '</td>';
@@ -1136,15 +1146,16 @@ function announce(msg){var el=document.getElementById('live');if(!el)return;el.t
     }
 
     function arcade5thGraderSessionText(session, sNum) {
-      var resultLabel = session.result === 'victory' ? 'Grand Champion' : 'Game Over';
+      var resultLabel = arcade5thGraderResult(session);
       var subjectsPlayed = (session.subjectsPlayed && session.subjectsPlayed.length) ? session.subjectsPlayed.join(', ') : 'None recorded';
       var lines = [];
       lines.push('Arcade: Grade Climb');
       lines.push('Attempt ' + sNum + ': ' + fmtDate(session.date));
       lines.push('Result: ' + resultLabel);
-      lines.push('Highest grade reached: ' + (session.highestGradeLabel || 'n/a'));
-      lines.push('Questions correct: ' + (session.questionsCorrect != null ? session.questionsCorrect : 'n/a'));
-      lines.push('Lifelines used: ' + (session.lifelinesUsed != null ? session.lifelinesUsed : 'n/a'));
+      lines.push('Highest grade reached: ' + (session.highestGradeLabel || 'None'));
+      lines.push('Questions correct: ' + (session.questionsCorrect != null ? session.questionsCorrect : 'None'));
+      lines.push('Incorrect tries: ' + arcade5thGraderMisses(session));
+      lines.push('Lifelines used: ' + (session.lifelinesUsed != null ? session.lifelinesUsed : 'None'));
       lines.push('Subjects played: ' + subjectsPlayed);
       lines.push('Time spent: ' + fmtTime(session.durationSeconds));
       return lines.join('\n');

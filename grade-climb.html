@@ -271,23 +271,6 @@
     .catchphrase-win { background: var(--green-dim); color: var(--green); border: 2px solid var(--green); }
     .catchphrase-loss { background: var(--red-dim); color: var(--red); border: 2px solid var(--red); }
 
-    /* Landing gate: non-modal entry screen */
-    .eyebrow { font-family: var(--mono); font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--amber); display: block; margin-bottom: .75rem; }
-    #landing-gate h1 { margin: .5rem 0 1.1rem; }
-    .synopsis { font-size: 1.05rem; color: var(--text-muted); max-width: 620px; line-height: 1.75; margin-bottom: 2rem; }
-    .gate-section { margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
-    .skills-summary { color: var(--text-muted); font-size: .98rem; margin-bottom: 1.25rem; }
-    .skills-tags { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem; padding: 0; margin: 0; }
-    .skill-tag { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--green); background: var(--green-dim); border: 1px solid rgba(57,217,138,.3); padding: .4rem .9rem; border-radius: 100px; }
-    .gate { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem 1.75rem 2rem; }
-    .gate .field { margin-bottom: 1.5rem; }
-    .gate .field:last-of-type { margin-bottom: 0; }
-    .gate .field label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: .5rem; color: var(--text); }
-    .gate .field .req { color: var(--amber); font-weight: 400; font-size: .82rem; }
-    .gate select { width: 100%; max-width: 420px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: .75rem .9rem; font-size: 1rem; font-family: var(--font); }
-    .gate select:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
-    .gate-actions { margin-top: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
-    .gate-note { color: var(--text-muted); font-size: .85rem; margin-top: 1rem; }
 
 
     @media (max-width: 768px) {
@@ -320,6 +303,36 @@
     html{scroll-padding-top:84px;}
     body{padding-top:64px;}
     .focus-label { display:inline-block; font-family:var(--mono); font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; color:var(--green); border:1px solid rgba(57,217,138,.4); border-radius:100px; padding:.3rem .8rem; margin:.25rem 0 1rem; }
+    /* One thick focus ring, the same 3px green ring as every ScreenPath page */
+    :focus-visible { outline: 3px solid var(--green) !important; outline-offset: 3px; }
+    .subject-btn:focus-visible:not(:disabled) { border-color: var(--green); background: var(--green-dim); }
+    .btn[aria-disabled="true"] { opacity: 0.35; cursor: not-allowed; text-decoration: line-through; }
+    .answer-feedback { margin-top: 14px; font-weight: 600; color: var(--text); }
+    .answer-feedback:empty { display: none; }
+    .answer-feedback.is-wrong { color: var(--red); }
+    .answer-feedback.is-right { color: var(--green); }
+    .game-rules { color: var(--text-muted); max-width: 620px; line-height: 1.75; margin-bottom: 2rem; }
+    .lifeline-section h2 { margin-bottom: 12px; }
+    .poll-line { margin: 0; }
+
+    /* Results pop-up, the same look as the escape room results */
+    .sp-dialog{margin:auto;max-height:calc(100vh - 2rem);overflow-y:auto;background:var(--surface);color:var(--text);border:2px solid rgba(57,217,138,.5);border-radius:var(--radius);padding:2rem;max-width:520px;width:calc(100% - 2rem);text-align:center;}
+    .sp-dialog::backdrop{background:rgba(0,0,0,.85);}
+    .sp-dialog h2{font-size:1.5rem;margin-bottom:1rem;outline:none;}
+    .sp-dialog p{color:var(--text-muted);margin-bottom:.75rem;}
+    .sp-dialog .btn{margin-top:1rem;}
+    .results-label{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--green)!important;}
+    .results-rows{text-align:left;margin:1.25rem 0;}
+    .results-rows p{color:var(--text);margin:0;padding:.65rem 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:.92rem;}
+    .results-rows p:last-child{border-bottom:none;}
+    .results-btns{display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center;}
+    @media (max-width:480px){.results-btns{flex-direction:column;}.results-btns .btn{width:100%;}}
+
+    /* Reduced motion: no smooth scrolling, transitions or animation */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
   </style>
 </head>
 <body>
@@ -328,39 +341,12 @@
   <nav role="navigation" aria-label="Main navigation"><div class="nav-inner"><a class="sp-wordmark" href="index.html" aria-label="ScreenPath home">Screen<span>Path</span></a><ul class="nav-links"><li><a href="index.html">Activities</a></li><li><a href="progress.html">My Progress</a></li><li><a href="teachers.html">For Teachers</a></li><li><a href="about.html">About</a></li><li><a href="feedback.html">Feedback</a></li></ul><button id="menu-btn" class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open navigation menu">&#9776;</button></div><div class="nav-drawer" id="nav-drawer" hidden><a href="index.html">Activities</a><a href="progress.html">My Progress</a><a href="teachers.html">For Teachers</a><a href="about.html">About</a><a href="feedback.html">Feedback</a></div></nav>
 
   <main id="main-content" tabindex="-1">
-    <div id="landing-gate">
-      <span class="eyebrow">Arcade</span>
-      <h1>Grade Climb</h1>
-      <p class="focus-label">Focus: Form Controls and Live Regions</p>
-      <p class="synopsis">Answer grade-level questions across every subject, climbing from 1st grade all the way to 6th. Use your lifelines when you need them, each one only works a limited number of times.</p>
+    <span class="eyebrow">Arcade</span>
+    <h1>Grade Climb</h1>
+    <p class="focus-label">Focus: Form Controls and Live Regions</p>
+    <p class="game-rules">Answer 2 questions in each grade to climb to the next one. Each lifeline works once, and the 6th Grade round has no lifelines.</p>
 
-
-      <div class="gate-section" style="border-bottom:none;">
-        <h2 id="gate-heading">Before you start</h2>
-        <div class="gate">
-          <div class="field">
-            <label for="gate-screen-reader">Screen reader <span class="req">(required)</span></label>
-            <select id="gate-screen-reader" required aria-required="true">
-              <option value="">Choose one&hellip;</option>
-              <option value="JAWS">JAWS</option>
-              <option value="NVDA">NVDA</option>
-              <option value="VoiceOver">VoiceOver</option>
-              <option value="Narrator">Narrator</option>
-              <option value="ChromeVox">ChromeVox</option>
-              <option value="TalkBack">TalkBack</option>
-              <option value="Prefer not to say">Prefer not to say</option>
-            </select>
-          </div>
-          <div class="gate-actions">
-            <button type="button" id="gate-continue-btn" class="btn btn-amber" disabled aria-describedby="gate-note">Continue to the Challenge</button>
-            <p class="gate-note" id="gate-note">Choose a screen reader above to continue. You will not be asked again.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div id="game-content" hidden>
-    <h1 class="game-title">Grade Climb</h1>
+    <div id="game-content">
 
     <!-- Game Settings -->
     <div class="game-card">
@@ -382,27 +368,28 @@
       <div class="status-bar">
         <div class="status-group">
           <div class="status-item">Grade: <span id="stat-grade" class="status-val">1st Grade</span></div>
-          <div class="status-item">Grade Progress: <span id="stat-progress" class="status-val">0 / 2</span></div>
+          <div class="status-item">Grade Progress: <span id="stat-progress" class="status-val">0 of 2</span></div>
           <div class="status-item">Classmate: <span id="stat-classmate" class="classmate-val">Maya</span></div>
         </div>
       </div>
-      <div id="classmate-intro" class="classmate-intro" role="status"></div>
+      <p id="classmate-intro" class="classmate-intro"></p>
     </div>
 
-    <!-- Lifelines Toolbar -->
-    <div style="margin-bottom: 16px;">
+    <!-- Lifelines -->
+    <div class="lifeline-section" style="margin-bottom: 16px;">
+      <h2 id="lifeline-header">Lifelines</h2>
       <div class="lifeline-bar">
-        <button id="btn-swap" class="btn btn-lifeline" aria-label="Lifeline: Swap Question">Swap Question</button>
-        <button id="btn-copy" class="btn btn-lifeline" aria-label="Lifeline: Copy Classmate">Copy Classmate</button>
-        <button id="btn-poll" class="btn btn-lifeline" aria-label="Ask Classroom lifeline">Ask Classroom</button>
+        <button type="button" id="btn-swap" class="btn btn-lifeline">Swap Question</button>
+        <button type="button" id="btn-copy" class="btn btn-lifeline">Copy Classmate</button>
+        <button type="button" id="btn-poll" class="btn btn-lifeline">Ask Classroom</button>
       </div>
-      <div id="lifeline-output" class="helper-box" aria-live="polite"></div>
+      <div id="lifeline-output" class="helper-box"></div>
     </div>
 
     <!-- Step 1: Subject Selection -->
     <div id="subject-section" class="game-card">
       <h2 id="subject-header" tabindex="-1">Subject Selection</h2>
-      <p style="margin-bottom: 12px;">Choose an available subject for your next question:</p>
+      <p style="margin-bottom: 12px;">Choose a subject for your next question.</p>
       <div id="subject-grid" class="subject-grid"></div>
     </div>
 
@@ -411,27 +398,28 @@
       <h2 id="question-header">Question</h2>
       <p id="question-text" style="font-size: 1.2rem; font-weight: 600; margin-bottom: 20px; color: var(--text);"></p>
 
-      <form id="quiz-form">
+      <form id="quiz-form" novalidate>
         <h2 id="answer-header">Answer Options</h2>
         <div id="controls-mount"></div>
-        <button type="submit" id="lock-btn" class="btn btn-primary">Lock In Final Answer</button>
+        <button type="submit" id="lock-btn" class="btn btn-primary">Lock In Answer</button>
+        <p id="answer-feedback" class="answer-feedback"></p>
       </form>
     </div>
 
     <!-- Round Continuation -->
     <div id="continuation-card" class="game-card" style="display: none;">
-      <h2 id="continue-header" tabindex="-1" style="color: var(--green);">Round Result</h2>
+      <h2 id="continue-header" tabindex="-1">Round Result</h2>
       <p id="continue-text" style="margin-bottom: 16px; font-size: 1.05rem;"></p>
-      <button id="continue-btn" class="btn btn-primary">Next Question</button>
+      <button type="button" id="continue-btn" class="btn btn-primary">Next Question</button>
     </div>
 
-    <!-- Game Over / Victory -->
+    <!-- End of game -->
     <div id="end-card" class="game-card" style="display: none;">
       <h2 id="end-header" tabindex="-1">Game Result</h2>
       <div id="catchphrase-container"></div>
       <p id="end-text" style="margin-bottom: 20px; font-size: 1.1rem;"></p>
       <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-        <button id="restart-btn" class="btn btn-amber">Play Again</button>
+        <button type="button" id="restart-btn" class="btn btn-amber">Play Again</button>
         <a href="progress.html" class="btn btn-secondary">View My Progress</a>
       </div>
     </div>
@@ -441,6 +429,8 @@
 
   <footer><div class="sp-footer"><p><strong>ScreenPath</strong>: free screen reader practice.</p><p>Built by Moises Betancourt for screen reader learners everywhere.</p><div class="sp-actions"><a href="progress.html#privacy">How your results are saved</a></div></div></footer>
 
+  <!-- Shared ScreenPath script: the navigation menu button and the results pop-up -->
+  <script src="escape-room.js"></script>
   <script>
     // Classmate Roster & Introductions
     const CLASSMATES = {
@@ -520,7 +510,7 @@
         } else if (grade === 3) {
           const a = Math.floor(Math.random() * 7) + 4;
           const b = Math.floor(Math.random() * 8) + 3;
-          return { grade, subject, controlType: "input", q: `What is ${a} multiplied by ${b}? Type your numerical answer.`, acceptedAnswers: [`${a * b}`], placeholder: "Type product" };
+          return { grade, subject, controlType: "input", q: `What is ${a} multiplied by ${b}? Type your numerical answer.`, acceptedAnswers: [`${a * b}`], placeholder: "Type your answer" };
         } else if (grade === 4) {
           const l = Math.floor(Math.random() * 7) + 5;
           const w = Math.floor(Math.random() * 5) + 3;
@@ -550,11 +540,11 @@
           const val = Math.floor(Math.random() * 50) + 15;
           const useAbs = Math.random() < 0.5;
           if (useAbs) {
-            return { grade, subject, controlType: "input", q: `What is the absolute value of negative ${val}? Type your answer.`, acceptedAnswers: [`${val}`], placeholder: "Type absolute value" };
+            return { grade, subject, controlType: "input", q: `What is the absolute value of negative ${val}? Type your answer.`, acceptedAnswers: [`${val}`], placeholder: "Type your answer" };
           } else {
             const base = Math.floor(Math.random() * 10) + 2;
             const exp = Math.floor(Math.random() * 2) + 2;
-            return { grade, subject, controlType: "input", q: `What is ${base} to the power of ${exp}? Type your numerical answer.`, acceptedAnswers: [`${Math.pow(base, exp)}`], placeholder: "Type answer" };
+            return { grade, subject, controlType: "input", q: `What is ${base} to the power of ${exp}? Type your numerical answer.`, acceptedAnswers: [`${Math.pow(base, exp)}`], placeholder: "Type your answer" };
           }
         }
       }
@@ -633,7 +623,7 @@
             { q: "Which key erases the character right after your cursor?", a: "Delete", dist: ["Backspace", "Escape", "Enter"] },
             { q: "What is the row of keys with small bumps on the F and J keys called, where your fingers rest?", a: "Home Row", dist: ["Number Row", "Function Row", "Arrow Row"] },
             { q: "What are the keys labeled F1 through F12 at the top of a keyboard called?", a: "Function Keys", dist: ["Arrow Keys", "Modifier Keys", "Number Keys"] },
-            { q: "Which key can pause and resume your screen reader's speech on many computers?", a: "Control", dist: ["Alt", "Delete", "Caps Lock"] },
+            { q: "In NVDA, which key pauses speech, so pressing it again picks up where it stopped?", a: "Shift", dist: ["Alt", "Delete", "Caps Lock"] },
             { q: "Which key moves you forward to the next clickable item, like a button or link?", a: "Tab", dist: ["Shift", "Caps Lock", "Space"] },
             { q: "What do we call a word or picture you can click to go to another page?", a: "Link", dist: ["Heading", "Paragraph", "Footer"] },
             { q: "Which key adds a new line when typing, like pressing it at the end of a sentence?", a: "Enter", dist: ["Tab", "Shift", "Escape"] }
@@ -669,46 +659,49 @@
             { q: "What single letter shortcut moves you to the next Button on a webpage in JAWS and NVDA?", a: "B" },
             { q: "Which single letter jumps to the next bulleted or numbered List in JAWS and NVDA?", a: "L" },
             { q: "Which single letter jumps to the next item inside a list, called a List Item, in JAWS and NVDA?", a: "I" },
-            { q: "Which single letter jumps directly to the next Link on a webpage in JAWS and NVDA?", a: "K" },
+            { q: "Which single letter jumps directly to the next Link on a webpage in NVDA?", a: "K" },
             { q: "Which single letter jumps to the next Graphic or image in JAWS and NVDA?", a: "G" },
-            { q: "Which single letter jumps to the next Blockquote, a quoted passage, in JAWS and NVDA?", a: "Q" },
+            { q: "Which single letter jumps to the next Blockquote, a quoted passage, in NVDA?", a: "Q" },
             { q: "Which single letter jumps to the next block of plain Non-linking text in JAWS and NVDA?", a: "N" },
             { q: "What single number key jumps to the next Heading Level 1 specifically in JAWS and NVDA?", a: "1" },
             { q: "What single number key jumps to the next Heading Level 2 specifically in JAWS and NVDA?", a: "2" },
             { q: "You want to skip past several sections of an article quickly using headings. Which single letter should you press repeatedly?", a: "H" },
             { q: "Which single letter would you press to find the next picture that has alt text describing it?", a: "G" },
             { q: "Which single letter helps you locate the next clickable button, like a Submit button on a form?", a: "B" },
-            { q: "Which single letter helps you find the next hyperlink to another webpage?", a: "K" },
+            { q: "In NVDA, which single letter helps you find the next hyperlink to another webpage?", a: "K" },
             { q: "Which single letter jumps between list items once you are already inside a list?", a: "I" },
-            { q: "Which single letter would you use to locate the next list, such as a list of ingredients on a recipe page?", a: "L" }
+            { q: "Which single letter would you use to locate the next list, such as a list of ingredients on a recipe page?", a: "L" },
+            { q: "In JAWS, which single letter jumps to the main region of a webpage, where the main content starts?", a: "Q" }
           ];
           const pick = p[Math.floor(Math.random() * p.length)];
-          return { grade, subject, controlType: "input", q: pick.q, acceptedAnswers: [pick.a, pick.a.toLowerCase()], placeholder: "Type single key" };
+          return { grade, subject, controlType: "input", q: pick.q, acceptedAnswers: [pick.a, pick.a.toLowerCase()], placeholder: "Type the key" };
         } else if (grade === 4) {
           const p = [
             { q: "Which single key shortcut moves directly to the next Form Field in JAWS and NVDA?", a: "F", dist: ["H", "T", "L", "B"] },
             { q: "Which single key shortcut moves directly to the next Edit Field, a text box, in JAWS and NVDA?", a: "E", dist: ["F", "C", "R", "X"] },
             { q: "Which single key shortcut moves directly to the next Combo Box, a dropdown menu, in JAWS and NVDA?", a: "C", dist: ["E", "F", "X", "R"] },
             { q: "Which single key shortcut moves directly to the next Checkbox in JAWS and NVDA?", a: "X", dist: ["R", "C", "F", "E"] },
-            { q: "Which single key shortcut moves directly to the next Radio Button in JAWS and NVDA?", a: "R", dist: ["X", "C", "F", "B"] },
+            { q: "Which single key shortcut moves directly to the next Radio Button in NVDA?", a: "R", dist: ["X", "C", "F", "B"] },
             { q: "Which single key shortcut moves directly to the next Unvisited Link in JAWS and NVDA?", a: "U", dist: ["V", "K", "G", "L"] },
             { q: "Which single key shortcut moves directly to the next Visited Link in JAWS and NVDA?", a: "V", dist: ["U", "K", "G", "L"] },
-            { q: "Which single key shortcut moves directly to the next Separator, a dividing line, in JAWS and NVDA?", a: "S", dist: ["Q", "N", "M", "D"] },
+            { q: "Which single key shortcut moves directly to the next Separator, a dividing line, in NVDA?", a: "S", dist: ["Q", "N", "M", "D"] },
             { q: "You need to fill out an online form quickly. Which single key jumps between the editable text boxes?", a: "E", dist: ["F", "C", "B"] },
             { q: "You are trying to find a dropdown menu to pick your state on a form. Which single key jumps directly to it?", a: "C", dist: ["E", "X", "R"] },
             { q: "Which single key jumps to a checkbox you have not clicked yet, like on a permission form?", a: "X", dist: ["R", "C", "E"] },
-            { q: "In a survey with several groups of radio buttons, which single key jumps between them?", a: "R", dist: ["X", "C", "E"] },
+            { q: "In NVDA, in a survey with several groups of radio buttons, which single key jumps between them?", a: "R", dist: ["X", "C", "E"] },
             { q: "Which single key jumps only to links you have already clicked before?", a: "V", dist: ["U", "K", "G"] },
             { q: "Which single key jumps only to links you have not clicked yet?", a: "U", dist: ["V", "K", "G"] },
-            { q: "Which single key would help you locate a required text box on a sign-up form?", a: "F", dist: ["E", "B", "C"] },
-            { q: "Which single key jumps to a decorative dividing line separating two sections of a page?", a: "S", dist: ["Q", "N", "D"] }
+            { q: "Which single key jumps to the next form field of any kind, such as a text box, combo box, or checkbox?", a: "F", dist: ["E", "B", "C"] },
+            { q: "Which single key shortcut moves directly to the next Radio Button in JAWS?", a: "A", dist: ["R", "X", "C", "F"] },
+            { q: "In NVDA, which single key jumps to a dividing line separating two sections of a page?", a: "S", dist: ["Q", "N", "D"] }
           ];
           const pick = p[Math.floor(Math.random() * p.length)];
           return { grade, subject, controlType: "combo", q: pick.q, options: ["Select shortcut...", pick.a, ...pick.dist].sort(() => 0.5 - Math.random()), acceptedAnswers: [pick.a] };
         } else if (grade === 5) {
           const p = [
             { q: "Which single key shortcut jumps directly to the next Data Table on a webpage in JAWS and NVDA?", a: "T", dist: ["D", "B", "1", "X"] },
-            { q: "Which single key shortcut jumps directly to the next ARIA Landmark or Region, like Main or Navigation, in JAWS and NVDA?", a: "D", dist: ["T", "H", "L"] },
+            { q: "Which single key shortcut jumps directly to the next Landmark, like Main or Navigation, in NVDA?", a: "D", dist: ["T", "H", "L"] },
+            { q: "Which single key shortcut jumps directly to the next Region, like Main or Navigation, in JAWS?", a: "R", dist: ["D", "T", "H"] },
             { q: "Which single key shortcut jumps directly to the next Frame or embedded window in JAWS?", a: "M", dist: ["T", "D", "B"] },
             { q: "What is the JAWS keyboard command that reads an entire page automatically from top to bottom, called Say All?", a: "Insert plus Down Arrow", dist: ["Insert plus Up Arrow", "Control plus Down Arrow", "Insert plus Home"] },
             { q: "What is the NVDA keyboard command for Say All, reading continuously from your current position?", a: "NVDA plus Down Arrow", dist: ["NVDA plus Up Arrow", "Control plus A", "NVDA plus Home"] },
@@ -722,7 +715,7 @@
             { q: "Which single number key jumps to the next Heading Level 3 specifically?", a: "3", dist: ["1", "2", "4"] },
             { q: "Which single number key jumps to the next Heading Level 4 specifically?", a: "4", dist: ["1", "2", "3"] },
             { q: "What do we call reading a webpage in the exact order elements appear in the code, one after another?", a: "Linear Navigation", dist: ["Random Navigation", "Table Navigation", "Landmark Navigation"] },
-            { q: "What is the name for the screen reader mode that lets you move freely through a page with letters and arrow keys, instead of only Tab?", a: "Browse Mode", dist: ["Focus Mode", "Insert Mode", "Scan Mode"] }
+            { q: "What is the name for the screen reader mode that lets you move freely through a page with letters and arrow keys, instead of only Tab?", a: "Browse Mode", dist: ["Focus Mode", "Insert Mode", "Page Mode"] }
           ];
           const pick = p[Math.floor(Math.random() * p.length)];
           return { grade, subject, controlType: "radio", q: pick.q, options: [pick.a, ...pick.dist].sort(() => 0.5 - Math.random()), acceptedAnswers: [pick.a] };
@@ -731,8 +724,8 @@
             { q: "On macOS VoiceOver, which default keys make up the VO modifier combination?", a: "Control plus Option", dist: ["Command plus Shift", "Option plus Tab", "Control plus Command"] },
             { q: "In VoiceOver, which command opens the Rotor, a menu for jumping between headings, links, and landmarks?", a: "VO plus U", dist: ["VO plus R", "VO plus Tab", "VO plus Space"] },
             { q: "In VoiceOver, which command activates the item that is currently selected?", a: "VO plus Space", dist: ["VO plus Enter", "VO plus Return", "Space alone"] },
-            { q: "What is the default key used to turn on Windows Narrator, the built-in screen reader on Windows?", a: "Caps Lock", dist: ["Insert", "Control", "Tab"] },
-            { q: "What key combination toggles Windows Narrator completely on or off?", a: "Control plus Windows plus Enter", dist: ["Control plus Alt plus N", "Windows plus Ctrl plus N", "Alt plus F4"] },
+            { q: "Windows Narrator has two default Narrator keys. One is Insert. What is the other?", a: "Caps Lock", dist: ["Control", "Tab", "Alt"] },
+            { q: "What key combination toggles Windows Narrator completely on or off?", a: "Control plus Windows plus Enter", dist: ["Control plus Alt plus N", "Windows plus Control plus N", "Alt plus F4"] },
             { q: "Which mobile screen reader is built into Android devices?", a: "TalkBack", dist: ["VoiceOver", "Narrator", "JAWS"] },
             { q: "Which mobile screen reader is built into iPhones and iPads?", a: "VoiceOver", dist: ["TalkBack", "Narrator", "NVDA"] },
             { q: "Which screen reader is free and open-source, and commonly used on Windows computers?", a: "NVDA", dist: ["JAWS", "VoiceOver", "Narrator"] },
@@ -741,7 +734,7 @@
             { q: "What term describes designing a website so that everyone, including screen reader users, can use it effectively?", a: "Accessibility", dist: ["Formatting", "Optimization", "Encryption"] },
             { q: "What is the name for text attached to an image so a screen reader can describe it to someone who cannot see it?", a: "Alternative Text", dist: ["Caption", "Metadata", "Watermark"] },
             { q: "What is the acronym for the internationally recognized guidelines that define how to make web content accessible?", a: "WCAG", dist: ["HTML", "URL", "API"] },
-            { q: "What do we call moving through a webpage using only the Tab and Shift+Tab keys, without any screen reader quick keys?", a: "Keyboard-Only Navigation", dist: ["Mouse Navigation", "Voice Navigation", "Touch Navigation"] },
+            { q: "What do we call moving through a webpage using only Tab and Shift plus Tab, without any screen reader quick keys?", a: "Keyboard-Only Navigation", dist: ["Mouse Navigation", "Voice Navigation", "Touch Navigation"] },
             { q: "Which of these is NOT a screen reader?", a: "Adobe Photoshop", dist: ["JAWS", "NVDA", "VoiceOver"] },
             { q: "What is the term for a screen reader announcing information automatically without the user asking, such as a live sports score update?", a: "Live Region", dist: ["Dead Zone", "Static Text", "Hidden Field"] }
           ];
@@ -852,7 +845,7 @@
             { prefix: "un-", meaning: "Not", accepted: ["Not"], dist: ["Again", "Before", "Very"] },
             { prefix: "re-", meaning: "Again", accepted: ["Again"], dist: ["Not", "Under", "After"] },
             { prefix: "pre-", meaning: "Before", accepted: ["Before"], dist: ["After", "Not", "Across"] },
-            { prefix: "dis-", meaning: "Opposite of / Not", accepted: ["Opposite of / Not", "Not"], dist: ["Always", "Under", "With"] },
+            { prefix: "dis-", meaning: "Opposite of, or not", accepted: ["Opposite of, or not", "Not"], dist: ["Always", "Under", "With"] },
             { prefix: "mis-", meaning: "Wrongly or badly", accepted: ["Wrongly or badly", "Wrongly"], dist: ["Correctly", "Always", "Before"] },
             { prefix: "non-", meaning: "Not", accepted: ["Not"], dist: ["Again", "Over", "Under"] },
             { prefix: "over-", meaning: "Too much or above", accepted: ["Too much or above", "Too much"], dist: ["Too little", "Under", "Before"] },
@@ -1487,11 +1480,14 @@
     let usedSubjectsInCurrentGrade = new Set();
 
     let lifelines = { swap: true, copy: true, poll: true };
+    let answeredCorrectly = false;
 
     // Session tracking (for the Progress page Arcade tab)
     const ARCADE_SESSIONS_KEY = 'sp_arcade_5th_grader_sessions';
     let sessionStartTime = null;
+    let sessionId = null;
     let questionsCorrectTotal = 0;
+    let incorrectTriesTotal = 0;
     let lifelinesUsedTotal = 0;
     let subjectsPlayedSet = new Set();
 
@@ -1521,64 +1517,44 @@
     const btnCopy = document.getElementById('btn-copy');
     const btnPoll = document.getElementById('btn-poll');
     const lifelineOutput = document.getElementById('lifeline-output');
+    const lockBtn = document.getElementById('lock-btn');
+    const answerFeedback = document.getElementById('answer-feedback');
 
-    // ── Landing gate: screen reader choice, once per student ──
-    (function () {
-      var gate = document.getElementById('landing-gate');
-      var gameContent = document.getElementById('game-content');
-      var srSelect = document.getElementById('gate-screen-reader');
-      var continueGateBtn = document.getElementById('gate-continue-btn');
-
-      function checkReady() {
-        continueGateBtn.disabled = (srSelect.value === '');
-      }
-      srSelect.addEventListener('change', checkReady);
-
-      function revealGameContent(isFirstEntry) {
-        gate.hidden = true;
-        gameContent.hidden = false;
-        if (musicEnabled) startBgMusic();
-        initGame();
-        if (isFirstEntry) {
-          announce("Game started. Welcome to 1st Grade. Pick a subject below.");
-        }
-      }
-
-      continueGateBtn.addEventListener('click', function () {
-        var sr = srSelect.value;
-        if (!sr) return;
-        try { localStorage.setItem('sp_arcade_5th_grader_screenreader', sr); } catch (e) {}
-        revealGameContent(true);
-      });
-
-      window.addEventListener('DOMContentLoaded', () => {
-        primeLevelUpAudio();
-        if (!gate.hidden) {
-          var gateH1 = gate.querySelector('h1');
-          if (gateH1) {
-            if (!gateH1.hasAttribute('tabindex')) gateH1.setAttribute('tabindex', '-1');
-            gateH1.focus();
-          }
-        }
-      });
-
-      // If a student already chose a screen reader before, skip straight to the game.
-      try {
-        var savedSR = localStorage.getItem('sp_arcade_5th_grader_screenreader');
-        if (savedSR) {
-          revealGameContent(false);
-        }
-      } catch (e) {}
-    })();
+    // ── Start: the game is ready on load. Focus stays where the student's screen reader puts it. ──
+    window.addEventListener('DOMContentLoaded', () => {
+      if (musicEnabled) startBgMusic();
+      initGame(false);
+    });
 
     function updateStatusBar() {
       statGrade.textContent = gradeLabels[currentGrade];
-      statProgress.textContent = `${gradeCorrectCount} / 2`;
+      statProgress.textContent = `${gradeCorrectCount} of 2`;
       statClassmate.textContent = CLASSMATES[currentGrade].name;
       classmateIntro.innerHTML = `<strong>Classmate Desk:</strong> ${CLASSMATES[currentGrade].greeting}`;
     }
 
-    function initGame() {
+    // A lifeline that has been used stays where it is, so focus is never lost
+    function setLifeline(btn, available) {
+      const name = btn.dataset.name || (btn.dataset.name = btn.textContent);
+      if (available) {
+        btn.removeAttribute('aria-disabled');
+        btn.textContent = name;
+      } else {
+        btn.setAttribute('aria-disabled', 'true');
+        btn.textContent = name + ' (used)';
+      }
+    }
+    function lifelineReady(key, btn) {
+      if (currentGrade === 6) { announce('No lifelines in the 6th Grade round.'); return false; }
+      if (!lifelines[key]) { announce(btn.dataset.name + ' has already been used.'); return false; }
+      if (!currentQuestion || qaSection.style.display === 'none' || answeredCorrectly) {
+        announce('Lifelines work while a question is open. Choose a subject first.');
+        return false;
+      }
+      return true;
+    }
+
+    function initGame(moveFocus) {
       currentGrade = 1;
       gradeCorrectCount = 0;
       usedSubjectsInCurrentGrade.clear();
@@ -1586,32 +1562,39 @@
       lifelines = { swap: true, copy: true, poll: true };
 
       sessionStartTime = Date.now();
+      sessionId = String(sessionStartTime);
       questionsCorrectTotal = 0;
+      incorrectTriesTotal = 0;
       lifelinesUsedTotal = 0;
       subjectsPlayedSet = new Set();
 
-      btnSwap.disabled = false;
-      btnCopy.disabled = false;
-      btnPoll.disabled = false;
+      setLifeline(btnSwap, true);
+      setLifeline(btnCopy, true);
+      setLifeline(btnPoll, true);
       lifelineOutput.className = 'helper-box';
       lifelineOutput.innerHTML = '';
 
       updateStatusBar();
-      showSubjectPicker();
+      showSubjectPicker(moveFocus);
     }
 
-    function showSubjectPicker() {
+    function showSubjectPicker(moveFocus) {
       qaSection.style.display = 'none';
       continuationCard.style.display = 'none';
       endCard.style.display = 'none';
       subjectSection.style.display = 'block';
+      currentQuestion = null;
+      answeredCorrectly = false;
 
       if (currentGrade === 6) {
-        btnSwap.disabled = true;
-        btnCopy.disabled = true;
-        btnPoll.disabled = true;
-        lifelineOutput.innerHTML = `<strong>Final Round Rule:</strong> No lifelines allowed during the 6th Grade Challenge!`;
+        setLifeline(btnSwap, false);
+        setLifeline(btnCopy, false);
+        setLifeline(btnPoll, false);
+        lifelineOutput.innerHTML = `<strong>Final Round Rule:</strong> No lifelines in the 6th Grade round.`;
         lifelineOutput.classList.add('active');
+      } else {
+        lifelineOutput.classList.remove('active');
+        lifelineOutput.innerHTML = '';
       }
 
       const allSubjects = GRADE_SUBJECTS[currentGrade];
@@ -1620,10 +1603,10 @@
       allSubjects.forEach((subj) => {
         const isUsed = usedSubjectsInCurrentGrade.has(subj);
         const btn = document.createElement('button');
+        btn.type = 'button';
         btn.className = 'subject-btn';
-        btn.textContent = subj + (isUsed ? ' (Completed)' : '');
+        btn.textContent = subj + (isUsed ? ' (completed)' : '');
         btn.disabled = isUsed;
-        btn.setAttribute('aria-label', `Select ${subj} for ${gradeLabels[currentGrade]}${isUsed ? ' - Already completed this grade' : ''}`);
 
         if (!isUsed) {
           btn.addEventListener('click', () => {
@@ -1635,30 +1618,33 @@
         subjectGrid.appendChild(btn);
       });
 
-      // Focus moves to the section heading rather than a specific subject button, so no
-      // subject ever appears highlighted just because the page put focus there for
-      // screen reader and keyboard users. Buttons only take on the amber highlight from
-      // an actual mouse hover or from a student tabbing/arrowing onto them themselves.
-      setTimeout(() => document.getElementById('subject-header').focus(), 60);
+      // Focus moves only when the student chose to move on (Next Question or Play Again),
+      // and then to the section heading, so no subject looks chosen for them.
+      if (moveFocus) setTimeout(() => document.getElementById('subject-header').focus(), 60);
     }
 
     function selectSubject(subj) {
       subjectsPlayedSet.add(subj);
       currentQuestion = generateQuestion(currentGrade, subj);
-      loadQuestion(currentQuestion);
+      loadQuestion(currentQuestion, true);
     }
 
-    function loadQuestion(q) {
+    // A choice list's placeholder always comes first, so no answer is ever chosen for the student
+    function isPlaceholder(opt) { return /^Select /.test(opt); }
+
+    function loadQuestion(q, moveFocus) {
       subjectSection.style.display = 'none';
+      continuationCard.style.display = 'none';
       qaSection.style.display = 'block';
+      answeredCorrectly = false;
+      lockBtn.removeAttribute('aria-disabled');
+      setFeedback('', '');
 
       questionText.textContent = `${q.subject} (${gradeLabels[q.grade]}): ${q.q}`;
       controlsMount.innerHTML = '';
 
       if (q.controlType === "radio") {
         const fieldset = document.createElement('fieldset');
-        fieldset.setAttribute('role', 'radiogroup');
-        fieldset.setAttribute('aria-required', 'true');
         const legend = document.createElement('legend');
         legend.className = 'sr-only';
         legend.textContent = `${gradeLabels[q.grade]}, ${q.subject}. ${q.q}`;
@@ -1674,7 +1660,6 @@
           radio.name = 'quiz-answer';
           radio.id = `opt-${idx}`;
           radio.value = opt;
-          radio.required = true;
           radio.addEventListener('change', () => sfxBlip());
 
           label.appendChild(radio);
@@ -1692,15 +1677,18 @@
         select.id = 'quiz-combo';
         select.name = 'quiz-answer';
         select.className = 'form-combo';
-        select.required = true;
-        select.setAttribute('aria-required', 'true');
         select.addEventListener('change', () => sfxBlip());
 
-        q.options.forEach(opt => {
+        const placeholder = document.createElement('option');
+        placeholder.value = '';
+        placeholder.textContent = 'Choose an answer';
+        placeholder.selected = true;
+        select.appendChild(placeholder);
+
+        q.options.filter(opt => !isPlaceholder(opt)).forEach(opt => {
           const option = document.createElement('option');
-          option.value = opt.startsWith('Select') ? '' : opt;
+          option.value = opt;
           option.textContent = opt;
-          if (opt.startsWith('Select')) option.disabled = true;
           select.appendChild(option);
         });
 
@@ -1717,48 +1705,57 @@
         input.id = 'quiz-input';
         input.name = 'quiz-answer';
         input.className = 'form-input';
-        input.placeholder = q.placeholder || 'Type answer here';
-        input.required = true;
-        input.setAttribute('aria-required', 'true');
+        // An example number could be the answer itself, so number questions just say what to type
+        input.placeholder = (!q.placeholder || /^e\.g\./.test(q.placeholder)) ? 'Type your answer' : q.placeholder;
         input.autocomplete = 'off';
 
         controlsMount.appendChild(label);
         controlsMount.appendChild(input);
       }
 
-      // Focus lands on the first answer, and the screen reader reads the question as its group name or label
+      // The student chose a subject, so focus lands on the first answer, and the
+      // screen reader reads the question as its group name or label
+      if (moveFocus) {
+        setTimeout(() => {
+          const firstFocus = controlsMount.querySelector('input, select');
+          if (firstFocus) firstFocus.focus();
+        }, 100);
+      }
+    }
 
-
-      setTimeout(() => {
-        const firstFocus = controlsMount.querySelector('input, select');
-        if (firstFocus) firstFocus.focus();
-      }, 100);
+    function setFeedback(text, kind) {
+      answerFeedback.textContent = text;
+      answerFeedback.className = 'answer-feedback' + (kind ? ' is-' + kind : '');
     }
 
     repeatNarrationBtn.addEventListener('click', () => {
       if (currentQuestion && qaSection.style.display !== 'none') {
         announce(`${gradeLabels[currentQuestion.grade]}, ${currentQuestion.subject}. ${currentQuestion.q}`);
+      } else {
+        announce('No question is open yet. Choose a subject first.');
       }
     });
 
-    // Lifelines (1 time each total)
+    // Lifelines (once each per game). Focus stays on the lifeline button.
     btnSwap.addEventListener('click', () => {
-      if (!lifelines.swap || !currentQuestion || currentGrade === 6) return;
+      if (!lifelineReady('swap', btnSwap)) return;
       lifelines.swap = false;
-      btnSwap.disabled = true;
+      setLifeline(btnSwap, false);
       lifelinesUsedTotal++;
       sfxLifeline();
 
       currentQuestion = generateQuestion(currentGrade, currentQuestion.subject);
-      lifelineOutput.innerHTML = `<strong>Lifeline Used (Swap Question):</strong> Swapped for a fresh ${currentQuestion.subject} challenge.`;
+      lifelineOutput.innerHTML = `<strong>Swap Question:</strong> Here is a new ${currentQuestion.subject} question.`;
       lifelineOutput.classList.add('active');
-      loadQuestion(currentQuestion);
+      loadQuestion(currentQuestion, false);
+      announce(`New ${currentQuestion.subject} question: ${currentQuestion.q}`);
+      saveSession('in progress');
     });
 
     btnCopy.addEventListener('click', () => {
-      if (!lifelines.copy || !currentQuestion || currentGrade === 6) return;
+      if (!lifelineReady('copy', btnCopy)) return;
       lifelines.copy = false;
-      btnCopy.disabled = true;
+      setLifeline(btnCopy, false);
       lifelinesUsedTotal++;
       sfxLifeline();
 
@@ -1777,73 +1774,89 @@
         if (input) input.value = mateChoice;
       }
 
-      const mateMsg = `${mate} wrote "${mateChoice}". Field automatically filled!`;
-      lifelineOutput.innerHTML = `<strong>Copy Classmate (${mate}):</strong> ${mateMsg}`;
+      const mateMsg = `${mate} wrote "${mateChoice}", and it is filled in for you. Lock in your answer when you are ready.`;
+      lifelineOutput.innerHTML = `<strong>Copy Classmate:</strong> ${mateMsg}`;
       lifelineOutput.classList.add('active');
       announce(mateMsg);
+      saveSession('in progress');
     });
 
     btnPoll.addEventListener('click', () => {
-      if (!lifelines.poll || !currentQuestion || currentGrade === 6) return;
+      if (!lifelineReady('poll', btnPoll)) return;
       lifelines.poll = false;
-      btnPoll.disabled = true;
+      setLifeline(btnPoll, false);
       lifelinesUsedTotal++;
       sfxLifeline();
 
       if (currentQuestion.controlType === "radio" || currentQuestion.controlType === "combo") {
-        const validOpts = currentQuestion.options.filter(o => !o.startsWith('Select'));
+        const validOpts = currentQuestion.options.filter(o => !isPlaceholder(o));
         const correctPct = Math.floor(Math.random() * 20) + 70;
         let remainingPct = 100 - correctPct;
-        let pollParts = [];
-
-        validOpts.forEach((opt, idx) => {
-          const isCorrect = currentQuestion.acceptedAnswers.some(ans => normalizeCode(ans) === normalizeCode(opt));
-          if (isCorrect) {
-            pollParts.push(`${opt}: ${correctPct}%`);
-          } else {
-            const split = idx === validOpts.length - 1 ? remainingPct : Math.floor(remainingPct / 2);
-            pollParts.push(`${opt}: ${split}%`);
-            remainingPct -= split;
+        const wrongOpts = validOpts.filter(o => !currentQuestion.acceptedAnswers.some(ans => normalizeCode(ans) === normalizeCode(o)));
+        const pollLines = validOpts.map(opt => {
+          const isCorrect = !wrongOpts.includes(opt);
+          let pct = correctPct;
+          if (!isCorrect) {
+            const isLastWrong = opt === wrongOpts[wrongOpts.length - 1];
+            pct = isLastWrong ? remainingPct : Math.floor(remainingPct / 2);
+            remainingPct -= pct;
           }
+          return `${opt}: ${pct} percent`;
         });
 
-        const pollSummary = pollParts.join(' | ');
-        lifelineOutput.innerHTML = `<strong>Classroom Poll:</strong> ${pollSummary}`;
+        // Each result on its own line, label first
+        lifelineOutput.innerHTML = '<strong>Ask Classroom:</strong>' + pollLines.map(l => `<p class="poll-line">${l}</p>`).join('');
         lifelineOutput.classList.add('active');
-        announce(`Classroom Poll Results: ${pollSummary}`);
+        announce(`The classroom voted. ${pollLines.join('. ')}.`);
       } else {
-        const msg = `94% of the classroom wrote "${currentQuestion.acceptedAnswers[0]}".`;
-        lifelineOutput.innerHTML = `<strong>Classroom Poll:</strong> ${msg}`;
+        const msg = `94 percent of the classroom wrote "${currentQuestion.acceptedAnswers[0]}".`;
+        lifelineOutput.innerHTML = `<strong>Ask Classroom:</strong> ${msg}`;
         lifelineOutput.classList.add('active');
         announce(msg);
       }
+      saveSession('in progress');
     });
 
-    // Form Lock-in
+    function anyLifelineLeft() {
+      return currentGrade !== 6 && (lifelines.swap || lifelines.copy || lifelines.poll);
+    }
+
+    // Lock In: focus stays on the button, and the result is announced
     quizForm.addEventListener('submit', function(e) {
       e.preventDefault();
-      sfxLockIn();
+
+      if (answeredCorrectly) {
+        announce('You already got this one. Choose Next Question to keep climbing.');
+        return;
+      }
 
       let userAnswer = "";
       if (currentQuestion.controlType === "radio") {
         const selected = document.querySelector('input[name="quiz-answer"]:checked');
-        if (!selected) return;
-        userAnswer = selected.value;
+        userAnswer = selected ? selected.value : '';
       } else if (currentQuestion.controlType === "combo") {
         const select = document.getElementById('quiz-combo');
-        if (!select || !select.value) return;
-        userAnswer = select.value;
+        userAnswer = select ? select.value : '';
       } else if (currentQuestion.controlType === "input") {
         const input = document.getElementById('quiz-input');
-        if (!input || !input.value.trim()) return;
-        userAnswer = input.value.trim();
+        userAnswer = input ? input.value.trim() : '';
       }
 
+      if (!userAnswer) {
+        const ask = currentQuestion.controlType === "input" ? 'Type an answer first.' : 'Choose an answer first.';
+        setFeedback(ask, '');
+        announce(ask);
+        return;
+      }
+
+      sfxLockIn();
       const normalizedUser = normalizeCode(userAnswer);
       const isCorrect = currentQuestion.acceptedAnswers.some(ans => normalizeCode(ans) === normalizedUser);
 
       if (isCorrect) {
         sfxCorrect();
+        answeredCorrectly = true;
+        lockBtn.setAttribute('aria-disabled', 'true');
         gradeCorrectCount++;
         questionsCorrectTotal++;
         updateStatusBar();
@@ -1855,32 +1868,40 @@
             handleLevelUp();
           }
         } else {
-          showRoundContinuation(`CORRECT! You have completed 1 of 2 questions for ${gradeLabels[currentGrade]}.`);
+          showRoundContinuation(`Correct. That is 1 of 2 questions for ${gradeLabels[currentGrade]}.`);
         }
       } else {
-        sfxStrike();
-        handleGameOver();
+        handleIncorrect();
       }
     });
 
+    // Wrong answer: the question stays open to try again
+    function handleIncorrect() {
+      sfxStrike();
+      incorrectTriesTotal++;
+      const msg = 'Incorrect, try again.' + (anyLifelineLeft() ? ' A lifeline can help if you are stuck.' : '');
+      setFeedback(msg, 'wrong');
+      announce(msg);
+      saveSession('in progress');
+    }
+
     function showRoundContinuation(msg) {
-      qaSection.style.display = 'none';
+      setFeedback(msg, 'right');
       lifelineOutput.classList.remove('active');
       continuationCard.style.display = 'block';
-      continueHeader.textContent = "Correct Answer!";
-      continueHeader.style.color = "var(--green)";
-      continueText.textContent = msg;
-      announce(msg);
-      setTimeout(() => continueHeader.focus(), 60);
+      continueHeader.textContent = 'Correct Answer';
+      continueHeader.style.color = 'var(--green)';
+      continueText.textContent = 'Choose Next Question when you are ready for your next subject.';
+      announce(msg + ' Choose Next Question to keep going.');
+      saveSession('in progress');
     }
 
     continueBtn.addEventListener('click', () => {
-      showSubjectPicker();
+      showSubjectPicker(true);
     });
 
     function handleLevelUp() {
       playLevelUpSound();
-      qaSection.style.display = 'none';
       lifelineOutput.classList.remove('active');
       continuationCard.style.display = 'block';
 
@@ -1890,40 +1911,53 @@
       usedSubjectsInCurrentGrade.clear();
       updateStatusBar();
 
-      continueHeader.textContent = `Grade Passed: Welcome to ${gradeLabels[currentGrade]}!`;
-      continueHeader.style.color = "var(--green)";
-      continueText.textContent = `Terrific job! You completed ${prevGradeName}. Partnering now with your ${gradeLabels[currentGrade]} classmate, ${CLASSMATES[currentGrade].name}!`;
+      const welcome = currentGrade === 6
+        ? `${CLASSMATES[6].name} is cheering you on from the podium for the 6th Grade round, with no lifelines.`
+        : `Your ${gradeLabels[currentGrade]} classmate is ${CLASSMATES[currentGrade].name}.`;
+      setFeedback(`Correct. You passed ${prevGradeName}.`, 'right');
+      continueHeader.textContent = `Welcome to ${gradeLabels[currentGrade]}`;
+      continueHeader.style.color = 'var(--green)';
+      continueText.textContent = `Great work finishing ${prevGradeName}. ${welcome}`;
 
-      announce(`Grade passed! Welcome to ${gradeLabels[currentGrade]}. Partnering with ${CLASSMATES[currentGrade].name}.`);
-      setTimeout(() => continueHeader.focus(), 60);
+      announce(`Correct. You passed ${prevGradeName}. Welcome to ${gradeLabels[currentGrade]}. ${welcome} Choose Next Question to keep climbing.`);
+      saveSession('in progress');
     }
 
-    function recordArcadeSession(result) {
+    // Saved as the game goes, so My Progress keeps the climb even if the student stops partway
+    function saveSession(result) {
       try {
         const durationSeconds = sessionStartTime ? Math.round((Date.now() - sessionStartTime) / 1000) : 0;
         const record = {
-          date: new Date().toISOString(),
+          id: sessionId,
+          date: new Date(sessionStartTime || Date.now()).toISOString(),
           result: result,
           highestGrade: currentGrade,
           highestGradeLabel: gradeLabels[currentGrade],
           questionsCorrect: questionsCorrectTotal,
+          incorrectTries: incorrectTriesTotal,
           lifelinesUsed: lifelinesUsedTotal,
           subjectsPlayed: Array.from(subjectsPlayedSet),
           durationSeconds: durationSeconds
         };
 
         const existing = JSON.parse(localStorage.getItem(ARCADE_SESSIONS_KEY) || '[]');
-        existing.push(record);
+        const i = existing.findIndex(r => r && r.id === sessionId);
+        if (i >= 0) existing[i] = record; else existing.push(record);
         // Keep the most recent 25 sessions so storage doesn't grow without bound.
-        const trimmed = existing.slice(-25);
-        localStorage.setItem(ARCADE_SESSIONS_KEY, JSON.stringify(trimmed));
+        localStorage.setItem(ARCADE_SESSIONS_KEY, JSON.stringify(existing.slice(-25)));
       } catch (err) {
         // If localStorage is unavailable or full, fail silently rather than break the game.
       }
     }
 
+    function fmtDuration(sec) {
+      const m = Math.floor(sec / 60), s = sec % 60;
+      if (m === 0) return `${s} second${s === 1 ? '' : 's'}`;
+      return `${m} minute${m === 1 ? '' : 's'}${s ? ` and ${s} second${s === 1 ? '' : 's'}` : ''}`;
+    }
+
     function handleVictory() {
-      recordArcadeSession('victory');
+      saveSession('victory');
       playLevelUpSound();
       setTimeout(() => sfxNote(523.25, 'triangle', 0.15, 0.4), 200);
       setTimeout(() => sfxNote(659.25, 'triangle', 0.15, 0.4), 350);
@@ -1936,41 +1970,36 @@
       continuationCard.style.display = 'none';
       endCard.style.display = 'block';
 
-      endHeader.textContent = "GRAND CHAMPION!";
-      endHeader.style.color = "var(--gold)";
-      catchphraseContainer.innerHTML = `<div class="catchphrase catchphrase-win">"I reached the top!"</div>`;
-      endText.textContent = "You conquered all 6 grades, worked with every student classmate, and correctly answered both 6th Grade Challenge questions without any lifelines!";
+      endHeader.textContent = 'You Reached the Top';
+      endHeader.style.color = 'var(--gold)';
+      catchphraseContainer.innerHTML = `<div class="catchphrase catchphrase-win">Grand Champion</div>`;
+      endText.textContent = 'You climbed all 6 grades and answered both 6th Grade questions without lifelines.';
 
-      announce("Grand Champion! You climbed all the way through 6th grade and reached the top of Grade Climb!");
-      setTimeout(() => endHeader.focus(), 60);
-    }
-
-    function handleGameOver() {
-      recordArcadeSession('gameover');
-      qaSection.style.display = 'none';
-      lifelineOutput.classList.remove('active');
-      continuationCard.style.display = 'none';
-      endCard.style.display = 'block';
-
-      endHeader.textContent = "Strike Issued: Game Over";
-      endHeader.style.color = "var(--red)";
-      catchphraseContainer.innerHTML = `<div class="catchphrase catchphrase-loss">"The climb stops here, for now."</div>`;
-      endText.textContent = `Incorrect! The accepted answer was "${currentQuestion.acceptedAnswers[0]}". The climb stops here, for now. Select "Play Again" to restart from 1st Grade and climb higher.`;
-
-      announce(`Strike issued. Game over. The accepted answer was ${currentQuestion.acceptedAnswers[0]}. The climb stops here, for now. Play again to climb higher.`);
-      setTimeout(() => endHeader.focus(), 60);
+      // One results pop-up at the very end, with Email Results, Copy Results, and Skip
+      const durationSeconds = Math.round((Date.now() - sessionStartTime) / 1000);
+      SPRoom.results({
+        label: 'Game Complete',
+        heading: 'You Reached the Top of Grade Climb',
+        sub: 'Your results for this game',
+        emailTitle: 'Grade Climb',
+        lines: [
+          'Result: Grand Champion',
+          'Highest grade: 6th Grade',
+          'Questions correct: ' + questionsCorrectTotal,
+          'Incorrect tries: ' + incorrectTriesTotal,
+          'Lifelines used: ' + lifelinesUsedTotal,
+          'Subjects played: ' + (Array.from(subjectsPlayedSet).join(', ') || 'None'),
+          'Time: ' + fmtDuration(durationSeconds)
+        ],
+        // The student closed the pop-up, so focus moves to the game result
+        onClose: () => setTimeout(() => endHeader.focus(), 60)
+      });
     }
 
     restartBtn.addEventListener('click', () => {
-      initGame();
-      announce("Game reset to 1st Grade.");
+      initGame(true);
     });
   </script>
-<script>
-// Site menu button, the same as every other ScreenPath page
-(function(){var b=document.getElementById('menu-btn'),d=document.getElementById('nav-drawer');if(!b||!d)return;
-b.addEventListener('click',function(){var open=d.hasAttribute('hidden');if(open){d.removeAttribute('hidden');}else{d.setAttribute('hidden','');}
-b.setAttribute('aria-expanded',open?'true':'false');b.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');b.innerHTML=open?'&#10005;':'&#9776;';});})();
-</script>
+
 </body>
 </html>
