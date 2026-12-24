@@ -278,21 +278,13 @@ def fl_group(title, intro, items, img):
 # The planted problems for a new form are planned with Moy before it is built (decided November 2026).
 FL_YOUNGER = [('form-moycheese.html','MoyCheese Online Order','Order burgers, sides, and drinks from a menu that tells you what you added and keeps a running total with tax, with a clean version and a version with real accessibility problems on purpose.')]
 FL_HIGH = [('form-moycheese-application.html','MoyCheese Crew Member Application','Apply for a first job at a restaurant as a storybook character, and earn an interview code. Comes with a clean version and a version with real accessibility problems on purpose.'),
+  ('moycheese-interview.html','MoyCheese Interview','Use your interview code from the application to open a written job interview, and answer the questions by email.'),
   ('form-skills-rental.html','Rental Property Application','Apply to rent a home, with a clean version and a version with real accessibility problems on purpose.')]
 fl_body = hero('Skill Drills','Form Lab',[]) + '<div class="main-wrap narrow">\n' + \
   fl_group('Middle School and Junior High','Everyday forms like ordering food, joining a club, or signing up for a team.',FL_YOUNGER,'form-lab-younger.svg') + \
   fl_group('High School','Forms for work and life after school, like jobs, side jobs, scholarships, college, and housing.',FL_HIGH,'form-lab-high.svg') + \
   '<a class="back-link" href="skill-drills.html">Back to Skill Drills</a>\n</div>'
 page('form-lab.html','Form Lab on ScreenPath','',fl_body,fl_css,'')
-
-# The MoyCheese Interview is the next activity to be built. Until then, the application's
-# "Continue to the Interview" link lands here instead of on a missing page.
-mi_body = hero('Form Lab','MoyCheese Interview',[]) + '''<div class="main-wrap narrow">
-<p>The MoyCheese Interview is coming soon. You will use your interview code from the Crew Member Application to open it.</p>
-<p>Your code is saved on <a href="progress.html">My Progress</a>, so you will not lose it.</p>
-<a class="back-link" href="form-lab.html">Back to Form Lab</a>
-</div>'''
-page('moycheese-interview.html','MoyCheese Interview on ScreenPath','',mi_body,fl_css,'')
 
 # The terms page that the Not Accessible Crew Member Application opens in a new window (planted problem 8).
 mt_body = hero('MoyCheese','Application Terms',[]) + '''<div class="main-wrap narrow">

@@ -1,101 +1,271 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MoyCheese Interview on ScreenPath</title>
-<script>(function(){try{if(localStorage.getItem('sp_theme')==='light')document.documentElement.classList.add('light');}catch(e){}})();</script>
+<link rel="stylesheet" href="form-lab.css">
 <style>
-:root{--bg:#080808;--surface:#111111;--surface-2:#1c1c1c;--border:#2a2a2a;--text:#f0f0f0;--text-muted:#8f8f8f;--green:#39d98a;--green-dim:#0d2e1c;--nav-bg:rgba(8,8,8,0.94);--radius:14px;--font:'SF Pro Display',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--mono:'SF Mono','Fira Code','Consolas',monospace;--ease:0.24s cubic-bezier(.4,0,.2,1);}
-html.light{--bg:#f5f5f7;--surface:#ffffff;--surface-2:#ebebed;--border:#d2d2d4;--text:#1d1d1f;--text-muted:#6e6e73;--nav-bg:rgba(245,245,247,0.94);}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:18px;line-height:1.7;min-height:100vh;overflow-x:hidden;transition:background var(--ease),color var(--ease);}
-.skip-link{position:absolute;top:-120px;left:1rem;background:var(--green);color:#000;padding:.75rem 1.5rem;border-radius:100px;font-weight:700;font-size:.95rem;text-decoration:none;z-index:9999;transition:top .2s;}
-.skip-link:focus{top:1rem;}
-#live{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
-a{color:var(--green);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;}
-a:hover{color:var(--text);}
-a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:3px;}
-nav[role="navigation"]{position:fixed;top:0;left:0;right:0;z-index:500;background:var(--nav-bg);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom:1px solid var(--border);}
-.nav-inner{max-width:1400px;margin:0 auto;padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;}
-.sp-wordmark{display:flex;align-items:center;text-decoration:none;font-size:1.05rem;font-weight:700;color:var(--text);letter-spacing:-.01em;}.sp-wordmark span{color:var(--green);}
-.nav-links{display:flex;align-items:center;gap:.15rem;list-style:none;}
-.nav-links a{color:var(--text-muted);text-decoration:none;font-size:.86rem;font-weight:500;padding:.45rem .8rem;border-radius:100px;white-space:nowrap;}
-.nav-links a:hover{color:var(--text);background:var(--surface-2);}
-.nav-links a[aria-current="page"]{color:var(--green);}
-.menu-btn{display:none;align-items:center;justify-content:center;background:none;border:1px solid var(--border);border-radius:8px;padding:.42rem .55rem;cursor:pointer;color:var(--text-muted);font-size:1.15rem;line-height:1;}
-.nav-drawer{display:flex;flex-direction:column;background:var(--nav-bg);border-top:1px solid var(--border);padding:1rem 1.5rem 1.5rem;}
-.nav-drawer[hidden]{display:none;}
-.nav-drawer a{color:var(--text-muted);text-decoration:none;font-size:1rem;font-weight:500;padding:.65rem 0;border-bottom:1px solid var(--border);}
-.nav-drawer a:last-child{border-bottom:none;}
-.nav-drawer a[aria-current="page"]{color:var(--green);}
-.page-hero{background:#050505;padding:130px 2rem 50px;text-align:center;}
-.page-hero-eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--green);display:block;margin-bottom:1rem;}
-.page-hero h1{font-size:clamp(2.2rem,6vw,4.2rem);font-weight:800;letter-spacing:-.04em;line-height:1.05;color:#fff;margin-bottom:1rem;}
-.page-hero p{font-size:clamp(.95rem,2vw,1.1rem);color:rgba(255,255,255,.62);max-width:560px;margin:0 auto .5rem;line-height:1.65;}
-.main-wrap{max-width:1100px;margin:0 auto;padding:3.5rem 2rem 5rem;}
-.narrow{max-width:820px;margin:0 auto;}
-.lead{color:var(--text-muted);font-size:1rem;max-width:680px;margin-bottom:1.75rem;line-height:1.7;}
-.card-grid{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;max-width:1100px;margin:0 auto;}
-.card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:border-color var(--ease),transform var(--ease);}
-.card:hover{border-color:var(--green);transform:translateY(-3px);}
-.card-img{order:-1;display:block;width:100%;height:auto;aspect-ratio:400/220;}
-.card-body{padding:1.25rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:.5rem;}
-.card h2{font-size:1.25rem;font-weight:700;letter-spacing:-.01em;line-height:1.3;}
-.card-link{color:var(--text);font-size:1.2rem;font-weight:700;line-height:1.3;text-decoration:underline;text-decoration-color:var(--green);text-underline-offset:4px;}
-.card-link:hover{color:var(--green);}
-.card-link::after{content:"";position:absolute;inset:0;z-index:1;}
-.card p{color:var(--text-muted);font-size:.95rem;line-height:1.6;}
-@supports selector(:has(a)){.card-link:focus-visible{outline:none;}.card:has(.card-link:focus-visible){outline:3px solid var(--green);outline-offset:3px;}}
-.note{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:0;padding:1.25rem 1.5rem;margin:0 auto 2rem;max-width:760px;display:flex;flex-direction:column;gap:.6rem;}
-.note p{font-size:.95rem;color:var(--text-muted);}
-.note strong{color:var(--text);}
-.sp-button{display:inline-flex;align-items:center;gap:.5rem;background:var(--surface-2);color:var(--text);font-family:var(--font);font-size:.95rem;font-weight:600;padding:.8rem 1.6rem;border-radius:100px;border:1px solid var(--border);cursor:pointer;text-decoration:none;}
-.sp-button:hover{border-color:var(--green);color:var(--text);}
-.sp-button.primary{background:var(--green);color:#000;border-color:var(--green);}
-.sp-actions{display:flex;gap:.9rem;flex-wrap:wrap;margin:0 0 2rem;}
-.back-link{display:inline-block;margin-top:2.5rem;font-size:.95rem;}
-footer{background:var(--surface);border-top:1px solid var(--border);padding:3rem 2rem 2rem;}
-.sp-footer{max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:.75rem;text-align:center;}
-.sp-footer p{color:var(--text-muted);font-size:.88rem;}
-.sp-footer strong{color:var(--text);}
-.sp-footer .sp-actions{justify-content:center;margin:0;}
-.sp-footer .sp-actions a{color:var(--text-muted);text-decoration:none;font-size:.85rem;padding:.3rem .5rem;}
-.sp-footer .sp-actions a:hover{color:var(--green);}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;}}
-@media (max-width:1024px){.nav-links{display:none;}.menu-btn{display:flex;}}
-@media (max-width:768px){.nav-inner{padding:0 1rem;}.page-hero{padding:110px 1rem 50px;}.main-wrap{padding:2.5rem 1rem 4rem;}.card-grid{grid-template-columns:1fr;}}
-
-.form-group{margin-bottom:2.5rem;}
-.form-group h2{font-size:1.4rem;font-weight:700;margin-bottom:.4rem;}
-.group-head{display:flex;flex-direction:column;gap:1rem;margin-bottom:1.25rem;max-width:760px;}
-.group-text p,.form-group > p{color:var(--text-muted);max-width:760px;}
-.group-img{order:-1;display:block;width:100%;max-width:320px;height:auto;aspect-ratio:400/220;border-radius:var(--radius);}
-@media (min-width:640px){.group-head{flex-direction:row;align-items:center;gap:1.5rem;}.group-img{width:200px;flex-shrink:0;}}
-.form-list{list-style:none;display:flex;flex-direction:column;gap:.9rem;max-width:760px;}
-.form-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.4rem;position:relative;}
-.form-item:hover{border-color:var(--green);}
-.form-item p{color:var(--text-muted);font-size:.95rem;margin-top:.25rem;}
+:root{
+  --bg:#0a0a0a; --surface:#111111; --surface-2:#1a1a1a; --border:#2a2a2a;
+  --text:#f0f0f0; --text-muted:#8f8f8f;
+  --green:#39d98a; --green-dim:#0d2e1c;
+  --red:#ff4d4d; --red-dim:#2e0d0d;
+  --amber:#f5a623; --amber-dim:#2e1f00;
+  --radius:12px;
+  --font:'SF Pro Display',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --mono:'SF Mono','Fira Code','Consolas',monospace;
+}
+.eyebrow{margin-bottom:.25rem;font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);}
+h1{margin-bottom:1.25rem;}
+h2{margin-top:2rem;}
+.field input[type=text],.field textarea{
+  width:100%;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;color:var(--text);
+  padding:.7rem .85rem;font-family:var(--font);font-size:1rem;
+}
+.field textarea{min-height:16rem;}
+#code-form{max-width:22rem;margin-bottom:1.5rem;}
+.details{list-style:none;padding:0;margin:0 0 1rem;}
+.details li{padding:.3rem 0;}
+.step{margin-bottom:1.75rem;}
+#copy-status{margin-top:.75rem;color:var(--green);}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;}}
 </style>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to main content</a>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <div id="live" aria-live="assertive" aria-atomic="true"></div>
+
 <nav role="navigation" aria-label="Main navigation"><div class="nav-inner"><a class="sp-wordmark" href="index.html" aria-label="ScreenPath home">Screen<span>Path</span></a><ul class="nav-links"><li><a href="index.html">Activities</a></li><li><a href="progress.html">My Progress</a></li><li><a href="teachers.html">For Teachers</a></li><li><a href="about.html">About</a></li><li><a href="feedback.html">Feedback</a></li></ul><button id="menu-btn" class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open navigation menu">&#9776;</button></div><div class="nav-drawer" id="nav-drawer" hidden><a href="index.html">Activities</a><a href="progress.html">My Progress</a><a href="teachers.html">For Teachers</a><a href="about.html">About</a><a href="feedback.html">Feedback</a></div></nav>
-<main id="main" tabindex="-1">
-<div class="page-hero"><span class="page-hero-eyebrow" aria-hidden="true">Form Lab</span><h1>MoyCheese Interview</h1></div><div class="main-wrap narrow">
-<p>The MoyCheese Interview is coming soon. You will use your interview code from the Crew Member Application to open it.</p>
-<p>Your code is saved on <a href="progress.html">My Progress</a>, so you will not lose it.</p>
-<a class="back-link" href="form-lab.html">Back to Form Lab</a>
+
+<main id="main-content" tabindex="-1">
+<div class="wrap">
+  <a class="back-link" href="form-lab.html">Back to Form Lab</a>
+
+  <!-- ============ 1. THE INTERVIEW CODE ============ -->
+  <div id="code-section">
+    <p class="eyebrow">Form Lab</p>
+    <h1 id="code-title" tabindex="-1">MoyCheese Interview</h1>
+    <p>Enter the interview code you got when you submitted your MoyCheese application.</p>
+    <form id="code-form" novalidate>
+      <div class="field" id="code-field">
+        <label for="code-input">Interview code <span class="req-text">(required)</span></label>
+        <input type="text" id="code-input" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-required="true">
+        <p class="field-error" id="code-error" hidden></p>
+      </div>
+      <button type="submit" class="btn primary">Open My Invitation</button>
+    </form>
+    <p>No code yet? <a href="form-moycheese-application.html">Fill out the MoyCheese Crew Member Application</a> to get one.</p>
+  </div>
+
+  <!-- ============ 2. THE INVITATION ============ -->
+  <div id="invite-section" hidden>
+    <p class="eyebrow">MoyCheese</p>
+    <h1 id="invite-title" tabindex="-1">Your Interview Invitation</h1>
+    <div class="card" id="invite-message"></div>
+
+    <h2>Your Application</h2>
+    <p id="invite-as"></p>
+    <ul class="details" id="invite-details"></ul>
+
+    <h2>Answer by Email</h2>
+    <div class="step">
+      <p>Starting the interview opens a new email message with the questions already in it. Put your TVI in the To field, write your answer under each question, and send it.</p>
+      <a class="btn primary" id="start-link" href="form-lab.html">Start the Interview</a>
+    </div>
+    <div class="step">
+      <p>If no email message opens, copy the questions and paste them into a new email message.</p>
+      <button type="button" class="btn" id="copy-btn">Copy the Questions</button>
+      <p id="copy-status" role="status"></p>
+      <div class="field" id="copy-fallback" hidden>
+        <label for="copy-text">Interview questions</label>
+        <textarea id="copy-text" readonly></textarea>
+      </div>
+    </div>
+    <div class="step">
+      <p>After you send your answers, come back to this page.</p>
+      <button type="button" class="btn" id="sent-btn">I Sent My Answers</button>
+    </div>
+  </div>
+
+  <!-- ============ 3. THE JOB OFFER ============ -->
+  <div id="offer-section" hidden>
+    <p class="eyebrow">MoyCheese</p>
+    <h1 id="offer-title" tabindex="-1">You Got the Job!</h1>
+    <div class="card" id="offer-message"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn" id="again-btn">Practice the Interview Again</button>
+      <a href="form-lab.html" class="btn">Back to Form Lab</a>
+    </div>
+  </div>
 </div>
 </main>
+
 <footer><div class="sp-footer"><p><strong>ScreenPath</strong>: free screen reader practice.</p><p>Built by Moises Betancourt for screen reader learners everywhere.</p><div class="sp-actions"><a href="progress.html#privacy">How your results are saved</a></div></div></footer>
+
+<script src="form-lab.js"></script>
 <script>
-(function(){var b=document.getElementById('menu-btn'),d=document.getElementById('nav-drawer');if(!b||!d)return;
-b.addEventListener('click',function(){var open=d.hasAttribute('hidden');if(open){d.removeAttribute('hidden');}else{d.setAttribute('hidden','');}
-b.setAttribute('aria-expanded',open?'true':'false');b.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');b.innerHTML=open?'&#10005;':'&#9776;';});})();
-function announce(msg){var el=document.getElementById('live');if(!el)return;el.textContent='';setTimeout(function(){el.textContent=msg;},100);}
+(function () {
+'use strict';
+// The interview happens in the student's own email app. This page writes the email, and never sees,
+// saves, or sends an answer. Moy's design, December 2026: written answers only, sent to the student's TVI.
+// No audio, no scoring, no tips.
+
+// The same five storybook applicants as form-moycheese-application.html. Keep names, codes, and details matching.
+var APPLICANTS = [
+  { code:'CREW 47', name:'Tom Sawyer', role:'Cashier', start:'June 7, 2027',
+    shifts:'Monday evening, Wednesday evening, Friday evening, Saturday morning, and Saturday afternoon',
+    experience:'Painting fences for neighbors',
+    why:'You like talking with people, and you want to save for a bicycle.' },
+  { code:'GRILL 82', name:'Jo March', role:'Grill Cook', start:'June 14, 2027',
+    shifts:'Tuesday evening, Thursday evening, Saturday afternoon, Saturday evening, and Sunday afternoon',
+    experience:'School newspaper editor',
+    why:'You like cooking for your sisters, and you want to save for college.' },
+  { code:'FRIES 36', name:'Anne Shirley', role:'Dining Room', start:'June 1, 2027',
+    shifts:'Monday evening, Tuesday evening, Saturday morning, and Sunday morning',
+    experience:'Library volunteer',
+    why:'You love meeting new people, and you want to make every guest feel welcome.' },
+  { code:'MELT 59', name:'Huck Finn', role:'Prep Cook', start:'June 21, 2027',
+    shifts:'Wednesday evening, Friday evening, Saturday morning, Saturday afternoon, Sunday afternoon, and Sunday evening',
+    experience:'River tour helper',
+    why:'You like working with your hands, and you want to learn how a kitchen runs.' },
+  { code:'SHAKE 21', name:'Alice Carroll', role:'Cashier', start:'June 28, 2027',
+    shifts:'Thursday evening, Friday evening, Sunday morning, and Sunday afternoon',
+    experience:'Tea shop helper',
+    why:'You are curious about how a restaurant works, and you stay calm when things get busy.' }
+];
+
+// To change the interview, edit this list. The numbering follows along.
+var QUESTIONS = [
+  'Tell me about yourself.',
+  'What are your strengths?',
+  'Why do you want to work at MoyCheese?',
+  'Which days and times can you work?',
+  'Tell me about a time you worked with a team.',
+  'What would you do if a customer was upset about an order?',
+  'Do you have any questions for us?'
+];
+
+var OPEN_KEY = 'sp_moycheese_interview_open';
+var applicant = null, openedAt = 0;
+function $(id) { return document.getElementById(id); }
+
+// ── The email: plain text, one question at a time, with room to answer under each ──
+function emailSubject(a) { return 'MoyCheese Interview: ' + a.name + ', ' + a.role; }
+function emailBody(a) {
+  var lines = ['MoyCheese Interview', 'Applicant: ' + a.name, 'Position: ' + a.role, ''];
+  QUESTIONS.forEach(function (q, i) {
+    lines.push('Question ' + (i + 1) + ' of ' + QUESTIONS.length + ': ' + q, 'Answer: ', '', '');
+  });
+  return lines.join('\r\n').replace(/\s+$/, '') + ' ';
+}
+
+// ── Moving between the three steps. The page itself changes, so focus moves to the new heading. ──
+function show(section, title, pageTitle) {
+  ['code-section', 'invite-section', 'offer-section'].forEach(function (id) { $(id).hidden = id !== section; });
+  document.title = pageTitle + ' on ScreenPath';
+  window.scrollTo(0, 0);
+  $(title).focus();
+}
+function writeMessage(box, lines) {
+  box.textContent = '';
+  lines.forEach(function (t) { var p = document.createElement('p'); p.textContent = t; box.appendChild(p); });
+}
+function remember(code) {
+  try { if (code) sessionStorage.setItem(OPEN_KEY, code); else sessionStorage.removeItem(OPEN_KEY); } catch (e) {}
+}
+
+// Capitals, spaces, and punctuation never matter
+function clean(s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+function findApplicant(typed) {
+  return APPLICANTS.filter(function (a) { return clean(a.code) === clean(typed); })[0] || null;
+}
+
+function openInvitation(a) {
+  applicant = a; openedAt = Date.now(); remember(a.code);
+  writeMessage($('invite-message'), [
+    'Hi ' + a.name.split(' ')[0] + ',',
+    'Thank you for applying to MoyCheese. We liked your application, and we would like to interview you for the ' + a.role + ' position.',
+    'This is a written interview. Please answer our questions by email.',
+    'The MoyCheese Manager'
+  ]);
+  $('invite-as').textContent = 'You are interviewing as ' + a.name + '. This is what you put on the application.';
+  var list = $('invite-details'); list.textContent = '';
+  [['Position', a.role], ['Shifts you can work', a.shifts], ['Experience', a.experience], ['Why you applied', a.why]].forEach(function (d) {
+    var li = document.createElement('li'); li.textContent = d[0] + ': ' + d[1]; list.appendChild(li);
+  });
+  $('start-link').href = 'mailto:?subject=' + encodeURIComponent(emailSubject(a)) + '&body=' + encodeURIComponent(emailBody(a));
+  $('copy-status').textContent = ''; $('copy-fallback').hidden = true;
+  show('invite-section', 'invite-title', 'Your MoyCheese Interview Invitation');
+}
+
+function codeError(message) {
+  var input = $('code-input'), alreadyThere = document.activeElement === input;
+  $('code-error').textContent = message; $('code-error').hidden = !message;
+  $('code-field').classList.toggle('invalid', !!message);
+  if (message) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', 'code-error');
+    // Moving to the field reads the message with it. When focus never left the field, announce it instead, so it is heard once.
+    if (alreadyThere) FL.announce(message); else input.focus(); }
+  else { input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); }
+}
+
+$('code-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var typed = $('code-input').value, a = findApplicant(typed);
+  if (a) { codeError(''); openInvitation(a); return; }
+  codeError((clean(typed) ? 'That code does not match. Check it and try again.' : 'Enter your interview code.') +
+    ' You can find your code on the last page of the application or on My Progress.');
+});
+
+// ── Copy, for devices with no email app ──
+$('copy-btn').addEventListener('click', function () {
+  var text = emailBody(applicant);
+  function done() { $('copy-status').textContent = ''; setTimeout(function () { $('copy-status').textContent = 'Questions copied.'; }, 100); }
+  function byHand() {
+    $('copy-status').textContent = ''; $('copy-fallback').hidden = false;
+    $('copy-text').value = text; $('copy-text').focus(); $('copy-text').select();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, byHand);
+  else byHand();
+});
+
+// ── The page cannot tell whether an email was sent, so the student says when it was ──
+$('sent-btn').addEventListener('click', function () {
+  var a = applicant;
+  FL.saveSession({ category: 'MoyCheese Interview', attempts: null, elapsedSeconds: Math.round((Date.now() - openedAt) / 1000) });
+  remember('');
+  writeMessage($('offer-message'), [
+    'Hi ' + a.name.split(' ')[0] + ',',
+    'Thank you for your interview. We would like to offer you the ' + a.role + ' position at MoyCheese. Your first day is ' + a.start + '.',
+    'Welcome to the team!',
+    'The MoyCheese Manager'
+  ]);
+  show('offer-section', 'offer-title', 'You Got the Job at MoyCheese');
+});
+
+$('again-btn').addEventListener('click', function () {
+  applicant = null; $('code-input').value = '';
+  show('code-section', 'code-title', 'MoyCheese Interview');
+});
+
+// Web email can replace this page. Coming back then reopens the same invitation, so the code is not needed twice.
+(function () {
+  var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null, code = null;
+  if (!nav || nav.type !== 'back_forward') return;
+  try { code = sessionStorage.getItem(OPEN_KEY); } catch (e) {}
+  var a = code && findApplicant(code);
+  if (a) openInvitation(a);
+})();
+
+// ── Site menu button, the same as every other ScreenPath page ──
+$('menu-btn').addEventListener('click', function () {
+  var d = $('nav-drawer'), open = d.hidden;
+  d.hidden = !open;
+  this.setAttribute('aria-expanded', open ? 'true' : 'false');
+  this.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+  this.innerHTML = open ? '&#10005;' : '&#9776;';
+});
+})();
 </script>
 </body>
 </html>
