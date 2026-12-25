@@ -265,7 +265,7 @@ td input[type="checkbox"]:focus-visible{outline:2px solid var(--amber);outline-o
         </div>
         <div class="gate-actions">
           <button type="button" id="gate-continue-btn" class="btn btn-primary" disabled aria-describedby="gate-note">Continue to Room 1</button>
-          <p class="gate-note" id="gate-note">Choose a screen reader and a mode above to continue. Both choices apply to all four rooms, so you will not be asked again.</p>
+          <p class="gate-note" id="gate-note">Choose a screen reader and a mode above to continue. Both choices apply to all four rooms. You can change them each time you come back to Room 1.</p>
         </div>
       </div>
     </div>
@@ -605,20 +605,20 @@ td input[type="checkbox"]:focus-visible{outline:2px solid var(--amber);outline-o
   }
 
 
-  // ── Landing gate: screen reader and mode, once for the whole series ──
+  // ── Landing gate: screen reader and mode, asked each time Room 1 opens ──
   (function(){
     var gate=$('landing-gate'),roomContent=$('room-content');
     var srSelect=$('gate-screen-reader'),modeSelect=$('gate-mode');
     var continueBtn=$('gate-continue-btn'),modeHelp=$('gate-mode-help');
     function checkReady(){continueBtn.disabled=!(srSelect.value!==''&&modeSelect.value!=='');}
     srSelect.addEventListener('change',checkReady);
-    modeSelect.addEventListener('change',function(){
-      checkReady();
+    function showModeHelp(){
       if(modeSelect.value==='practice')modeHelp.textContent='Practice mode: the timer never starts. You can take as long as you need.';
       else if(modeSelect.value==='challenge')modeHelp.textContent='Challenge mode: Room 1 gives you 6 minutes, Room 2 gives you 5, Room 3 gives you 4, Room 4 gives you 3.';
       else if(modeSelect.value==='moy')modeHelp.textContent='Mr. Moy Mode: half the Challenge time. Room 1 gives you 3 minutes, Room 2 gives you 2 and a half, Room 3 gives you 2, Room 4 gives you 1 and a half. Can you keep up with Mr. Moy?';
       else modeHelp.textContent='';
-    });
+    }
+    modeSelect.addEventListener('change',function(){checkReady();showModeHelp();});
     function revealRoomContent(focusHeading){
       gate.hidden=true;
       roomContent.hidden=false;
@@ -636,15 +636,14 @@ td input[type="checkbox"]:focus-visible{outline:2px solid var(--amber);outline-o
         localStorage.setItem('sp_grocery_mode',mode);
         var s=ensureSess();s.screenReader=sr;saveSess(s);
       }catch(e){}
-      if(mode==='moy'){SPRoom.reloadAfterSetup('Settings saved. Room 1, The Entrance, is ready.');return;}
+      if(SPRoom.clockNeedsReload(mode)){SPRoom.reloadAfterSetup('Settings saved. Room 1, The Entrance, is ready.');return;}
       practiceMode=(mode==='practice');
       initTimerArea();
       revealRoomContent(true);
     });
-    try{
-      var savedMode=localStorage.getItem('sp_grocery_mode'),savedSR=localStorage.getItem('sp_grocery_screenreader');
-      if(savedMode&&savedSR){practiceMode=(savedMode==='practice');revealRoomContent(false);}
-    }catch(e){}
+    // Straight after this screen or Try Again, go to the room. Otherwise ask, with the last choices filled in.
+    if(SPRoom.setupDone())revealRoomContent(false);
+    else{SPRoom.fillSetup(srSelect,modeSelect,'sp_grocery_mode');checkReady();showModeHelp();}
   })();
   var ITEMS=[{"id": "apples", "n": "Gala apples", "s": "3 pound bag", "dept": "Produce"}, {"id": "carrots", "n": "Baby carrots", "s": "2 pound bag", "dept": "Produce"}, {"id": "milk", "n": "2% milk", "s": "1 gallon", "dept": "Dairy and Eggs"}, {"id": "mozz", "n": "Shredded mozzarella", "s": "8 ounces", "dept": "Dairy and Eggs"}, {"id": "bread", "n": "Whole wheat bread", "s": "1 loaf", "dept": "Bakery"}, {"id": "icecream", "n": "Vanilla ice cream", "s": "1.5 quarts", "dept": "Frozen"}, {"id": "spaghetti", "n": "Spaghetti", "s": "16 ounces", "dept": "Pantry"}, {"id": "marinara", "n": "Marinara sauce", "s": "24 ounce jar", "dept": "Pantry"}, {"id": "crumbs", "n": "Plain breadcrumbs", "s": "15 ounce canister", "dept": "Pantry"}, {"id": "chicken", "n": "Chicken breasts", "s": "1.5 pounds", "dept": "Meat and Seafood"}, {"id": "water", "n": "Sparkling water", "s": "pack of 12", "dept": "Beverages"}, {"id": "towels", "n": "Paper towels", "s": "pack of 6", "dept": "Household"}];
   var DEPTS=["Bakery", "Beverages", "Dairy and Eggs", "Floral", "Frozen", "Household", "Meat and Seafood", "Pantry", "Pharmacy", "Produce"];

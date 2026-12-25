@@ -280,7 +280,7 @@
       ['sp_room1_complete','sp_room2_complete','sp_room3_complete',
        'sp_room1_time','sp_room2_time','sp_room3_time',
        'sp_room1_attempts','sp_room2_attempts','sp_room3_attempts',
-       'sp_school_sessions','sp_school_current_session','sp_sr_choice'].forEach(function(k){
+       'sp_school_sessions','sp_school_current_session','sp_sr_choice','sp_school_mode','sp_school_screenreader'].forEach(function(k){
         try { localStorage.removeItem(k); } catch(e){}
       });
       renderSchoolHistory();
@@ -531,7 +531,7 @@
     function resetDoctor() {
       if (!confirm('This will delete all progress and session history for The Doctor\'s Visit. This cannot be undone. Are you sure?')) return;
       ['sp_doctor_room1_complete','sp_doctor_room2_complete','sp_doctor_room3_complete','sp_doctor_room4_complete',
-       'sp_doctor_sessions','sp_doctor_current_session'].forEach(function(k){
+       'sp_doctor_sessions','sp_doctor_current_session','sp_doctor_mode','sp_doctor_screenreader'].forEach(function(k){
         try { localStorage.removeItem(k); } catch(e){}
       });
       renderDoctorHistory();

@@ -216,7 +216,7 @@
       <div class="librarian-note" id="librarian-note-box">
         <span class="librarian-note-label" aria-hidden="true">// Note on the Circulation Desk</span>
         <h3 id="lib-note-heading">Ms. Rivera's Note</h3>
-        <p id="lib-note-text">Press the start button below to reveal Ms. Rivera's note and unlock the library shelves.</p>
+        <p id="lib-note-text">The note is still folded. It opens when you start.</p>
       </div>
     </div>
 
@@ -234,7 +234,7 @@
           </button>
         </div>
         <p class="sound-note">Sound effects play during the room including timer warnings and feedback when you open a book. Turn them off here before starting if you prefer silence.</p>
-        <p class="timer-instructions" id="timer-instructions">Read Ms. Rivera's note above. When you are ready press the button below to unlock the library shelves and start the five minute clock.</p>
+        <p class="timer-instructions" id="timer-instructions">When you are ready, choose Start to unlock the library shelves and start the five minute clock. Ms. Rivera's note then appears above and tells you which books to find.</p>
         <span id="timer-display" aria-live="off" aria-label="Time remaining: 5 minutes 0 seconds">5:00</span>
         <div>
           <button class="btn btn-primary" id="start-btn" onclick="startTimer()">
@@ -504,14 +504,18 @@
         const tdG=document.createElement('td');tdG.innerHTML='<span class="book-genre">'+book.genre+'</span>';tr.appendChild(tdG);
         const tdS=document.createElement('td');
         if(book.isTarget||book.hasWrongLink){
-          const btn=document.createElement('button');
+          // A real link, because this room practices links. The page's links list finds it.
+          const btn=document.createElement('a');
           btn.className='book-link';
+          btn.href='#'+uid+'-fb';
           btn.textContent='Display copy: Open book';
           btn.setAttribute('aria-label','Display copy: Open book, '+book.title);
           btn.id=uid+'-btn';
           const fb=document.createElement('div');
           fb.className='book-feedback';fb.id=uid+'-fb';fb.setAttribute('role','alert');
-          btn.addEventListener('click',()=>{
+          btn.addEventListener('click',e=>{
+            e.preventDefault();
+            if(btn.getAttribute('aria-disabled')==='true')return; // already opened
             if(book.isTarget){handleCorrect(pageNum,btn,fb);}
             else{handleWrong(btn,fb);}
           });
@@ -525,7 +529,7 @@
 
     function handleCorrect(pageNum,btn,fb){
       sfxFound();
-      btn.classList.add('correct-link');btn.disabled=true;
+      btn.classList.add('correct-link');btn.setAttribute('aria-disabled','true');
       fb.removeAttribute('role');
       fb.className='book-feedback correct-fb';fb.textContent=pageNum===3?'You found it. The code is inside the back cover.':'You found it. A note falls out from between the pages.';
       const chain=currentSeries;
@@ -548,7 +552,7 @@
 
     function handleWrong(btn,fb){
       wrongCount++;sfxWrong();
-      btn.classList.add('wrong-link');btn.disabled=true;
+      btn.classList.add('wrong-link');btn.setAttribute('aria-disabled','true');
       var hintNote=noteMiss();
       fb.className='book-feedback wrong';fb.textContent='That is not the right book. Check the series reminder at the top of the page and read the Title column carefully before trying again.'+hintNote;
       announce('Wrong book. That is not part of Ms. Rivera\'s series. Check the series reminder and read the Title column carefully.'+hintNote);
@@ -620,6 +624,8 @@
       selectSeries(false);
       populateLibrarianNote();
       setReminders();
+      // "A Star Wars novel" becomes "a Star Wars novel" in the middle of a sentence
+      const seriesInText=currentSeries.reminder.charAt(0).toLowerCase()+currentSeries.reminder.slice(1);
       buildTable('page1-tbody',currentSeries.targets[0],1);
       const lz=document.getElementById('library-zone');
       lz.classList.remove('library-locked');lz.removeAttribute('aria-hidden');lz.removeAttribute('inert');
@@ -630,11 +636,11 @@
         const d=document.getElementById('timer-display');
         d.textContent='No limit';
         d.setAttribute('aria-label','Practice mode: no time limit');
-        document.getElementById('timer-instructions').textContent='Library is open. Practice mode: no deadline. Read Ms. Rivera\'s note, then navigate the Fiction shelf table to find the '+currentSeries.reminder+'.';
-        announce('Library unlocked. Practice mode: no deadline. Ms. Rivera\'s note is now visible above. Navigate the Fiction shelf table and find the '+currentSeries.reminder+'. Activate its display link to open it.');
+        document.getElementById('timer-instructions').textContent='Library is open. Practice mode: no deadline. Read Ms. Rivera\'s note, then navigate the Fiction shelf table to find '+seriesInText+'.';
+        announce('Library unlocked. Practice mode: no deadline. Ms. Rivera\'s note is now open above. Navigate the Fiction shelf table and find '+seriesInText+'. Activate its display link to open it.');
       } else {
-        document.getElementById('timer-instructions').textContent='Library is open. Read Ms. Rivera\'s note, then navigate the Fiction shelf table to find the '+currentSeries.reminder+'. Five minutes on the clock.';
-        announce('Library unlocked. Five minutes. Ms. Rivera\'s note is now visible above. Navigate the Fiction shelf table and find the '+currentSeries.reminder+'. Activate its display link to open it.');
+        document.getElementById('timer-instructions').textContent='Library is open. Read Ms. Rivera\'s note, then navigate the Fiction shelf table to find '+seriesInText+'. Five minutes on the clock.';
+        announce('Library unlocked. Five minutes. Ms. Rivera\'s note is now open above. Navigate the Fiction shelf table and find '+seriesInText+'. Activate its display link to open it.');
       }
       interval=setInterval(tick,1000);
     }

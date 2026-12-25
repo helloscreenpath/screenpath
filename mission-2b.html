@@ -112,7 +112,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
 
     <div class="skill-focus">
       <span class="skill-focus-label">Screen Reader Skill Focus</span>
-      <p>Practice focused auditory attention. Count every tone in the sequence, nothing else matters until it ends. You can replay the sequence as many times as you need, but each replay uses time from the same clock, so it pays to listen closely the first time instead of leaning on repeats.</p>
+      <p>Practice focused auditory attention. Count every tone in the sequence, nothing else matters until it ends. Each tone is one short, high beep, and the tones are not evenly spaced. You can replay the sequence as many times as you need, but each replay uses time from the same clock, so it pays to listen closely the first time instead of leaning on repeats.</p>
     </div>
 
     <div class="timer-area">
@@ -123,8 +123,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
           <span id="sound-text">On</span>
         </button>
       </div>
-      <p class="sound-note">Sound effects cover timer warnings and feedback on your answer, not the hearing screening tones themselves, so turning them off will not affect the test. Turn them off here before starting if you prefer silence otherwise.</p>
-      <p class="timer-instructions" id="timer-instructions">Explore the room if you like. When you are ready, press the button below to begin your hearing screening and start the three minute clock.</p>
+      <p class="sound-note">Sound effects cover timer warnings and feedback on your answer, not the hearing screening tones themselves, so turning them off will not affect the test. While the tones play, every other sound and every time warning waits until they finish. Turn sound effects off here before starting if you prefer silence otherwise.</p>
+      <p class="timer-instructions" id="timer-instructions">Explore the room if you like. When you are ready, choose Start to begin your hearing screening and the three minute clock. After Start there are a few seconds of quiet, and then the tones begin.</p>
       <span id="timer-display" aria-live="off" aria-label="Time remaining: 3 minutes 0 seconds">3:00</span>
       <div>
         <button class="btn btn-primary" id="start-timer-btn" onclick="startScreening()">Start: Begin Hearing Screening</button>
@@ -132,10 +132,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
     </div>
 
     <div class="audio-challenge-card">
-      <button class="play-beats-btn" id="replay-btn" onclick="playTones()" disabled aria-label="Play Tones Again, replay the tone sequence">
+      <button class="play-beats-btn" id="replay-btn" onclick="playTones(QUIET_AFTER_REPLAY)" disabled aria-label="Play Tones Again, replay the tone sequence">
         <span aria-hidden="true">▶</span> Play Tones Again
       </button>
-      <p class="monitor-status" id="monitor-status" role="status" aria-live="polite" aria-atomic="true">Your hearing screening will begin when you press Start above.</p>
+      <p class="monitor-status" id="monitor-status">Your hearing screening will begin when you choose Start above.</p>
     </div>
 
     <form id="beat-form" novalidate class="input-group">
@@ -208,32 +208,43 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
   })();
 
   let audioCtx=null,targetBeatCount=0,isPlaying=false,playbackDone=false,attempts=0;
+  let playbackTimer=null,scheduledTones=[],warningHeld=false;
   targetBeatCount=Math.floor(Math.random()*9)+6; // 6 to 14 tones
 
-  function playTones(){
-    if(isPlaying)return;
+  // Quiet time before the first tone, so the screen reader has finished speaking.
+  // Start is followed by a spoken message, so it waits longer than a replay does.
+  const QUIET_AFTER_START=6,QUIET_AFTER_REPLAY=2.5;
+
+  function playTones(quiet){
+    if(isPlaying||!started||complete)return;
     if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
     if(audioCtx.state==='suspended')audioCtx.resume();
     isPlaying=true;
     const replayBtn=document.getElementById('replay-btn');
-    replayBtn.disabled=true;
+    // Shown but not announced, and the button does not change: anything spoken now would cover the tones
     document.getElementById('monitor-status').textContent='Playing the tone sequence. Listen closely.';
 
-    let startTime=audioCtx.currentTime+1.2;
+    let startTime=audioCtx.currentTime+quiet;
     for(let i=0;i<targetBeatCount;i++){
-      scheduleBeep(startTime,880,0.08);
-      scheduleBeep(startTime+0.12,660,0.06);
+      scheduleBeep(startTime,880,0.2);
       startTime+=0.65+Math.random()*0.55;
     }
     const totalDuration=(startTime-audioCtx.currentTime)*1000;
-    setTimeout(function(){
-      isPlaying=false;playbackDone=true;
-      replayBtn.disabled=!started||complete;
-      document.getElementById('beat-input').disabled=complete;
-      document.getElementById('submit-btn').disabled=complete;
-      document.getElementById('monitor-status').textContent='Playback finished. Enter the number of tones you counted below, or press Play Tones Again to listen once more.';
-      announce('Playback finished. Enter the number of tones you counted.');
+    playbackTimer=setTimeout(function(){
+      isPlaying=false;playbackDone=true;scheduledTones=[];
+      replayBtn.disabled=false;
+      document.getElementById('beat-input').disabled=false;
+      document.getElementById('submit-btn').disabled=false;
+      document.getElementById('monitor-status').textContent='Playback finished. Enter the number of tones you counted below, or choose Play Tones Again to listen once more.';
+      announce('Playback finished. Enter the number of tones you counted.'+(warningHeld?' '+fmtElapsed(secondsLeft)+' remaining.':''));
+      warningHeld=false;
     },totalDuration);
+  }
+  // Time ran out in the middle of a sequence: silence the rest of it
+  function stopTones(){
+    clearTimeout(playbackTimer);
+    scheduledTones.forEach(function(osc){try{osc.stop();}catch(e){}});
+    scheduledTones=[];isPlaying=false;warningHeld=false;
   }
   function scheduleBeep(time,freq,duration){
     const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
@@ -242,7 +253,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
     gain.gain.linearRampToValueAtTime(0.3,time+0.01);
     gain.gain.exponentialRampToValueAtTime(0.001,time+duration);
     osc.connect(gain);gain.connect(audioCtx.destination);
-    osc.start(time);osc.stop(time+duration);
+    osc.start(time);osc.stop(time+duration);scheduledTones.push(osc);
   }
 
   let soundEnabled=true;
@@ -260,8 +271,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
       o.start(ctx.currentTime+dl);o.stop(ctx.currentTime+dl+d+0.05);
     }catch(e){}
   }
-  function sfxStart(){tone(440,.12,'square',.28,0);tone(554,.12,'square',.28,.13);tone(659,.22,'square',.32,.26);}
-  function sfxPing(){tone(880,.07,'sine',.3,0);tone(880,.07,'sine',.3,.14);}
+  // No start sound in this room, and a long low note for the minutes, so neither can be counted as a tone
+  function sfxPing(){tone(294,.6,'triangle',.4,0);}
   function sfxWarn(){tone(1100,.09,'square',.3,0);tone(1100,.09,'square',.3,.17);tone(1100,.09,'square',.3,.34);}
   function sfxTick(){tone(1400,.04,'square',.18,0);}
   function sfxFail(){tone(660,.22,'sawtooth',.38,0);tone(550,.22,'sawtooth',.38,.25);tone(440,.22,'sawtooth',.38,.5);}
@@ -284,19 +295,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
     started=true;
     SPRoom.markStarted('start-timer-btn',practiceMode);
     const tog=document.getElementById('sound-toggle');tog.disabled=true;tog.setAttribute('aria-disabled','true');
-    sfxStart();
+    if(narSpeaking){stopNar();updateNarStatus('');}
     if(practiceMode){
       const d=document.getElementById('timer-display');
       d.textContent='No limit';
       d.setAttribute('aria-label','Practice mode: no time limit');
       document.getElementById('timer-instructions').textContent='Listening in progress. Practice mode: no deadline, replay the sequence as many times as you need.';
-      announce('Hearing screening started. Practice mode: no deadline. Listen for the tone sequence, which begins now.');
     } else {
       document.getElementById('timer-instructions').textContent='Listening in progress. The clock above keeps running, including while you replay the sequence.';
-      announce('Hearing screening started. Three minutes. Listen for the tone sequence, which begins now.');
     }
+    announce('Started. Listen for the tones.');
     interval=setInterval(tick,1000);
-    playTones();
+    playTones(QUIET_AFTER_START);
   }
   function tick(){
     if(complete)return;
@@ -304,9 +314,17 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
     secondsLeft--;elapsed++;
     updateDisplay();
     const m=Math.floor(secondsLeft/60),s=secondsLeft%60;
+    const d=document.getElementById('timer-display');
+    if(secondsLeft===30)d.classList.add('warning');
+    if(secondsLeft===10){d.classList.remove('warning');d.classList.add('critical');}
+    if(isPlaying&&secondsLeft>0){
+      // Nothing may sound or speak over the tones. The time left is announced when they finish.
+      if((s===0&&m>0)||secondsLeft===30||secondsLeft===10)warningHeld=true;
+      return;
+    }
     if(s===0&&m>0){sfxPing();announce(m===1?'One minute remaining.':m+' minutes remaining.');}
-    if(secondsLeft===30){document.getElementById('timer-display').classList.add('warning');sfxWarn();announce('Thirty seconds remaining.');}
-    if(secondsLeft===10){const d=document.getElementById('timer-display');d.classList.remove('warning');d.classList.add('critical');announce('Ten seconds remaining.');}
+    if(secondsLeft===30){sfxWarn();announce('Thirty seconds remaining.');}
+    if(secondsLeft===10)announce('Ten seconds remaining.');
     if(secondsLeft<=10&&secondsLeft>0)sfxTick();
     if(secondsLeft<=0){clearInterval(interval);handleTimeExpired();}
   }
@@ -320,6 +338,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
 
   function handleTimeExpired(){
     complete=true;
+    stopTones();
     sfxFail();
     document.getElementById('beat-form').querySelectorAll('input,button').forEach(function(el){el.disabled=true;});
     document.getElementById('replay-btn').disabled=true;
@@ -333,7 +352,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
     const feedback=document.getElementById('feedback-msg');
     feedback.className='feedback-box';feedback.style.display='';feedback.textContent='';
     document.getElementById('beat-form').querySelectorAll('input,button').forEach(function(el){el.disabled=false;});
-    document.getElementById('replay-btn').disabled=!playbackDone;
+    document.getElementById('replay-btn').disabled=false;
     const d=document.getElementById('timer-display');
     d.classList.remove('warning','critical');
     d.textContent='No limit';
@@ -426,7 +445,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
 
   // ── Room settings for the shared escape room script ──
   SPRoom.init({modeKey:'sp_doctor_mode',hintWhere:'below the Confirm Your Count button',hints:[
-    'Count each tone as it plays and ignore every other sound. Wait for the sequence to end before you type your answer.',
+    'Count each beep as one tone. Wait for the sequence to end before you type your answer.',
     'Replay the sequence and count again. If your two counts are different, replay once more and go with the number you heard twice.'
   ]});
 </script>

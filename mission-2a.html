@@ -169,7 +169,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
         </div>
         <div class="gate-actions">
           <button type="button" id="gate-continue-btn" class="btn btn-primary" disabled aria-describedby="gate-note">Continue to Room 1</button>
-          <p class="gate-note" id="gate-note">Choose a screen reader and a mode above to continue. Both choices apply to all four rooms, you will not be asked again.</p>
+          <p class="gate-note" id="gate-note">Choose a screen reader and a mode above to continue. Both choices apply to all four rooms. You can change them each time you come back to Room 1.</p>
         </div>
       </div>
     </div>
@@ -343,7 +343,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
   // ── Practice vs Challenge: set by the landing gate below ───────
   let practiceMode=false;
 
-  // ── Landing gate: screen reader and practice or challenge, chosen once for all four rooms ──
+  // ── Landing gate: screen reader and practice or challenge, asked each time Room 1 opens ──
   (function(){
     var gate=document.getElementById('landing-gate');
     var roomContent=document.getElementById('room-content');
@@ -356,8 +356,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
       continueBtn.disabled=!(srSelect.value!==''&&modeSelect.value!=='');
     }
     srSelect.addEventListener('change',checkReady);
-    modeSelect.addEventListener('change',function(){
-      checkReady();
+    function showModeHelp(){
       if(modeSelect.value==='practice'){
         modeHelp.textContent='Practice mode: the timer never starts. You can take as long as you need.';
       } else if(modeSelect.value==='challenge'){
@@ -367,6 +366,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
       } else {
         modeHelp.textContent='';
       }
+    }
+    modeSelect.addEventListener('change',function(){
+      checkReady();
+      showModeHelp();
       if(modeHelp.textContent)announce(modeHelp.textContent);
     });
 
@@ -396,34 +399,40 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
         if(sess.workDates.indexOf(today)===-1)sess.workDates.push(today);
         localStorage.setItem('sp_doctor_current_session',JSON.stringify(sess));
       }catch(e){}
-      if(mode==='moy'){SPRoom.reloadAfterSetup('Settings saved. Room 1, The Check-In Desk, is ready.');return;}
+      if(SPRoom.clockNeedsReload(mode)){SPRoom.reloadAfterSetup('Settings saved. Room 1, The Check-In Desk, is ready.');return;}
       practiceMode=(mode==='practice');
       revealRoomContent(true);
     });
 
-    // If a student already made both choices (e.g. returning to Room 1), skip straight to the room.
-    try{
-      var savedMode=localStorage.getItem('sp_doctor_mode');
-      var savedSR=localStorage.getItem('sp_doctor_screenreader');
-      if(savedMode&&savedSR){
-        practiceMode=(savedMode==='practice');
-        revealRoomContent(false);
-      }
-    }catch(e){}
+    // Straight after this screen or Try Again, go to the room. Otherwise ask, with the last choices filled in.
+    if(SPRoom.setupDone()){
+      try{practiceMode=(localStorage.getItem('sp_doctor_mode')==='practice');}catch(e){}
+      revealRoomContent(false);
+    } else {
+      SPRoom.fillSetup(srSelect,modeSelect,'sp_doctor_mode');
+      checkReady();
+      showModeHelp();
+    }
   })();
 
   // ── Patient profiles ───────────────────────────
+  // Every patient is 13 on the day of the visit, the same age as the last row of the growth history in Room 3
+  function bornOn(monthDay){
+    const now=new Date(),p=monthDay.split('/').map(Number);
+    const hadBirthday=now.getMonth()+1>p[0]||(now.getMonth()+1===p[0]&&now.getDate()>=p[1]);
+    return monthDay+'/'+(now.getFullYear()-13-(hadBirthday?0:1));
+  }
   const patientProfiles=[
-    {file:"101",name:"Jordan Rivera",dob:"04/12/2011",reason:"Annual Wellness Checkup",doctor:"Dr. Ramos (Pediatrics)",status:"Ready for Exam Room"},
-    {file:"102",name:"Taylor Vance",dob:"08/19/2010",reason:"Sports Physical Exam",doctor:"Dr. Chen (General Health)",status:"Pending Verification"},
-    {file:"103",name:"Morgan Bailey",dob:"11/03/2012",reason:"Follow-up Consultation",doctor:"Dr. Patel (Family Medicine)",status:"Ready for Exam Room"},
-    {file:"104",name:"Sam Miller",dob:"02/25/2009",reason:"Annual Wellness Checkup",doctor:"Dr. Nguyen (Adolescent Medicine)",status:"Pending Verification"},
-    {file:"105",name:"Casey Avery",dob:"06/14/2011",reason:"Sports Physical Exam",doctor:"Dr. Okafor (Pediatrics)",status:"Ready for Exam Room"},
-    {file:"106",name:"Alex Mercer",dob:"09/30/2010",reason:"Follow-up Consultation",doctor:"Dr. Silva (Family Medicine)",status:"Incomplete Records"},
-    {file:"107",name:"Riley Cooper",dob:"01/18/2012",reason:"Annual Wellness Checkup",doctor:"Dr. Kim (General Health)",status:"Ready for Exam Room"},
-    {file:"108",name:"Dakota Hayes",dob:"05/07/2011",reason:"Sports Physical Exam",doctor:"Dr. Alvarez (Adolescent Medicine)",status:"Pending Verification"},
-    {file:"109",name:"Reese Bennett",dob:"12/22/2009",reason:"Follow-up Consultation",doctor:"Dr. Whitfield (Family Medicine)",status:"Ready for Exam Room"},
-    {file:"110",name:"Quinn Sanders",dob:"07/11/2010",reason:"Annual Wellness Checkup",doctor:"Dr. Osei (Pediatrics)",status:"Ready for Exam Room"}
+    {file:"101",name:"Jordan Rivera",dob:bornOn("04/12"),reason:"Annual Wellness Checkup",doctor:"Dr. Ramos (Pediatrics)",status:"Ready for Exam Room"},
+    {file:"102",name:"Taylor Vance",dob:bornOn("08/19"),reason:"Sports Physical Exam",doctor:"Dr. Chen (General Health)",status:"Pending Verification"},
+    {file:"103",name:"Morgan Bailey",dob:bornOn("11/03"),reason:"Follow-up Consultation",doctor:"Dr. Patel (Family Medicine)",status:"Ready for Exam Room"},
+    {file:"104",name:"Sam Miller",dob:bornOn("02/25"),reason:"Annual Wellness Checkup",doctor:"Dr. Nguyen (Adolescent Medicine)",status:"Pending Verification"},
+    {file:"105",name:"Casey Avery",dob:bornOn("06/14"),reason:"Sports Physical Exam",doctor:"Dr. Okafor (Pediatrics)",status:"Ready for Exam Room"},
+    {file:"106",name:"Alex Mercer",dob:bornOn("09/30"),reason:"Follow-up Consultation",doctor:"Dr. Silva (Family Medicine)",status:"Incomplete Records"},
+    {file:"107",name:"Riley Cooper",dob:bornOn("01/18"),reason:"Annual Wellness Checkup",doctor:"Dr. Kim (General Health)",status:"Ready for Exam Room"},
+    {file:"108",name:"Dakota Hayes",dob:bornOn("05/07"),reason:"Sports Physical Exam",doctor:"Dr. Alvarez (Adolescent Medicine)",status:"Pending Verification"},
+    {file:"109",name:"Reese Bennett",dob:bornOn("12/22"),reason:"Follow-up Consultation",doctor:"Dr. Whitfield (Family Medicine)",status:"Ready for Exam Room"},
+    {file:"110",name:"Quinn Sanders",dob:bornOn("07/11"),reason:"Annual Wellness Checkup",doctor:"Dr. Osei (Pediatrics)",status:"Ready for Exam Room"}
   ];
   let currentTarget=null;
   (function(){

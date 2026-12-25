@@ -224,19 +224,21 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
   })();
 
   const baseVisits=[
-    {age:"Infant (Age 1)",baseW:22,baseH:30,baseBmi:17.2},
-    {age:"Toddler (Age 2)",baseW:29,baseH:35,baseBmi:15.8},
-    {age:"Preschool (Age 3)",baseW:34,baseH:38,baseBmi:15.6},
-    {age:"Pre-K (Age 4)",baseW:41,baseH:42,baseBmi:15.4},
-    {age:"Kindergarten (Age 5)",baseW:47,baseH:45,baseBmi:15.3},
-    {age:"1st Grade (Age 6)",baseW:55,baseH:49,baseBmi:15.1},
-    {age:"3rd Grade (Age 8)",baseW:68,baseH:53,baseBmi:16.0},
-    {age:"5th Grade (Age 10)",baseW:83,baseH:58,baseBmi:16.8},
-    {age:"Middle School (Age 11)",baseW:97,baseH:61,baseBmi:17.4},
-    {age:"Today (Age 13)",baseW:119,baseH:65,baseBmi:19.2}
+    {age:"Infant (Age 1)",baseW:22,baseH:30},
+    {age:"Toddler (Age 2)",baseW:29,baseH:35},
+    {age:"Preschool (Age 3)",baseW:34,baseH:38},
+    {age:"Pre-K (Age 4)",baseW:41,baseH:42},
+    {age:"Kindergarten (Age 5)",baseW:47,baseH:45},
+    {age:"1st Grade (Age 6)",baseW:55,baseH:49},
+    {age:"3rd Grade (Age 8)",baseW:68,baseH:53},
+    {age:"5th Grade (Age 10)",baseW:83,baseH:58},
+    {age:"Middle School (Age 11)",baseW:97,baseH:61},
+    {age:"Today (Age 13)",baseW:119,baseH:65}
   ];
   let currentTargetNum=null,selectedQuestionText="",activeVisits=[],attempts=0;
 
+  // BMI from pounds and inches, so the column always matches the height and weight beside it
+  function bmi(pounds,inches){return (703*pounds/(inches*inches)).toFixed(1);}
   function formatHeight(totalInches){const feet=Math.floor(totalInches/12),inches=totalInches%12;return feet+' ft '+inches+' in';}
 
   (function(){
@@ -244,8 +246,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
     tableBody.innerHTML='';
     const hShift=Math.floor(Math.random()*3),wShift=Math.floor(Math.random()*5);
     activeVisits=baseVisits.map(function(v){
-      const curH=v.baseH+hShift,curW=v.baseW+wShift,curBmi=(v.baseBmi+wShift*0.1).toFixed(1);
-      return Object.assign({},v,{heightNum:curH,weightNum:curW,bmiNum:parseFloat(curBmi),weightStr:curW+' lbs',heightStr:formatHeight(curH),bmiStr:curBmi});
+      const curH=v.baseH+hShift,curW=v.baseW+wShift,curBmi=bmi(curW,curH);
+      return Object.assign({},v,{heightNum:curH,weightNum:curW,weightStr:curW+' lbs',heightStr:formatHeight(curH),bmiStr:curBmi});
     });
     activeVisits.forEach(function(v){
       const tr=document.createElement('tr');

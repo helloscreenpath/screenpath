@@ -264,7 +264,21 @@
     });
   };
 
-  // Mr. Moy Mode chosen on the setup screen: reload so the room sets its shorter clock, then land on the room heading
+  // ── Setup screen in Room 1: asked at the start of every run, with the last choices filled in ──
+  // True when this page load follows the setup screen itself or Try Again, so the student is not asked twice
+  SP.setupDone = function () {
+    try { return !!(sessionStorage.getItem('sp_setup_msg') || sessionStorage.getItem('sp_retry_room')); } catch (e) { return false; }
+  };
+  // Puts the last choices back in the setup screen. A saved value that is no longer in the list leaves the question empty.
+  SP.fillSetup = function (srSelect, modeSelect, modeKey) {
+    [[srSelect, modeKey.replace(/_mode$/, '_screenreader')], [modeSelect, modeKey]].forEach(function (p) {
+      var v = ''; try { v = localStorage.getItem(p[1]) || ''; } catch (e) {}
+      if (Array.prototype.some.call(p[0].options, function (o) { return o.value === v; })) p[0].value = v;
+    });
+  };
+  // The clock is set when the page loads, so a change to or from Mr. Moy Mode needs a fresh load
+  SP.clockNeedsReload = function (mode) { return (mode === 'moy') !== !!SP.isMoy; };
+  // Reload so the room sets the right clock, then land on the room heading
   SP.reloadAfterSetup = function (msg) {
     try { sessionStorage.setItem('sp_setup_msg', msg); } catch (e) {}
     window.location.reload();
