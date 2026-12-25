@@ -3682,7 +3682,6 @@
     let pausedRemainingMs = 0;
     let roundTickTimer = null;
     let speechTimer = null;
-    let sessionStartTime = null;
     let lastResults = null; // { heading, lines, emailTitle, emailExtra }
 
     // DOM refs
@@ -3857,17 +3856,31 @@
       return matches ? matches.length : 0;
     }
     function normalizeWord(w) {
-      return (w || '').replace(/[^A-Za-z']/g, '').toUpperCase();
+      // Phones type a curly apostrophe, which counts the same as a straight one
+      return (w || '').replace(/[\u2018\u2019]/g, "'").replace(/[^A-Za-z']/g, '').toUpperCase();
     }
+    // Lines up what the student typed with what was read, keeping the order, so a word that is
+    // skipped, added or misspelled counts once and the words after it still match
     function compareWordLists(typedWords, referenceWords) {
-      let correct = 0;
       const total = referenceWords.length;
+      const typed = typedWords.map(normalizeWord);
+      const ref = referenceWords.map(normalizeWord);
+      // best[i][j]: the most matches possible from reference word i and typed word j onward
+      const best = Array.from({ length: total + 1 }, () => new Array(typed.length + 1).fill(0));
+      for (let i = total - 1; i >= 0; i--) {
+        for (let j = typed.length - 1; j >= 0; j--) {
+          best[i][j] = ref[i] && ref[i] === typed[j]
+            ? best[i + 1][j + 1] + 1
+            : Math.max(best[i + 1][j], best[i][j + 1]);
+        }
+      }
+      const correct = best[0][0];
       const mismatches = [];
+      let j = 0;
       for (let i = 0; i < total; i++) {
-        const ref = normalizeWord(referenceWords[i]);
-        const typed = normalizeWord(typedWords[i]);
-        if (ref && typed === ref) correct++;
-        else if (ref) mismatches.push(referenceWords[i]);
+        while (j < typed.length && ref[i] !== typed[j] && best[i][j + 1] === best[i][j]) j++;
+        if (j < typed.length && ref[i] && ref[i] === typed[j]) j++;
+        else mismatches.push(referenceWords[i]);
       }
       const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
       return { correct, total, accuracy, mismatches };
@@ -3915,10 +3928,13 @@
        =================================================================== */
     function startClock() {
       roundEndTime = Date.now() + currentTimeMs;
-      sessionStartTime = Date.now();
       clockStarted = true;
       clearInterval(roundTickTimer);
       roundTickTimer = setInterval(tickRound, 250);
+    }
+    // Time on the clock only, so paused time never counts, and time used plus time left is the time chosen
+    function secondsUsed(timeLeftMs) {
+      return Math.round(currentTimeMs / 1000) - Math.round(timeLeftMs / 1000);
     }
     function showTimeLeft(ms) {
       const sec = Math.max(0, Math.ceil(ms / 1000));
@@ -3938,7 +3954,6 @@
     function startFreewriteRound() {
       clearAllTimers();
       roundActive = true; paused = false; pausedManually = false; clockStarted = false;
-      sessionStartTime = Date.now();
       writingArea.value = '';
 
       hideAllSections();
@@ -3973,7 +3988,7 @@
 
       const text = writingArea.value;
       const wordCount = countWords(text);
-      const durationSeconds = sessionStartTime ? Math.round((Date.now() - sessionStartTime) / 1000) : 0;
+      const durationSeconds = secondsUsed(timeLeftMs);
       const minutes = durationSeconds > 0 ? durationSeconds / 60 : (currentTimeMs / 60000);
       const wpm = minutes > 0 ? Math.round(wordCount / minutes) : 0;
       const punctuationCount = trackPunctuation ? countPunctuation(text) : null;
@@ -4041,7 +4056,6 @@
       currentUnitSpoken = false;
       dictationCorrectWords = 0; dictationTotalWords = 0; dictationMismatches = [];
       roundActive = true; paused = false; pausedManually = false; clockStarted = false;
-      sessionStartTime = Date.now();
 
       hideAllSections();
       playSection.style.display = 'block';
@@ -4161,7 +4175,7 @@
         correct = cmp.correct; total = cmp.total; mismatches = cmp.mismatches;
       }
 
-      const durationSeconds = sessionStartTime ? Math.round((Date.now() - sessionStartTime) / 1000) : 0;
+      const durationSeconds = secondsUsed(timeLeftMs);
       const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
 
       const record = {
