@@ -463,6 +463,14 @@
       }, 100);
     }
 
+    // The right answer and three different wrong ones, in random order. The wrong numbers after the
+    // first three are spares, used when one of the first three matches the answer or another choice.
+    function numberOptions(answer, wrong, unit) {
+      const picked = [answer];
+      wrong.forEach(n => { if (picked.length < 4 && !picked.includes(n)) picked.push(n); });
+      return picked.map(n => `${n} ${unit}`).sort(() => 0.5 - Math.random());
+    }
+
     // Question Anti-Repetition Registry
     let usedQuestionSignatures = new Set();
 
@@ -518,7 +526,7 @@
           return {
             grade, subject, controlType: "radio",
             q: `What is the perimeter of a rectangle with a length of ${l} inches and a width of ${w} inches?`,
-            options: [`${p} inches`, `${l * w} inches`, `${p + 4} inches`, `${p - 6} inches`].sort(() => 0.5 - Math.random()),
+            options: numberOptions(p, [l * w, p + 4, p - 6, p + 8], 'inches'),
             acceptedAnswers: [`${p} inches`, `${p}`]
           };
         } else if (grade === 5) {
@@ -574,7 +582,7 @@
           return {
             grade, subject, controlType: "radio",
             q: `How many inches are in ${ft} feet? (1 foot equals 12 inches)`,
-            options: [`${inches} inches`, `${ft * 10} inches`, `${inches + 6} inches`, `${inches - 4} inches`].sort(() => 0.5 - Math.random()),
+            options: numberOptions(inches, [ft * 10, inches + 6, inches - 4, inches + 12], 'inches'),
             acceptedAnswers: [`${inches} inches`, `${inches}`]
           };
         } else if (grade === 3) {
@@ -1119,7 +1127,7 @@
             { q: "What do we call the first ten amendments to the U.S. Constitution?", options: ["The Bill of Rights", "The Declaration of Independence", "The Articles of Confederation", "The Preamble"], accepted: ["The Bill of Rights"] },
             { q: "Who is often called the 'Father of His Country' for leading the American Revolution and becoming the first President?", options: ["George Washington", "Thomas Jefferson", "Benjamin Franklin", "John Adams"], accepted: ["George Washington"] },
             { q: "What natural landform runs north to south and separates much of the eastern and western United States?", options: ["The Rocky Mountains", "The Appalachian Mountains", "The Great Plains", "The Mississippi River"], accepted: ["The Rocky Mountains"] },
-            { q: "What is the longest river in the United States?", options: ["The Mississippi River", "The Colorado River", "The Rio Grande", "The Missouri River"], accepted: ["The Mississippi River"] },
+            { q: "What is the longest river in the United States?", options: ["The Mississippi River", "The Colorado River", "The Rio Grande", "The Missouri River"], accepted: ["The Missouri River"] },
             { q: "What do we call the branch of government that makes laws, made up of Congress?", options: ["The Legislative Branch", "The Executive Branch", "The Judicial Branch", "The Diplomatic Branch"], accepted: ["The Legislative Branch"] },
             { q: "What do we call the branch of government, led by the President, that enforces laws?", options: ["The Executive Branch", "The Legislative Branch", "The Judicial Branch", "The Diplomatic Branch"], accepted: ["The Executive Branch"] },
             { q: "What do we call the branch of government made up of courts that interpret laws?", options: ["The Judicial Branch", "The Legislative Branch", "The Executive Branch", "The Diplomatic Branch"], accepted: ["The Judicial Branch"] },
