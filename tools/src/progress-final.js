@@ -1408,6 +1408,7 @@
       try { localStorage.removeItem('sp_writing_lab_dictation_sessions'); } catch(e){}
       renderDictationPracticeHistory();
     renderFormLabHistory();
+    renderHeadingsDrillHistory();
       announce('Progress for Dictation Practice has been reset.');
     }
 
@@ -1482,6 +1483,68 @@
         renderFormLabHistory(); announce('Progress for Form Lab has been reset.');
       };
     }
+
+    // ---------- SKILL DRILLS: HEADINGS DRILL ----------
+    // sp_headings_drill_sessions = [ { date, durationSeconds, incorrectTries, hintsUsed } ]
+    function loadHeadingsDrillSessions(){ var s = recall('sp_headings_drill_sessions', []); return Array.isArray(s) ? s : []; }
+    function headingsDrillText(s, n){
+      return ['Skill Drills: Headings Drill','Attempt ' + n + ': ' + fmtDate(s.date),'Skill practiced: moving by heading',
+        'Time used: ' + fmtTime(s.durationSeconds),'Incorrect tries: ' + (s.incorrectTries || 'None'),'Hints used: ' + (s.hintsUsed || 'None')].join('\n');
+    }
+    function renderHeadingsDrillHistory(){
+      var sessions = loadHeadingsDrillSessions();
+      var container = document.getElementById('headings-drill-history');
+      var badge = document.getElementById('headings-drill-status-badge');
+      var globalBtns = document.getElementById('headings-drill-global-btns');
+      if (!sessions.length){
+        badge.textContent = 'Not Started'; badge.className = 'series-status status-notstarted';
+        container.innerHTML = '<div class="no-data"><p>You have not finished the Headings Drill yet. <a href="headings-drill.html">Go to Headings Drill</a></p></div>';
+        globalBtns.style.display = 'none';
+        return;
+      }
+      badge.textContent = 'Practicing'; badge.className = 'series-status status-progress';
+      container.innerHTML = '';
+      function button(kind, text, label, action){
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'btn-share btn-share-' + kind; b.textContent = text;
+        b.setAttribute('aria-label', label);
+        b.addEventListener('click', function(){ action(b); });
+        return b;
+      }
+      function email(text){
+        window.location.href = 'mailto:?subject=' + encodeURIComponent('ScreenPath Activity Results') + '&body=' + encodeURIComponent(text);
+      }
+      sessions.slice().reverse().forEach(function(s, idx){
+        var n = sessions.length - idx;
+        var heading = document.createElement('h4');
+        heading.id = 'session-headings-drill-' + n;
+        heading.textContent = 'Attempt ' + n + ': ' + fmtDate(s.date);
+        var block = document.createElement('div'); block.className = 'session-block';
+        var wrap = document.createElement('div'); wrap.className = 'data-table-wrap';
+        var table = document.createElement('table');
+        table.setAttribute('aria-label', 'Attempt ' + n + ' results for Headings Drill');
+        table.innerHTML = '<thead><tr><th scope="col">Time Used</th><th scope="col">Incorrect Tries</th><th scope="col">Hints Used</th></tr></thead>';
+        var tb = document.createElement('tbody'), tr = document.createElement('tr');
+        [fmtTime(s.durationSeconds), s.incorrectTries || 'None', s.hintsUsed || 'None'].forEach(function(v){
+          var td = document.createElement('td'); td.textContent = v; tr.appendChild(td);
+        });
+        tb.appendChild(tr); table.appendChild(tb); wrap.appendChild(table); block.appendChild(wrap);
+        var btns = document.createElement('div'); btns.className = 'session-btns';
+        btns.appendChild(button('email', 'Share Attempt ' + n, 'Share Attempt ' + n + ' for Headings Drill via email', function(){ email(headingsDrillText(s, n)); }));
+        btns.appendChild(button('copy', 'Copy Attempt ' + n, 'Copy Attempt ' + n + ' for Headings Drill to clipboard', function(b){ copyText(headingsDrillText(s, n), b, 'Copy Attempt ' + n); }));
+        block.appendChild(btns);
+        container.appendChild(heading); container.appendChild(block);
+      });
+      function all(){ return loadHeadingsDrillSessions().map(function(s, i){ return headingsDrillText(s, i + 1); }).join('\n\n---\n\n'); }
+      globalBtns.style.display = 'flex';
+      document.getElementById('headings-drill-share-all').onclick = function(){ email(all()); };
+      document.getElementById('headings-drill-copy-all').onclick = function(){ copyText(all(), this, 'Copy All Sessions'); };
+      document.getElementById('headings-drill-reset').onclick = function(){
+        if (!confirm('This will delete all progress and session history for Headings Drill. This cannot be undone. Are you sure?')) return;
+        try { localStorage.removeItem('sp_headings_drill_sessions'); } catch(e){}
+        renderHeadingsDrillHistory(); announce('Progress for Headings Drill has been reset.');
+      };
+    }
     // ── INIT ──────────────────────────────────────────────────────
     renderSchoolHistory();
     renderDoctorHistory();
@@ -1491,4 +1554,5 @@
     renderWritingLabHistory();
     renderDictationPracticeHistory();
     renderFormLabHistory();
+    renderHeadingsDrillHistory();
   
