@@ -175,7 +175,8 @@ function getMostRecentActivity(){
     {label:'Word Guess',sessionsKeys:['sp_word_guess_sessions'],href:'word-guess.html'},
     {label:'Grade Climb',sessionsKeys:['sp_arcade_5th_grader_sessions'],href:'grade-climb.html'},
     {label:'Writing Lab',sessionsKeys:['sp_writing_lab_sessions','sp_writing_lab_dictation_sessions'],href:'writing-lab.html'},
-    {label:'Form Lab',sessionsKeys:['sp_formskills_sessions'],href:'form-lab.html'}
+    {label:'Form Lab',sessionsKeys:['sp_formskills_sessions'],href:'form-lab.html'},
+    {label:'Headings Drill',sessionsKeys:['sp_headings_drill_sessions'],href:'headings-drill.html'}
   ];
   gameConfigs.forEach(function(cfg){try{var mostRecent=null;
     cfg.sessionsKeys.forEach(function(k){var arr=JSON.parse(localStorage.getItem(k)||'[]');if(arr.length>0){var last=arr[arr.length-1];if(!mostRecent||new Date(last.date)>new Date(mostRecent))mostRecent=last.date;}});
@@ -251,6 +252,7 @@ sd_body = hero('Activities','Skill Drills',[]) + f"""<div class="main-wrap">
 <ul class="card-grid">
 {item('writing-lab.html','Writing Lab',['Free Write for open ended typing practice, or Dictation Practice to type back exactly what you hear.','Skills practiced: typing accuracy and listening.'],'writing-lab.svg')}
 {item('form-lab.html','Form Lab',['Practice the forms you will meet in real life, from ordering at a restaurant to applying for a job or a place to live.','Skills practiced: edit fields, combo boxes, checkboxes, radio buttons, and submitting forms.'],'form-lab.svg')}
+{item('headings-drill.html','Headings Drill',['Read a school newsletter and track down the answers by moving from heading to heading. The tasks and answers change every round.','Skills practiced: moving by heading and by heading level.'],'headings-drill.svg')}
 </ul>
 <a class="back-link" href="index.html">Back to all activities</a>
 </div>"""
@@ -559,6 +561,7 @@ pg_body = hero('My Progress','Your Learning Journey',
 {pg_series('writing-lab','Writing Lab: Free Write','Writing Lab Free Write')}
 {pg_series('dictation-practice','Writing Lab: Dictation Practice','Writing Lab Dictation Practice')}
 {pg_series('form-lab','Form Lab','Form Lab')}
+{pg_series('headings-drill','Headings Drill','Headings Drill')}
 </div>
 <div class="pg-cat narrow" style="margin-left:0;">
 <h2 id="privacy">How your results are saved</h2>
