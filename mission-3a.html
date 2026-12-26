@@ -39,26 +39,6 @@ h3{font-size:1.1rem;font-weight:600;color:var(--amber);margin-bottom:1rem;}
 p{margin-bottom:1rem;}
 p:last-child{margin-bottom:0;}
 
-/* Landing gate (pre-start screen reader / mode gate for the whole series) */
-.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:.75rem;}
-#landing-gate h1{margin-bottom:1.1rem;}
-.synopsis{font-size:1.05rem;color:var(--text-muted);max-width:620px;line-height:1.75;margin-bottom:0;}
-.skills-summary{color:var(--text-muted);font-size:.98rem;margin-bottom:1.25rem;}
-.room-list{list-style:none;display:flex;flex-direction:column;gap:.6rem;padding:0;margin:0;}
-.room-item{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:var(--radius);padding:.9rem 1.4rem;display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap;}
-.room-number{font-family:var(--mono);color:var(--amber);font-size:.82rem;font-weight:700;}
-.room-name{font-size:1rem;font-weight:600;color:var(--text);}
-.room-skill{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green);background:var(--green-dim);border:1px solid rgba(57,217,138,.3);padding:.2rem .7rem;border-radius:100px;margin-left:auto;}
-.gate{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem 1.75rem 2rem;}
-.gate .field{margin-bottom:1.5rem;}
-.gate .field:last-of-type{margin-bottom:0;}
-.gate .field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:.5rem;color:var(--text);}
-.gate .field .req{color:var(--amber);font-weight:400;font-size:.82rem;}
-.gate select{width:100%;max-width:420px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:.75rem .9rem;font-size:1rem;font-family:var(--font);}
-.gate select:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
-.gate .help{color:var(--text-muted);font-size:.85rem;margin-top:.5rem;max-width:420px;min-height:1.2em;}
-.gate-actions{margin-top:1rem;padding-top:1.5rem;border-top:1px solid var(--border);}
-.gate-note{color:var(--text-muted);font-size:.85rem;margin-top:1rem;}
 
 /* Skill focus */
 .skill-focus{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:var(--radius);padding:1.5rem;margin:1.5rem 0;}
@@ -163,7 +143,6 @@ textarea:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px rgba(
 a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:3px;}
 
 /* Grocery Store additions */
-#landing-gate .synopsis{margin-bottom:2.5rem;}
 .story-time{font-family:var(--mono);font-size:.82rem;color:var(--text-muted);letter-spacing:.03em;margin:-1rem 0 2.5rem;}
 .skill-focus p + p{margin-top:.75rem;}
 .feedback-box a{color:inherit;text-decoration:underline;}
@@ -231,47 +210,6 @@ td input[type="checkbox"]:focus-visible{outline:2px solid var(--amber);outline-o
 <main id="main-content" tabindex="-1">
   <a href="grocery-store.html" class="back-link">Back to The Grocery Store</a>
 
-  <div id="landing-gate">
-    <span class="eyebrow">The Grocery Store, 4 Rooms</span>
-    <h1>Dinner at Seven</h1>
-    <p class="synopsis">Your grandparents arrive for dinner at 7:00, Mom is stuck at work, and your brother can only pick you up at 6:15. Sort the list, shop the aisles, beat the scanner, and get out the door. Four rooms, one Friday evening grocery run.</p>
-
-
-    <div class="room-section" style="border-bottom:none;">
-      <h2 id="gate-heading">Before you start</h2>
-      <div class="gate">
-        <div class="field">
-          <label for="gate-screen-reader">Screen reader <span class="req">(required)</span></label>
-          <select id="gate-screen-reader" required aria-required="true">
-            <option value="">Choose one&hellip;</option>
-            <option value="JAWS">JAWS</option>
-            <option value="NVDA">NVDA</option>
-            <option value="VoiceOver">VoiceOver</option>
-            <option value="Narrator">Narrator</option>
-            <option value="ChromeVox">ChromeVox</option>
-            <option value="TalkBack">TalkBack</option>
-            <option value="Prefer not to say">Prefer not to say</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="gate-mode">Mode <span class="req">(required)</span></label>
-          <select id="gate-mode" required aria-required="true" aria-describedby="gate-mode-help">
-            <option value="">Choose one&hellip;</option>
-            <option value="practice">Practice: same four rooms, no timer, build confidence</option>
-            <option value="challenge">Challenge: same four rooms, timed, the real test</option>
-            <option value="moy">Mr. Moy Mode: same four rooms, half the time, the hardest test</option>
-          </select>
-          <p class="help" id="gate-mode-help"></p>
-        </div>
-        <div class="gate-actions">
-          <button type="button" id="gate-continue-btn" class="btn btn-primary" disabled aria-describedby="gate-note">Continue to Room 1</button>
-          <p class="gate-note" id="gate-note">Choose a screen reader and a mode above to continue. Both choices apply to all four rooms. You can change them each time you come back to Room 1.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div id="room-content" hidden>
   <div class="room-header">
     <div class="room-meta">
       <p class="room-badge">The Grocery Store, Room 1 of 4</p>
@@ -289,7 +227,7 @@ td input[type="checkbox"]:focus-visible{outline:2px solid var(--amber);outline-o
     <p id="scene-p1">It's 5:57 on a Friday evening, and your grandparents are driving in for dinner at 7:00. It's the first family dinner in months. Mom is making Grandpa's favorite, chicken parmesan. She gets home at 6:30 to start cooking, but only if the groceries are already there.</p>
     <p id="scene-p2">Mom got stuck at work, so she texted you the grocery list. She typed it in a hurry, and the store's app jumbled everything into one long, random mess.</p>
     <p id="scene-p3">Your brother can pick you up at 6:15, but only for a minute. He's heading to a 6:30 shift and can't wait. Miss him, and you're walking home carrying melting ice cream.</p>
-    <p id="scene-p4">You push through the front doors. Priya, the teen who works as the self checkout attendant, spots your panicked face and waves you over. "Big night?" she asks. You show her the list. She counts it. "Twelve items. That's exactly the express lane limit. Here's the trick: match every item to its department in the app, and it builds your fastest route through the store. Six minutes to sort, five to shop, four to check out, three to the curb. You can make 6:15."</p>
+    <p id="scene-p4">You push through the front doors. Priya, the teen who works as the self checkout attendant, spots your panicked face and waves you over. "Big night?" she asks. You show her the list. She counts it. "Twelve items. That's exactly the express lane limit. Here's the trick: match every item to its department in the app, and it builds your fastest route through the store. Three minutes to sort, two and a half to shop, two to check out, one and a half to get out the door. Add the walking in between, and you can make 6:15."</p>
     <p id="scene-p5">She taps your phone. Twelve items appear, each one waiting for its department.</p>
 
     <div class="narration-row">
@@ -350,7 +288,6 @@ td input[type="checkbox"]:focus-visible{outline:2px solid var(--amber);outline-o
       <a href="mission-3b.html" class="btn btn-primary">Enter Room 2: The Aisles</a>
     </div>
   </div>
-  </div>
 </main>
 
 <footer><div class="sp-footer"><p><strong>ScreenPath</strong>: free screen reader practice.</p><p>Built by Moises Betancourt for screen reader learners everywhere.</p><div class="sp-actions"><a href="progress.html#privacy">How your results are saved</a></div></div></footer>
@@ -360,7 +297,7 @@ td input[type="checkbox"]:focus-visible{outline:2px solid var(--amber);outline-o
 
   // ── Shared: The Grocery Store (Dinner at Seven) ─────────────────
   var ROOM_KEY='1';
-  var TOTAL=SPRoom.seconds(360,'sp_grocery_mode');
+  var TOTAL=3*60;
 
   function $(id){return document.getElementById(id);}
 
@@ -387,7 +324,7 @@ td input[type="checkbox"]:focus-visible{outline:2px solid var(--amber);outline-o
     if(!s.workDates)s.workDates=[];
     if(s.workDates.indexOf(today)===-1)s.workDates.push(today);
     if(!s.rooms)s.rooms=[];
-    if(!s.screenReader){try{s.screenReader=localStorage.getItem('sp_grocery_screenreader')||'';}catch(e){}}
+    if(!s.screenReader)s.screenReader='';
     return s;
   }
   function saveSess(s){try{localStorage.setItem('sp_grocery_current_session',JSON.stringify(s));}catch(e){}}
@@ -402,11 +339,6 @@ td input[type="checkbox"]:focus-visible{outline:2px solid var(--amber);outline-o
     }catch(e){}
   }
   (function(){try{saveSess(ensureSess());}catch(e){}})();
-
-  // ── Practice vs Challenge: chosen in Room 1. A student who links straight
-  // ── into a later room gets Challenge, the same as the other series.
-  var practiceMode=false;
-  try{practiceMode=localStorage.getItem('sp_grocery_mode')==='practice';}catch(e){}
 
   // ── Narration ─────────────────────────────────────────────────
   var narSpeaking=false,narUtterance=null;
@@ -521,48 +453,31 @@ td input[type="checkbox"]:focus-visible{outline:2px solid var(--amber);outline-o
   var secondsLeft=TOTAL,elapsed=0,interval=null,started=false,complete=false,attempts=0;
   function fmtClock(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
   function fmtElapsed(s){var m=Math.floor(s/60),sec=s%60;if(m===0)return sec+' second'+(sec!==1?'s':'');if(sec===0)return m+' minute'+(m!==1?'s':'');return m+' minute'+(m!==1?'s':'')+' and '+sec+' second'+(sec!==1?'s':'');}
-  function setPracticeDisplay(){
-    var d=$('timer-display');
-    d.classList.remove('warning','critical');
-    d.textContent='No limit';
-    d.setAttribute('aria-label','Practice mode: no time limit');
-  }
   function updateDisplay(){
     var m=Math.floor(secondsLeft/60),s=secondsLeft%60;
     var d=$('timer-display');
     d.textContent=fmtClock(secondsLeft);
-    d.setAttribute('aria-label','Time remaining: '+m+' minutes and '+s+' seconds');
+    d.setAttribute('aria-label','Time remaining: '+fmtElapsed(secondsLeft));
   }
   function initTimerArea(){
-    if(practiceMode){
-      setPracticeDisplay();
-      $('timer-instructions').textContent=ROOM.preStartPractice;
-    }else{
-      updateDisplay();
-      $('timer-instructions').textContent=ROOM.preStartChallenge;
-    }
+    updateDisplay();
+    $('timer-instructions').textContent=ROOM.preStart;
   }
   function startRoomTimer(){
     if(started)return;
     started=true;
     unlockControls('prestart');
-    SPRoom.markStarted('start-timer-btn',practiceMode);
+    SPRoom.markStarted('start-timer-btn');
     var tog=$('sound-toggle');tog.disabled=true;tog.setAttribute('aria-disabled','true');
     sfxStart();
     if(window.speechSynthesis&&narSpeaking)stopNar();
-    if(practiceMode){
-      setPracticeDisplay();
-      $('timer-instructions').textContent=ROOM.startedPractice;
-    }else{
-      $('timer-instructions').textContent=ROOM.startedChallenge;
-    }
+    $('timer-instructions').textContent=ROOM.started;
     if(ROOM.onStart)ROOM.onStart();
-    announce(practiceMode?ROOM.startedPractice:ROOM.startedChallenge,true);
+    announce(ROOM.started,true);
     interval=setInterval(tick,1000);
   }
   $('start-timer-btn').addEventListener('click',startRoomTimer);
   function tick(){
-    if(practiceMode){elapsed++;return;}
     secondsLeft--;elapsed++;
     updateDisplay();
     var m=Math.floor(secondsLeft/60),s=secondsLeft%60;
@@ -575,19 +490,8 @@ td input[type="checkbox"]:focus-visible{outline:2px solid var(--amber);outline-o
   function handleTimeExpired(){
     sfxFail();
     lockControls('timeout');
-    SPRoom.timeUp({title:'Good Effort. The Clock Ran Out',message:ROOM.timeoutText,onPractice:switchToPractice});
+    SPRoom.timeUp({title:'Good Effort. The Clock Ran Out',message:ROOM.timeoutText});
   }
-  // Continue in Practice Mode: keep the student's work and turn off the clock
-  function switchToPractice(){
-    practiceMode=true;
-    hideFeedback();
-    unlockControls('timeout');
-    setPracticeDisplay();
-    $('timer-instructions').textContent='Practice mode: no deadline. Take your time.';
-    interval=setInterval(tick,1000);
-    focusEl($('timer-instructions'));
-  }
-
   function finishRoom(successText){
     if(complete)return;
     complete=true;
@@ -605,57 +509,15 @@ td input[type="checkbox"]:focus-visible{outline:2px solid var(--amber);outline-o
   }
 
 
-  // ── Landing gate: screen reader and mode, asked each time Room 1 opens ──
-  (function(){
-    var gate=$('landing-gate'),roomContent=$('room-content');
-    var srSelect=$('gate-screen-reader'),modeSelect=$('gate-mode');
-    var continueBtn=$('gate-continue-btn'),modeHelp=$('gate-mode-help');
-    function checkReady(){continueBtn.disabled=!(srSelect.value!==''&&modeSelect.value!=='');}
-    srSelect.addEventListener('change',checkReady);
-    function showModeHelp(){
-      if(modeSelect.value==='practice')modeHelp.textContent='Practice mode: the timer never starts. You can take as long as you need.';
-      else if(modeSelect.value==='challenge')modeHelp.textContent='Challenge mode: Room 1 gives you 6 minutes, Room 2 gives you 5, Room 3 gives you 4, Room 4 gives you 3.';
-      else if(modeSelect.value==='moy')modeHelp.textContent='Mr. Moy Mode: half the Challenge time. Room 1 gives you 3 minutes, Room 2 gives you 2 and a half, Room 3 gives you 2, Room 4 gives you 1 and a half. Can you keep up with Mr. Moy?';
-      else modeHelp.textContent='';
-    }
-    modeSelect.addEventListener('change',function(){checkReady();showModeHelp();});
-    function revealRoomContent(focusHeading){
-      gate.hidden=true;
-      roomContent.hidden=false;
-      if(focusHeading){
-        var h=roomContent.querySelector('h1');
-        if(h){if(!h.hasAttribute('tabindex'))h.setAttribute('tabindex','-1');h.focus();}
-        announce('Settings saved. Room 1, The Entrance, is ready.',true);
-      }
-    }
-    continueBtn.addEventListener('click',function(){
-      var sr=srSelect.value,mode=modeSelect.value;
-      if(!sr||!mode)return;
-      try{
-        localStorage.setItem('sp_grocery_screenreader',sr);
-        localStorage.setItem('sp_grocery_mode',mode);
-        var s=ensureSess();s.screenReader=sr;saveSess(s);
-      }catch(e){}
-      if(SPRoom.clockNeedsReload(mode)){SPRoom.reloadAfterSetup('Settings saved. Room 1, The Entrance, is ready.');return;}
-      practiceMode=(mode==='practice');
-      initTimerArea();
-      revealRoomContent(true);
-    });
-    // Straight after this screen or Try Again, go to the room. Otherwise ask, with the last choices filled in.
-    if(SPRoom.setupDone())revealRoomContent(false);
-    else{SPRoom.fillSetup(srSelect,modeSelect,'sp_grocery_mode');checkReady();showModeHelp();}
-  })();
   var ITEMS=[{"id": "apples", "n": "Gala apples", "s": "3 pound bag", "dept": "Produce"}, {"id": "carrots", "n": "Baby carrots", "s": "2 pound bag", "dept": "Produce"}, {"id": "milk", "n": "2% milk", "s": "1 gallon", "dept": "Dairy and Eggs"}, {"id": "mozz", "n": "Shredded mozzarella", "s": "8 ounces", "dept": "Dairy and Eggs"}, {"id": "bread", "n": "Whole wheat bread", "s": "1 loaf", "dept": "Bakery"}, {"id": "icecream", "n": "Vanilla ice cream", "s": "1.5 quarts", "dept": "Frozen"}, {"id": "spaghetti", "n": "Spaghetti", "s": "16 ounces", "dept": "Pantry"}, {"id": "marinara", "n": "Marinara sauce", "s": "24 ounce jar", "dept": "Pantry"}, {"id": "crumbs", "n": "Plain breadcrumbs", "s": "15 ounce canister", "dept": "Pantry"}, {"id": "chicken", "n": "Chicken breasts", "s": "1.5 pounds", "dept": "Meat and Seafood"}, {"id": "water", "n": "Sparkling water", "s": "pack of 12", "dept": "Beverages"}, {"id": "towels", "n": "Paper towels", "s": "pack of 6", "dept": "Household"}];
   var DEPTS=["Bakery", "Beverages", "Dairy and Eggs", "Floral", "Frozen", "Household", "Meat and Seafood", "Pantry", "Pharmacy", "Produce"];
 
   var ROOM={
-    preStartChallenge:'Read the list below if you like. When you are ready, press Start to unlock the dropdowns and start the six minute clock.',
-    preStartPractice:'Read the list below if you like. When you are ready, press Start to unlock the dropdowns. Practice mode: no clock.',
-    startedChallenge:'Dropdowns unlocked. Match all 12 items to their departments. Six minutes on the clock.',
-    startedPractice:'Dropdowns unlocked. Match all 12 items to their departments. Practice mode: no deadline.',
-    timeoutText:'The six minutes ran out before the list was sorted, but you know how matching questions work better now than when you started.',
+    preStart:'Read the list below if you like. When you are ready, choose Start to unlock the dropdowns and start the three minute clock.',
+    started:'Dropdowns unlocked. Match all 12 items to their departments. Three minutes on the clock.',
+    timeoutText:'The three minutes ran out before the list was sorted, but you know how matching questions work better now than when you started.',
     focusOnStart:'match-heading',
-    bridgeText:'The store app reads: "Route ready. Four stops, frozen foods last." Priya calls after you: "Five minutes to shop. Go!"'
+    bridgeText:'The store app reads: "Route ready. Four stops, frozen foods last." Priya calls after you: "Two and a half minutes to shop. Go!"'
   };
   var items=shuffle(ITEMS.slice());
   function full(it){return it.n+', '+it.s;}
@@ -702,7 +564,7 @@ td input[type="checkbox"]:focus-visible{outline:2px solid var(--amber);outline-o
   initTimerArea();
 
   // ── Room settings for the shared escape room script ──
-  SPRoom.init({modeKey:'sp_grocery_mode',hintWhere:'below the Submit My List button',hints:[
+  SPRoom.init({sessionKey:'sp_grocery_current_session',hintWhere:'below the Submit My List button',hints:[
     'Move through Mom\'s list one item at a time. Each item has a combo box. Choose the department where you would find that item in a store.',
     'Use the Review My Matches button to find out which matches need another look before you submit. A department can be used for more than one item, and some departments are not used at all.'
   ]});

@@ -234,8 +234,8 @@
           </button>
         </div>
         <p class="sound-note">Sound effects play during the room including timer warnings and feedback when you open a book. Turn them off here before starting if you prefer silence.</p>
-        <p class="timer-instructions" id="timer-instructions">When you are ready, choose Start to unlock the library shelves and start the five minute clock. Ms. Rivera's note then appears above and tells you which books to find.</p>
-        <span id="timer-display" aria-live="off" aria-label="Time remaining: 5 minutes 0 seconds">5:00</span>
+        <p class="timer-instructions" id="timer-instructions">When you are ready, choose Start to unlock the library shelves and start the two and a half minute clock. Ms. Rivera's note then appears above and tells you which books to find.</p>
+        <span id="timer-display" aria-live="off" aria-label="Time remaining: 2 minutes and 30 seconds">2:30</span>
         <div>
           <button class="btn btn-primary" id="start-btn" onclick="startTimer()">
             Start: Enter the Library
@@ -460,18 +460,12 @@
 
     // ── State ──────────────────────────────────────
     let currentSeries=null, currentStep=1, wrongCount=0;
-    const TOTAL=SPRoom.seconds(5*60,'sp_school_mode');
+    const TOTAL=2*60+30;
     let secondsLeft=TOTAL, elapsed=0, interval=null, started=false, complete=false, attempts=0;
-
-    // ── Practice vs Challenge: chosen back in Room 1's gate. If a student ──
-    // ── links straight into this room, sp_school_mode is simply absent and ──
-    // ── the room falls back to normal timed Challenge behavior. ─────────────
-    let practiceMode=false;
-    try{practiceMode=(localStorage.getItem('sp_school_mode')==='practice');}catch(e){}
 
     function selectSeries(forceNew) {
       if(!forceNew&&currentSeries)return;
-      currentSeries=SERIES[Math.floor(Math.random()*SERIES.length)];
+      currentSeries=SPRoom.pick(SERIES,'school2');
     }
 
     function populateLibrarianNote() {
@@ -629,24 +623,15 @@
       buildTable('page1-tbody',currentSeries.targets[0],1);
       const lz=document.getElementById('library-zone');
       lz.classList.remove('library-locked');lz.removeAttribute('aria-hidden');lz.removeAttribute('inert');
-      SPRoom.markStarted('start-btn',practiceMode);
+      SPRoom.markStarted('start-btn');
       const tog=document.getElementById('sound-toggle');tog.disabled=true;tog.setAttribute('aria-disabled','true');
       sfxStart();
-      if(practiceMode){
-        const d=document.getElementById('timer-display');
-        d.textContent='No limit';
-        d.setAttribute('aria-label','Practice mode: no time limit');
-        document.getElementById('timer-instructions').textContent='Library is open. Practice mode: no deadline. Read Ms. Rivera\'s note, then navigate the Fiction shelf table to find '+seriesInText+'.';
-        announce('Library unlocked. Practice mode: no deadline. Ms. Rivera\'s note is now open above. Navigate the Fiction shelf table and find '+seriesInText+'. Activate its display link to open it.');
-      } else {
-        document.getElementById('timer-instructions').textContent='Library is open. Read Ms. Rivera\'s note, then navigate the Fiction shelf table to find '+seriesInText+'. Five minutes on the clock.';
-        announce('Library unlocked. Five minutes. Ms. Rivera\'s note is now open above. Navigate the Fiction shelf table and find '+seriesInText+'. Activate its display link to open it.');
-      }
+      document.getElementById('timer-instructions').textContent='Library is open. Read Ms. Rivera\'s note, then navigate the Fiction shelf table to find '+seriesInText+'. Two and a half minutes on the clock.';
+      announce('Library unlocked. Two and a half minutes. Ms. Rivera\'s note is now open above. Navigate the Fiction shelf table and find '+seriesInText+'. Activate its display link to open it.');
       interval=setInterval(tick,1000);
     }
 
     function tick(){
-      if(practiceMode){elapsed++;return;}
       secondsLeft--;elapsed++;
       updateDisplay();
       const m=Math.floor(secondsLeft/60),s=secondsLeft%60;
@@ -657,24 +642,11 @@
       if(secondsLeft<=0){clearInterval(interval);showFail();}
     }
 
-    function updateDisplay(){const m=Math.floor(secondsLeft/60),s=secondsLeft%60;const d=document.getElementById('timer-display');d.textContent=m+':'+String(s).padStart(2,'0');d.setAttribute('aria-label','Time remaining: '+m+' minutes and '+s+' seconds');}
+    function updateDisplay(){const m=Math.floor(secondsLeft/60),s=secondsLeft%60;const d=document.getElementById('timer-display');d.textContent=m+':'+String(s).padStart(2,'0');d.setAttribute('aria-label','Time remaining: '+fmtElapsed(secondsLeft));}
     function fmtElapsed(s){const m=Math.floor(s/60),sec=s%60;if(m===0)return sec+' second'+(sec!==1?'s':'');if(sec===0)return m+' minute'+(m!==1?'s':'');return m+' minute'+(m!==1?'s':'')+' and '+sec+' second'+(sec!==1?'s':'');}
 
     // ── Fail / Success ─────────────────────────────
-    function showFail(){sfxFail();SPRoom.timeUp({title:'Good Effort. The Clock Ran Out',message:"You found the library and you know Ms. Rivera's system. The clock ran out this time, and you are closer than you were before.",onPractice:switchToPractice});}
-    function switchToPractice(){
-      try{localStorage.setItem('sp_school_mode','practice');}catch(e){}
-      practiceMode=true;
-      const d=document.getElementById('timer-display');
-      d.classList.remove('warning','critical');
-      d.textContent='No limit';
-      d.setAttribute('aria-label','Practice mode: no time limit');
-      document.getElementById('timer-instructions').textContent='Practice mode: no deadline. Keep navigating the library shelves and the answer form at your own pace.';
-      interval=setInterval(tick,1000);
-      focusEl(document.getElementById('timer-instructions'));
-    }
-
-
+    function showFail(){sfxFail();SPRoom.timeUp({title:'Good Effort. The Clock Ran Out',message:"You found the library and you know Ms. Rivera's system. The clock ran out this time, and you are closer than you were before."});}
     // ── Announcer ──────────────────────────────────
     function announce(msg){const el=document.createElement('div');el.setAttribute('aria-live','assertive');el.setAttribute('aria-atomic','true');el.style.cssText='position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;';document.body.appendChild(el);setTimeout(()=>{el.textContent=msg;setTimeout(()=>el.remove(),4500);},100);}
 
@@ -739,7 +711,7 @@
     document.getElementById('show-code-btn').addEventListener('click',openCodeDialog);
 
     // ── Room settings for the shared escape room script ──
-    SPRoom.init({modeKey:'sp_school_mode',hintWhere:'just above the shelf table',hints:[
+    SPRoom.init({sessionKey:'sp_school_current_session',hintWhere:'just above the shelf table',hints:[
         'Use your screen reader\'s table commands to move down the Title column one row at a time. Listen for the series name or the author before you open anything.',
         'When you hear a book from the series, move across that row to the Status column. Activate the display copy link in that row to open the book.'
     ]});
