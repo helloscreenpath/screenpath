@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tables Drill on ScreenPath</title>
+<link rel="stylesheet" href="form-lab.css">
+<link rel="stylesheet" href="skill-drill.css">
+<style>
+.table-scroll{overflow-x:auto;margin-bottom:1rem;}
+.sample table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.45;}
+.sample th,.sample td{text-align:left;vertical-align:top;padding:.6rem .7rem;border-bottom:1px solid var(--border);}
+.sample thead th{background:var(--surface-2);border-bottom:2px solid #5a5a5a;}
+.sample tbody th{font-weight:700;}
+@media (max-width:760px){.sample td,.sample th{min-width:5.5rem;}.sample tbody th,.sample thead th:first-child{min-width:4rem;}}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div id="live" aria-live="assertive" aria-atomic="true"></div>
+
+<nav role="navigation" aria-label="Main navigation"><div class="nav-inner"><a class="sp-wordmark" href="index.html" aria-label="ScreenPath home">Screen<span>Path</span></a><ul class="nav-links"><li><a href="index.html">Activities</a></li><li><a href="progress.html">My Progress</a></li><li><a href="teachers.html">For Teachers</a></li><li><a href="about.html">About</a></li><li><a href="feedback.html">Feedback</a></li></ul><button id="menu-btn" class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open navigation menu">&#9776;</button></div><div class="nav-drawer" id="nav-drawer" hidden><a href="index.html">Activities</a><a href="progress.html">My Progress</a><a href="teachers.html">For Teachers</a><a href="about.html">About</a><a href="feedback.html">Feedback</a></div></nav>
+
+<main id="main-content" tabindex="-1">
+<div class="wrap">
+
+<a class="back-link" href="skill-drills.html">Back to Skill Drills</a>
+<p class="eyebrow">Skill Drills</p>
+<h1>Tables Drill</h1>
+
+<p>Practice reading tables to look something up, without listening to every cell.</p>
+<p>You will read a page of school information with three tables: a class schedule, bus times, and basketball scores. Each task names a table and asks a question about it. Find the answer in the table, then type it in the Your Answer section after the tables.</p>
+<p>Some answers are in one spot. Others ask you to compare two.</p>
+<p>There is no time limit.</p>
+<div class="skill-focus"><p><strong>Skill Focus: </strong>moving through tables by row and column.</p></div>
+
+<p id="resume-note" hidden></p>
+<button type="button" class="btn primary" id="start-btn">Start Drill</button>
+
+<div id="drill" hidden>
+
+  <div class="card">
+    <h2 id="task-heading" tabindex="-1">Your Task</h2>
+    <p id="task-count"></p>
+    <p class="task-text" id="task-text"></p>
+    <p id="hint-note" hidden>A hint is available below the Submit Answer button.</p>
+  </div>
+
+  <div class="card sample" id="sample"></div>
+
+  <div class="card">
+    <h2>Your Answer</h2>
+    <form id="answer-form" autocomplete="off" novalidate>
+      <div class="field">
+        <label for="answer" id="answer-label"></label>
+        <input type="text" id="answer" name="answer" autocomplete="off" autocapitalize="none" spellcheck="false">
+      </div>
+      <button type="submit" class="btn primary" id="submit-btn">Submit Answer</button>
+      <p class="drill-status" id="answer-status" hidden></p>
+    </form>
+    <div id="hint-area" hidden>
+      <button type="button" class="btn" id="hint-btn">Get a Hint</button>
+      <p id="hint-text" hidden></p>
+    </div>
+  </div>
+
+
+  <div class="card" id="results" hidden></div>
+
+</div>
+
+</div>
+</main>
+
+<footer><div class="sp-footer"><p><strong>ScreenPath</strong>: free screen reader practice.</p><p>Built by Moises Betancourt for screen reader learners everywhere.</p><div class="sp-actions"><a href="progress.html#privacy">How your results are saved</a></div></div></footer>
+
+<script src="skill-drill.js"></script>
+<script>
+(function () {
+'use strict';
+var D = SPDrill;
+
+/* THE THREE TABLES
+   Every value is made new each round, and the round remembers them, so the tables stay the same if the student leaves
+   and comes back. No table has links in it. */
+var DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+var CLASSES = ['English', 'Math', 'Science', 'History', 'Art', 'Music', 'Health'];
+var PERIODS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh'];
+var STREETS = ['Maple Street', 'Orchard Street', 'River Street', 'Garden Street', 'Hill Street', 'Church Street', 'Mill Street', 'Forest Street', 'Lincoln Street', 'Bridge Street', 'Harbor Street', 'Sunset Street'];
+var SCHOOLS = ['Oakdale', 'Riverside', 'Pine Hill', 'Lakeview', 'Fairfield', 'Summit', 'Brookside', 'Cedar Grove', 'Eastwood', 'Northgate'];
+var TABLES = [
+  { id: 'schedule', name: 'Class Schedule', intro: 'The classes change times from day to day, so check the day you need.', columns: ['Period', 'Start Time'].concat(DAYS) },
+  { id: 'buses', name: 'Bus Times', intro: 'Please be at your stop five minutes early.', columns: ['Bus', 'Stop', 'Picks Up', 'Gets to School', 'Leaves School'] },
+  { id: 'scores', name: 'Basketball Scores', intro: 'Thank you to everyone who came to cheer for Westlake.', columns: ['Opponent', 'Date', 'Place', 'Westlake Points', 'Opponent Points'] }
+];
+
+function clock(minutes) {
+  var h = Math.floor(minutes / 60), m = minutes % 60;
+  return (h > 12 ? h - 12 : h) + ':' + (m < 10 ? '0' : '') + m + ' ' + (h < 12 ? 'AM' : 'PM');
+}
+// Different whole numbers between min and max, none of them equal to each other
+function numbers(count, min, max) {
+  var out = [];
+  while (out.length < count) { var n = D.number(min, max); if (out.indexOf(n) === -1) out.push(n); }
+  return out;
+}
+function makeSchedule() {
+  // Each class is at a different period every day
+  var start = D.number(93, 102) * 5, order = D.shuffle(CLASSES), shift = D.shuffle([0, 1, 2, 3, 4, 5, 6]).slice(0, 5);
+  var rooms = {}, picked = numbers(CLASSES.length, 101, 239);
+  CLASSES.forEach(function (c, i) { rooms[c] = picked[i]; });
+  return PERIODS.map(function (_, p) {
+    return [String(p + 1), clock(start + p * 50 + (p > 3 ? 35 : 0))].concat(DAYS.map(function (_, d) {
+      var c = order[(p + shift[d]) % 7];
+      return c + ', Room ' + rooms[c];
+    }));
+  });
+}
+function makeBuses() {
+  var ids = numbers(8, 2, 48).sort(function (a, b) { return a - b; }), streets = D.shuffle(STREETS);
+  var up = numbers(8, 385, 424), school = numbers(8, 450, 474), leave = numbers(8, 905, 934);
+  return ids.map(function (id, i) { return ['Bus ' + id, streets[i], clock(up[i]), clock(school[i]), clock(leave[i])]; });
+}
+function makeScores() {
+  var schools = D.shuffle(SCHOOLS), days = numbers(6, 4, 58).sort(function (a, b) { return a - b; });
+  var points = numbers(12, 28, 67);
+  return days.map(function (day, i) {
+    return [schools[i], day > 31 ? 'February ' + (day - 31) : 'January ' + day, i % 2 ? 'Away' : 'Home', String(points[i]), String(points[i + 6])];
+  });
+}
+
+/* THE QUESTIONS
+   Two kinds for each table: look up one spot, or compare two. ask(rows) makes a question from this round's table and
+   returns the question, its answer, how to check it, and the hint that says which row and column to use. */
+function two(rows) { return D.shuffle(rows).slice(0, 2); }
+function minutes(time) { var t = /(\d+):(\d+) (.)/.exec(time); return (+t[1] % 12 + (t[3] === 'P' ? 12 : 0)) * 60 + +t[2]; }
+function at(rows, day, name) { return rows.filter(function (r) { return r[day + 2].indexOf(name + ',') === 0; })[0]; }
+function room(cell) { return cell.split('Room ')[1]; }
+function low(name) { return name === 'English' ? name : name.toLowerCase(); }
+var QUESTIONS = [
+  { id: 'class-time', table: 0, ask: function (rows) {
+    var d = D.number(0, 4), c = D.pick(CLASSES);
+    return { q: 'What time does ' + low(c) + ' class start on ' + DAYS[d] + '?', a: at(rows, d, c)[1], type: 'time',
+      hint: 'Move down the ' + DAYS[d] + ' column until you hear ' + c + '. Stay in that row and move to the Start Time column.' }; } },
+  { id: 'class-room', table: 0, ask: function (rows) {
+    var d = D.number(0, 4), p = D.number(0, 6);
+    return { q: 'What room is ' + PERIODS[p] + ' period on ' + DAYS[d] + '?', a: room(rows[p][d + 2]), type: 'number',
+      hint: 'Move down the Period column to ' + (p + 1) + '. Stay in that row and move to the ' + DAYS[d] + ' column.' }; } },
+  { id: 'class-name', table: 0, ask: function (rows) {
+    var d = D.number(0, 4), p = D.number(0, 6), cell = rows[p][d + 2];
+    return { q: 'What class is ' + PERIODS[p] + ' period on ' + DAYS[d] + '?', a: cell.split(',')[0], type: 'words', others: CLASSES, extra: ['class', 'room', room(cell)],
+      hint: 'Move down the Period column to ' + (p + 1) + '. Stay in that row and move to the ' + DAYS[d] + ' column.' }; } },
+  { id: 'class-first', table: 0, compare: true, ask: function (rows) {
+    var d = D.number(0, 4), c = two(CLASSES), r = [at(rows, d, c[0]), at(rows, d, c[1])], first = r[0][0] < r[1][0] ? r[0] : r[1];
+    return { q: 'On ' + DAYS[d] + ', which class comes first, ' + low(c[0]) + ' or ' + low(c[1]) + '? Type its room number.', a: room(first[d + 2]), type: 'number',
+      hint: 'Move down the ' + DAYS[d] + ' column. The first of the two classes you hear is the one that comes first.' }; } },
+  { id: 'class-day', table: 0, compare: true, ask: function (rows) {
+    var d = two([0, 1, 2, 3, 4]).sort(), c = D.pick(CLASSES), r = [at(rows, d[0], c), at(rows, d[1], c)], first = r[0][0] < r[1][0] ? r[0] : r[1];
+    return { q: 'Which day does ' + low(c) + ' class start earlier, ' + DAYS[d[0]] + ' or ' + DAYS[d[1]] + '? Type the start time on that day.', a: first[1], type: 'time',
+      hint: 'Find ' + c + ' in the ' + DAYS[d[0]] + ' column and check the start time for that row. Do the same in the ' + DAYS[d[1]] + ' column, then compare.' }; } },
+  { id: 'bus-street', table: 1, ask: function (rows) {
+    var r = D.pick(rows);
+    return { q: 'What time does the bus pick up on ' + r[1] + '?', a: r[2], type: 'time',
+      hint: 'Move down the Stop column until you hear ' + r[1] + '. Stay in that row and move to the Picks Up column.' }; } },
+  { id: 'bus-arrives', table: 1, ask: function (rows) {
+    var r = D.pick(rows);
+    return { q: 'What time does ' + r[0] + ' get to school?', a: r[3], type: 'time',
+      hint: 'Move down the Bus column until you hear ' + r[0] + '. Stay in that row and move to the Gets to School column.' }; } },
+  { id: 'bus-stop', table: 1, ask: function (rows) {
+    var r = D.pick(rows);
+    return { q: 'What street does ' + r[0] + ' stop on?', a: r[1], type: 'words', others: STREETS, extra: ['street', 'st'],
+      hint: 'Move down the Bus column until you hear ' + r[0] + '. Stay in that row and move to the Stop column.' }; } },
+  { id: 'bus-number', table: 1, ask: function (rows) {
+    var r = D.pick(rows);
+    return { q: 'What is the number of the bus that stops on ' + r[1] + '?', a: r[0].slice(4), type: 'number',
+      hint: 'Move down the Stop column until you hear ' + r[1] + '. Stay in that row and move to the Bus column.' }; } },
+  { id: 'bus-first', table: 1, compare: true, ask: function (rows) {
+    var r = two(rows), first = minutes(r[0][3]) < minutes(r[1][3]) ? r[0] : r[1];
+    return { q: 'Which bus gets to school first, ' + r[0][0] + ' or ' + r[1][0] + '? Type the time it gets there.', a: first[3], type: 'time',
+      hint: 'Check the Gets to School column in the row for ' + r[0][0] + ', then in the row for ' + r[1][0] + '. The earlier time is the answer.' }; } },
+  { id: 'bus-later', table: 1, compare: true, ask: function (rows) {
+    var r = two(rows), last = minutes(r[0][4]) > minutes(r[1][4]) ? r[0] : r[1];
+    return { q: 'Which bus leaves school later, ' + r[0][0] + ' or ' + r[1][0] + '? Type the time it leaves.', a: last[4], type: 'time',
+      hint: 'Check the Leaves School column in the row for ' + r[0][0] + ', then in the row for ' + r[1][0] + '. The later time is the answer.' }; } },
+  { id: 'score-ours', table: 2, ask: function (rows) {
+    var r = D.pick(rows);
+    return { q: 'How many points did Westlake score against ' + r[0] + '?', a: r[3], type: 'number',
+      hint: 'Move down the Opponent column until you hear ' + r[0] + '. Stay in that row and move to the Westlake Points column.' }; } },
+  { id: 'score-theirs', table: 2, ask: function (rows) {
+    var r = D.pick(rows);
+    return { q: 'How many points did ' + r[0] + ' score?', a: r[4], type: 'number',
+      hint: 'Move down the Opponent column until you hear ' + r[0] + '. Stay in that row and move to the Opponent Points column.' }; } },
+  { id: 'game-date', table: 2, ask: function (rows) {
+    var r = D.pick(rows);
+    return { q: 'What day did Westlake play ' + r[0] + '? Type the month and the day.', a: r[1], type: 'date',
+      hint: 'Move down the Opponent column until you hear ' + r[0] + '. Stay in that row and move to the Date column.' }; } },
+  { id: 'game-school', table: 2, ask: function (rows) {
+    var r = D.pick(rows);
+    return { q: 'Which school did Westlake play on ' + r[1] + '?', a: r[0], type: 'words', others: SCHOOLS.concat('Westlake'), extra: ['school', 'middle'],
+      hint: 'Move down the Date column until you hear ' + r[1] + '. Stay in that row and move to the Opponent column.' }; } },
+  { id: 'score-higher', table: 2, compare: true, ask: function (rows) {
+    var r = two(rows);
+    return { q: 'Did Westlake score more points against ' + r[0][0] + ' or ' + r[1][0] + '? Type the higher number of points.', a: String(Math.max(r[0][3], r[1][3])), type: 'number',
+      hint: 'Check the Westlake Points column in the row for ' + r[0][0] + ', then in the row for ' + r[1][0] + '. The higher number is the answer.' }; } },
+  { id: 'score-lower', table: 2, compare: true, ask: function (rows) {
+    var r = two(rows);
+    return { q: 'Which school scored fewer points, ' + r[0][0] + ' or ' + r[1][0] + '? Type the lower number of points.', a: String(Math.min(r[0][4], r[1][4])), type: 'number',
+      hint: 'Check the Opponent Points column in the row for ' + r[0][0] + ', then in the row for ' + r[1][0] + '. The lower number is the answer.' }; } }
+];
+
+/* Each round asks one look up question from every table, and one compare question from two of them. No kind of question
+   comes back in the next round, and none ever has the answer it had the last time it was asked. */
+function newRound(last) {
+  var before = last.kinds || [], answers = last.answers || {}, rows, tasks;
+  function choose(table, compare) {
+    return D.pick(QUESTIONS.filter(function (q) { return q.table === table && !!q.compare === compare && before.indexOf(q.id) === -1; }));
+  }
+  var compared = D.shuffle([0, 1, 2]).slice(0, 2);
+  var kinds = [0, 1, 2].map(function (t) { return choose(t, false); }).concat(compared.map(function (t) { return choose(t, true); }));
+  do {
+    rows = [makeSchedule(), makeBuses(), makeScores()];
+    tasks = kinds.map(function (k) { var t = k.ask(rows[k.table]); t.id = k.id; t.table = k.table; t.compare = !!k.compare; return t; });
+  } while (tasks.some(function (t) { return t.a === answers[t.id]; }) || tasks.some(function (t, i) { return tasks.some(function (o, j) { return j < i && o.a === t.a; }); }));
+  tasks.forEach(function (t) { answers[t.id] = t.a; });
+  return { tasks: D.shuffle(tasks), rows: rows, last: { kinds: kinds.map(function (k) { return k.id; }), answers: answers } };
+}
+
+function current(round) { return round.tasks[round.index]; }
+function show(round) {
+  var box = document.getElementById('sample');
+  box.textContent = '';
+  D.add(box, 'h2', 'Westlake Middle School Information');
+  TABLES.forEach(function (t, i) {
+    D.add(box, 'h3', t.name).id = 'table-' + t.id;
+    D.add(box, 'p', t.intro);
+    var table = D.add(D.add(box, 'div', '', 'table-scroll'), 'table');
+    table.setAttribute('aria-labelledby', 'table-' + t.id);
+    var head = D.add(D.add(table, 'thead'), 'tr'), body = D.add(table, 'tbody');
+    t.columns.forEach(function (c) { D.add(head, 'th', c).scope = 'col'; });
+    round.rows[i].forEach(function (r) {
+      var row = D.add(body, 'tr');
+      r.forEach(function (value, n) { var cell = D.add(row, n ? 'td' : 'th', value); if (!n) cell.scope = 'row'; });
+    });
+  });
+}
+// On a narrow screen a wide table scrolls sideways. Then the keyboard needs a way to reach it
+function fitTables() {
+  Array.prototype.forEach.call(document.querySelectorAll('.table-scroll'), function (el) {
+    if (el.scrollWidth > el.clientWidth + 1) {
+      el.tabIndex = 0;
+      el.setAttribute('role', 'group');
+      el.setAttribute('aria-labelledby', el.firstChild.getAttribute('aria-labelledby'));
+    } else if (el !== document.activeElement) ['tabindex', 'role', 'aria-labelledby'].forEach(function (a) { el.removeAttribute(a); });
+  });
+}
+window.addEventListener('resize', fitTables);
+
+D.run({
+  name: 'Tables Drill', key: 'tables', skill: 'moving through tables by row and column', button: 'Submit Answer', where: 'after the tables',
+  newRound: newRound, show: show, showTask: function () { setTimeout(fitTables, 0); },
+  task: function (round) {
+    var t = current(round);
+    return { text: 'Find the ' + TABLES[t.table].name + ' table. ' + t.q, label: t.q };
+  },
+  check: function (round) {
+    var t = current(round), typed = document.getElementById('answer').value;
+    var right = t.type === 'time' ? D.sameTime(typed, t.a) : t.type === 'date' ? D.sameDate(typed, t.a) : t.type === 'number' ? D.sameNumber(typed, t.a) : D.sameWords(typed, t.a, t.others, t.extra);
+    return right || 'Incorrect, try again.';
+  },
+  // Hints teach the strategy, not the answer
+  hints: function (round) {
+    var t = current(round);
+    return ['Use your screen reader\'s command to move by table until you hear ' + TABLES[t.table].name + '. Then use its table commands to move by row and column, and listen for the headers.', t.hint];
+  }
+});
+})();
+</script>
+</body>
+</html>
