@@ -175,11 +175,11 @@ function getMostRecentActivity(){
     {label:'Word Guess',sessionsKeys:['sp_word_guess_sessions'],href:'word-guess.html'},
     {label:'Grade Climb',sessionsKeys:['sp_arcade_5th_grader_sessions'],href:'grade-climb.html'},
     {label:'Writing Lab',sessionsKeys:['sp_writing_lab_sessions','sp_writing_lab_dictation_sessions'],href:'writing-lab.html'},
-    {label:'Form Lab',sessionsKeys:['sp_formskills_sessions'],href:'form-lab.html'},
     {label:'Headings Drill',sessionsKeys:['sp_headings_drill_sessions'],href:'headings-drill.html'},
     {label:'Links Drill',sessionsKeys:['sp_links_drill_sessions'],href:'links-drill.html'},
     {label:'Tables Drill',sessionsKeys:['sp_tables_drill_sessions'],href:'tables-drill.html'},
-    {label:'Forms Drill',sessionsKeys:['sp_forms_drill_sessions'],href:'forms-drill.html'}
+    {label:'Forms Drill',sessionsKeys:['sp_forms_drill_sessions'],href:'forms-drill.html'},
+    {label:'Real Life Forms',sessionsKeys:['sp_formskills_sessions'],href:'form-lab.html'}
   ];
   gameConfigs.forEach(function(cfg){try{var mostRecent=null;
     cfg.sessionsKeys.forEach(function(k){var arr=JSON.parse(localStorage.getItem(k)||'[]');if(arr.length>0){var last=arr[arr.length-1];if(!mostRecent||new Date(last.date)>new Date(mostRecent))mostRecent=last.date;}});
@@ -254,17 +254,17 @@ page('arcade.html','Arcade on ScreenPath','',arc_body)
 sd_body = hero('Activities','Skill Drills',[]) + f"""<div class="main-wrap">
 <ul class="card-grid">
 {item('writing-lab.html','Writing Lab',['Free Write for open ended typing practice, or Dictation Practice to type back exactly what you hear.','Skills practiced: typing accuracy and listening.'],'writing-lab.svg')}
-{item('form-lab.html','Form Lab',['Practice the forms you will meet in real life, from ordering at a restaurant to applying for a job or a place to live.','Skills practiced: edit fields, combo boxes, checkboxes, radio buttons, and submitting forms.'],'form-lab.svg')}
 {item('headings-drill.html','Headings Drill',['Read a school newsletter and track down the answers by moving from heading to heading. The tasks and answers change every round.','Skills practiced: moving by heading and by heading level.'],'headings-drill.svg')}
 {item('links-drill.html','Links Drill',['Visit a school homepage and find the page each task describes, then go back with its number. Some links have clear names, and others only make sense in their sentence.','Skills practiced: moving by link, reading around a link, and going back to the page before.'],'links-drill.svg')}
 {item('tables-drill.html','Tables Drill',['Look up classes, buses, and basketball scores in three school tables. Some answers are in one spot, and others ask you to compare two.','Skills practiced: moving through tables by row and column, and listening for headers.'],'tables-drill.svg')}
 {item('forms-drill.html','Forms Drill',['Check out a library book for a made up student, one field at a time, then send the form. The student and the book change every round.','Skills practiced: edit fields, combo boxes, radio buttons, checkboxes, and submitting forms.'],'forms-drill.svg')}
+{item('form-lab.html','Real Life Forms',['Use your form skills on full forms you will meet in real life, from ordering at a restaurant to applying for a job or a place to live.','Skills practiced: edit fields, combo boxes, checkboxes, radio buttons, and submitting forms.'],'form-lab.svg')}
 </ul>
 <a class="back-link" href="index.html">Back to all activities</a>
 </div>"""
 page('skill-drills.html','Skill Drills on ScreenPath','',sd_body)
 
-# ---------------- FORM LAB ----------------
+# ---------------- REAL LIFE FORMS ----------------
 fl_css = """
 .form-group{margin-bottom:2.5rem;}
 .form-group h2{font-size:1.4rem;font-weight:700;margin-bottom:.4rem;}
@@ -288,11 +288,11 @@ FL_YOUNGER = [('form-moycheese.html','MoyCheese Online Order','Order burgers, si
 FL_HIGH = [('form-moycheese-application.html','MoyCheese Crew Member Application','Apply for a first job at a restaurant as a storybook character, and earn an interview code. Comes with a clean version and a version with real accessibility problems on purpose.'),
   ('moycheese-interview.html','MoyCheese Interview','Use your interview code from the application to open a written job interview, and answer the questions by email.'),
   ('form-skills-rental.html','Rental Property Application','Apply to rent a home, with a clean version and a version with real accessibility problems on purpose.')]
-fl_body = hero('Skill Drills','Form Lab',[]) + '<div class="main-wrap narrow">\n' + \
+fl_body = hero('Skill Drills','Real Life Forms',[]) + '<div class="main-wrap narrow">\n' + \
   fl_group('Middle School and Junior High','Everyday forms like ordering food, joining a club, or signing up for a team.',FL_YOUNGER,'form-lab-younger.svg') + \
   fl_group('High School','Forms for work and life after school, like jobs, side jobs, scholarships, college, and housing.',FL_HIGH,'form-lab-high.svg') + \
   '<a class="back-link" href="skill-drills.html">Back to Skill Drills</a>\n</div>'
-page('form-lab.html','Form Lab on ScreenPath','',fl_body,fl_css,'')
+page('form-lab.html','Real Life Forms on ScreenPath','',fl_body,fl_css,'')
 
 # The terms page that the Not Accessible Crew Member Application opens in a new window (planted problem 8).
 mt_body = hero('MoyCheese','Application Terms',[]) + '''<div class="main-wrap narrow">
@@ -441,10 +441,10 @@ FAQ = [
  ("How does ScreenPath connect to the expanded core curriculum?",
   ["Many activities practice real life tasks, such as ordering food, applying for housing, checking prices, and deciding what personal information is safe to share. These connect to independent living, career education, self determination, and compensatory skills.",
    "Two features make good lesson starters. <strong>Why they ask</strong> notes explain why a form asks for something, like income before taxes or a phone number. <strong>Talk it over</strong> questions at the end of an activity give you ready made discussion topics about money, budgeting, and privacy."]),
- ("What are the Not Accessible versions in Form Lab?",
-  ["A few forms in Form Lab come in two versions. The Accessible version is built correctly. The Not Accessible version has real problems built in on purpose, like missing labels and fake headings, so students learn to work around the forms they will run into on real websites. Students can switch to a correctly built reference copy at any time to compare, and the Form Lab page notes which forms include this version."]),
+ ("What are the Not Accessible versions in Real Life Forms?",
+  ["A few forms in Real Life Forms come in two versions. The Accessible version is built correctly. The Not Accessible version has real problems built in on purpose, like missing labels and fake headings, so students learn to work around the forms they will run into on real websites. Students can switch to a correctly built reference copy at any time to compare, and the Real Life Forms page notes which forms include this version."]),
  ("What are the MoyCheese interview codes?",
-  ["When a student submits the MoyCheese Crew Member Application, the confirmation page gives an interview code. The code opens the MoyCheese Interview, the next activity in Form Lab, and it is saved on the student's My Progress page.",
+  ["When a student submits the MoyCheese Crew Member Application, the confirmation page gives an interview code. The code opens the MoyCheese Interview, the next activity in Real Life Forms, and it is saved on the student's My Progress page.",
    "Each practice run uses one of five storybook applicants, and each applicant has a code: Tom Sawyer is CREW 47, Jo March is GRILL 82, Anne Shirley is FRIES 36, Huck Finn is MELT 59, and Alice Carroll is SHAKE 21. The interview accepts any of the five, so you can give a student a code if they lose theirs."]),
  ("How do I reply to a MoyCheese Interview?",
   ["Students answer the MoyCheese Interview in an email to you. Reply as the manager with an offer code. The student enters it on the MoyCheese Interview page to open their job offer.",
@@ -467,7 +467,7 @@ tw_body = hero('For Teachers','Bring ScreenPath into your classroom.',
 <ul class="cat-list">
 <li class="cat-item"><a class="card-link" href="escape-rooms.html">Escape Rooms</a><p>Story based series where each room focuses on one skill and has its own clock. Students can try a room again as many times as they need.</p></li>
 <li class="cat-item"><a class="card-link" href="arcade.html">Arcade</a><p>Short games students can replay anytime, good for a warm up or a few spare minutes.</p></li>
-<li class="cat-item"><a class="card-link" href="skill-drills.html">Skill Drills</a><p>Focused practice on one skill at a time, including Form Lab, where students fill out real life forms.</p></li>
+<li class="cat-item"><a class="card-link" href="skill-drills.html">Skill Drills</a><p>Focused practice on one skill at a time, plus Real Life Forms, where students use their form skills on full forms, like a restaurant order or a job application.</p></li>
 </ul>
 
 <h2>Getting started</h2>
@@ -566,11 +566,11 @@ pg_body = hero('My Progress','Your Learning Journey',
 <p>Each attempt shows your results for that practice.</p>
 {pg_series('writing-lab','Writing Lab: Free Write','Writing Lab Free Write')}
 {pg_series('dictation-practice','Writing Lab: Dictation Practice','Writing Lab Dictation Practice')}
-{pg_series('form-lab','Form Lab','Form Lab')}
 {pg_series('headings-drill','Headings Drill','Headings Drill')}
 {pg_series('links-drill','Links Drill','Links Drill')}
 {pg_series('tables-drill','Tables Drill','Tables Drill')}
 {pg_series('forms-drill','Forms Drill','Forms Drill')}
+{pg_series('form-lab','Real Life Forms','Real Life Forms')}
 </div>
 <div class="pg-cat narrow" style="margin-left:0;">
 <h2 id="privacy">How your results are saved</h2>

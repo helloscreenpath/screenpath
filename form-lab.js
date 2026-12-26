@@ -1,4 +1,4 @@
-/* ScreenPath Form Lab: shared behavior for every Form Lab activity.
+/* ScreenPath Real Life Forms: shared behavior for every Real Life Forms activity.
    Each form loads this file before its own script and calls FL.setup({...}).
 
    What lives here:
