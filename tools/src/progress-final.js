@@ -1409,6 +1409,7 @@
       renderDictationPracticeHistory();
     renderFormLabHistory();
     renderHeadingsDrillHistory();
+    renderSkillDrills();
       announce('Progress for Dictation Practice has been reset.');
     }
 
@@ -1545,6 +1546,72 @@
         renderHeadingsDrillHistory(); announce('Progress for Headings Drill has been reset.');
       };
     }
+    // ---------- SKILL DRILLS: LINKS DRILL, TABLES DRILL, FORMS DRILL ----------
+    // The drills that use skill-drill.js. To add one, add a line here and its pg_series line in build.py.
+    // sp_NAME_drill_sessions = [ { date, durationSeconds, incorrectTries, hintsUsed } ]
+    var SKILL_DRILLS = [
+      { id: 'links-drill', key: 'sp_links_drill_sessions', name: 'Links Drill', skill: 'finding the right link and going back' }
+    ];
+    function renderSkillDrills(){ SKILL_DRILLS.forEach(renderSkillDrill); }
+    function loadSkillDrill(drill){ var s = recall(drill.key, []); return Array.isArray(s) ? s : []; }
+    function skillDrillText(drill, s, n){
+      return ['Skill Drills: ' + drill.name,'Attempt ' + n + ': ' + fmtDate(s.date),'Skill practiced: ' + drill.skill,
+        'Time used: ' + fmtTime(s.durationSeconds),'Incorrect tries: ' + (s.incorrectTries || 'None'),'Hints used: ' + (s.hintsUsed || 'None')].join('\n');
+    }
+    function renderSkillDrill(drill){
+      var sessions = loadSkillDrill(drill);
+      var container = document.getElementById(drill.id + '-history');
+      var badge = document.getElementById(drill.id + '-status-badge');
+      var globalBtns = document.getElementById(drill.id + '-global-btns');
+      if (!sessions.length){
+        badge.textContent = 'Not Started'; badge.className = 'series-status status-notstarted';
+        container.innerHTML = '<div class="no-data"><p>You have not finished the ' + drill.name + ' yet. <a href="' + drill.id + '.html">Go to ' + drill.name + '</a></p></div>';
+        globalBtns.style.display = 'none';
+        return;
+      }
+      badge.textContent = 'Practicing'; badge.className = 'series-status status-progress';
+      container.innerHTML = '';
+      function button(kind, text, label, action){
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'btn-share btn-share-' + kind; b.textContent = text;
+        b.setAttribute('aria-label', label);
+        b.addEventListener('click', function(){ action(b); });
+        return b;
+      }
+      function email(text){
+        window.location.href = 'mailto:?subject=' + encodeURIComponent('ScreenPath Activity Results') + '&body=' + encodeURIComponent(text);
+      }
+      sessions.slice().reverse().forEach(function(s, idx){
+        var n = sessions.length - idx;
+        var heading = document.createElement('h4');
+        heading.id = 'session-' + drill.id + '-' + n;
+        heading.textContent = 'Attempt ' + n + ': ' + fmtDate(s.date);
+        var block = document.createElement('div'); block.className = 'session-block';
+        var wrap = document.createElement('div'); wrap.className = 'data-table-wrap';
+        var table = document.createElement('table');
+        table.setAttribute('aria-label', 'Attempt ' + n + ' results for ' + drill.name);
+        table.innerHTML = '<thead><tr><th scope="col">Time Used</th><th scope="col">Incorrect Tries</th><th scope="col">Hints Used</th></tr></thead>';
+        var tb = document.createElement('tbody'), tr = document.createElement('tr');
+        [fmtTime(s.durationSeconds), s.incorrectTries || 'None', s.hintsUsed || 'None'].forEach(function(v){
+          var td = document.createElement('td'); td.textContent = v; tr.appendChild(td);
+        });
+        tb.appendChild(tr); table.appendChild(tb); wrap.appendChild(table); block.appendChild(wrap);
+        var btns = document.createElement('div'); btns.className = 'session-btns';
+        btns.appendChild(button('email', 'Share Attempt ' + n, 'Share Attempt ' + n + ' for ' + drill.name + ' via email', function(){ email(skillDrillText(drill, s, n)); }));
+        btns.appendChild(button('copy', 'Copy Attempt ' + n, 'Copy Attempt ' + n + ' for ' + drill.name + ' to clipboard', function(b){ copyText(skillDrillText(drill, s, n), b, 'Copy Attempt ' + n); }));
+        block.appendChild(btns);
+        container.appendChild(heading); container.appendChild(block);
+      });
+      function all(){ return loadSkillDrill(drill).map(function(s, i){ return skillDrillText(drill, s, i + 1); }).join('\n\n---\n\n'); }
+      globalBtns.style.display = 'flex';
+      document.getElementById(drill.id + '-share-all').onclick = function(){ email(all()); };
+      document.getElementById(drill.id + '-copy-all').onclick = function(){ copyText(all(), this, 'Copy All Sessions'); };
+      document.getElementById(drill.id + '-reset').onclick = function(){
+        if (!confirm('This will delete all progress and session history for ' + drill.name + '. This cannot be undone. Are you sure?')) return;
+        try { localStorage.removeItem(drill.key); } catch(e){}
+        renderSkillDrill(drill); announce('Progress for ' + drill.name + ' has been reset.');
+      };
+    }
     // ── INIT ──────────────────────────────────────────────────────
     renderSchoolHistory();
     renderDoctorHistory();
@@ -1555,4 +1622,5 @@
     renderDictationPracticeHistory();
     renderFormLabHistory();
     renderHeadingsDrillHistory();
+    renderSkillDrills();
   

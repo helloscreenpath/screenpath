@@ -119,7 +119,8 @@ function getMostRecentActivity(){
     {label:'Grade Climb',sessionsKeys:['sp_arcade_5th_grader_sessions'],href:'grade-climb.html'},
     {label:'Writing Lab',sessionsKeys:['sp_writing_lab_sessions','sp_writing_lab_dictation_sessions'],href:'writing-lab.html'},
     {label:'Form Lab',sessionsKeys:['sp_formskills_sessions'],href:'form-lab.html'},
-    {label:'Headings Drill',sessionsKeys:['sp_headings_drill_sessions'],href:'headings-drill.html'}
+    {label:'Headings Drill',sessionsKeys:['sp_headings_drill_sessions'],href:'headings-drill.html'},
+    {label:'Links Drill',sessionsKeys:['sp_links_drill_sessions'],href:'links-drill.html'}
   ];
   gameConfigs.forEach(function(cfg){try{var mostRecent=null;
     cfg.sessionsKeys.forEach(function(k){var arr=JSON.parse(localStorage.getItem(k)||'[]');if(arr.length>0){var last=arr[arr.length-1];if(!mostRecent||new Date(last.date)>new Date(mostRecent))mostRecent=last.date;}});

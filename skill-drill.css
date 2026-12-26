@@ -1,0 +1,38 @@
+/* ScreenPath Skill Drills: shared look for the Links Drill, Tables Drill, and Forms Drill.
+   Load form-lab.css first, then this file. A drill page keeps only the styles for its own practice page. */
+
+:root{
+  --bg:#0a0a0a; --surface:#111111; --surface-2:#1a1a1a; --border:#2a2a2a;
+  --text:#f0f0f0; --text-muted:#a6abb5;
+  --green:#39d98a; --green-dim:#0d2e1c;
+  --red:#ff4d4d; --red-dim:#2e0d0d;
+  --amber:#f5a623; --amber-dim:#2e1f00;
+  --radius:12px;
+  --font:'SF Pro Display',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --mono:'SF Mono','Fira Code','Consolas',monospace;
+}
+.eyebrow{margin-bottom:.25rem;font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);}
+h1{margin-bottom:1.25rem;}
+#start-btn{margin-bottom:2rem;}
+.btn[aria-disabled="true"]{background:var(--surface-2);color:var(--text-muted);border-color:var(--border);cursor:default;opacity:1;}
+.task-text{font-size:1.15rem;font-weight:600;}
+
+/* The practice page inside the drill: the school homepage, the tables, or the form */
+.sample{border-top:4px solid var(--green);}
+.sample h2{font-size:1.5rem;}
+.sample h3{font-size:1.25rem;font-weight:700;color:var(--green);margin:2.25rem 0 .6rem;}
+.sample h4{font-size:1.05rem;font-weight:700;margin:1.35rem 0 .35rem;}
+
+.field{max-width:26rem;}
+.field input[type=text],.field select{
+  width:100%;background:var(--surface-2);border:1px solid #8f8f8f;border-radius:8px;color:var(--text);
+  padding:.7rem .85rem;font-family:var(--font);font-size:1rem;
+}
+.drill-status{margin:1rem 0 0;font-weight:600;}
+.drill-status.right{color:var(--green);}
+.drill-status.wrong{color:var(--red);}
+#hint-area{margin-top:1.25rem;}
+#hint-text{margin-top:.9rem;padding-left:.9rem;border-left:3px solid var(--green);}
+[hidden]{display:none!important;}
+@media (max-width:480px){.wrap{padding-left:1rem;padding-right:1rem;}.card{padding:1.25rem;}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*,*::before,*::after{transition:none!important;animation:none!important;}}

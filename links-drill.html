@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Links Drill on ScreenPath</title>
+<link rel="stylesheet" href="form-lab.css">
+<link rel="stylesheet" href="skill-drill.css">
+<style>
+.site-links{list-style:none;padding:0;margin:0 0 1rem;display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;}
+.site-links a{display:inline-block;padding:.35rem 0;}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div id="live" aria-live="assertive" aria-atomic="true"></div>
+
+<nav role="navigation" aria-label="Main navigation"><div class="nav-inner"><a class="sp-wordmark" href="index.html" aria-label="ScreenPath home">Screen<span>Path</span></a><ul class="nav-links"><li><a href="index.html">Activities</a></li><li><a href="progress.html">My Progress</a></li><li><a href="teachers.html">For Teachers</a></li><li><a href="about.html">About</a></li><li><a href="feedback.html">Feedback</a></li></ul><button id="menu-btn" class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open navigation menu">&#9776;</button></div><div class="nav-drawer" id="nav-drawer" hidden><a href="index.html">Activities</a><a href="progress.html">My Progress</a><a href="teachers.html">For Teachers</a><a href="about.html">About</a><a href="feedback.html">Feedback</a></div></nav>
+
+<main id="main-content" tabindex="-1">
+<div class="wrap">
+
+<a class="back-link" href="skill-drills.html">Back to Skill Drills</a>
+<p class="eyebrow">Skill Drills</p>
+<h1>Links Drill</h1>
+
+<p>Practice finding the right link on a busy page, even when its name does not tell you enough.</p>
+<p>You will visit a school homepage. Each task describes a page to find. Open the link that leads there. The right page shows a number. Go back to the school homepage and type that number in the Your Answer section.</p>
+<p>Some links have clear names. Others only make sense when you read the words around them.</p>
+<p>There is no time limit.</p>
+<div class="skill-focus"><p><strong>Skill Focus: </strong>finding the right link and going back.</p></div>
+
+<p id="resume-note" hidden></p>
+<button type="button" class="btn primary" id="start-btn">Start Drill</button>
+
+<div id="drill" hidden>
+
+  <div class="card">
+    <h2 id="task-heading" tabindex="-1">Your Task</h2>
+    <p id="task-count"></p>
+    <p class="task-text" id="task-text"></p>
+    <p id="hint-note" hidden>A hint is available below the Submit Answer button.</p>
+  </div>
+
+  <div class="card sample" id="sample"></div>
+
+  <div class="card">
+    <h2>Your Answer</h2>
+    <form id="answer-form" autocomplete="off" novalidate>
+      <div class="field">
+        <label for="answer" id="answer-label"></label>
+        <input type="text" id="answer" name="answer" autocomplete="off" autocapitalize="none" spellcheck="false">
+      </div>
+      <button type="submit" class="btn primary" id="submit-btn">Submit Answer</button>
+      <p class="drill-status" id="answer-status" hidden></p>
+    </form>
+    <div id="hint-area" hidden>
+      <button type="button" class="btn" id="hint-btn">Get a Hint</button>
+      <p id="hint-text" hidden></p>
+    </div>
+  </div>
+
+
+  <div class="card" id="results" hidden></div>
+
+</div>
+
+</div>
+</main>
+
+<footer><div class="sp-footer"><p><strong>ScreenPath</strong>: free screen reader practice.</p><p>Built by Moises Betancourt for screen reader learners everywhere.</p><div class="sp-actions"><a href="progress.html#privacy">How your results are saved</a></div></div></footer>
+
+<script src="skill-drill.js"></script>
+<script>
+(function () {
+'use strict';
+var D = SPDrill;
+
+/* THE SCHOOL HOMEPAGE
+   Every link opens links-drill-page.html, which shows a number when the link is the right one for the task.
+   find: finishes the sentence "Find the page that ...". Two wordings each, so the task changes too.
+   Each task must fit one link only. The Read more links are vague on purpose, but the words just before each one
+   always say what it is about. */
+var MENU = [
+  { page: 'calendar', name: 'Calendar', find: ['shows which days the school is closed', 'gives the dates of the next school break'] },
+  { page: 'lunch-menu', name: 'Lunch Menu', find: ['lists what the cafeteria is serving', 'tells you what you can eat at school on Friday'] },
+  { page: 'bus-routes', name: 'Bus Routes', find: ['shows where each bus stops', 'tells you which bus goes to your street'] },
+  { page: 'athletics', name: 'Athletics', find: ['lists every sport the school offers', 'has the schedule for all of the sports teams'] },
+  { page: 'contact-us', name: 'Contact Us', find: ['has the phone number for the main office', 'gives the address of the school'] }
+];
+var FOOTER = [
+  { page: 'staff-directory', name: 'Staff Directory', find: ['lists every teacher by name', 'tells you who works at the school'] },
+  { page: 'school-district', name: 'Westlake School District', find: ['covers all of the schools in the area, not just this one', 'belongs to the district that runs this school'] }
+];
+// Links inside a sentence. The words in square brackets are the link
+var INSIDE = [
+  { page: 'spring-play', topic: 'the spring play', text: 'Auditions for the spring play are next week. [Sign up for a time] before Friday, and bring a song you know.',
+    find: ['lets you sign up to audition for the spring play', 'is for students who want to be in the play'] },
+  { page: 'band-gift', topic: 'the band', text: 'The band is saving up for new music stands. Families can [give any amount], and every bit helps.',
+    find: ['lets families give money to the band', 'helps the band pay for music stands'] },
+  { page: 'locker-checklist', topic: 'lockers', text: 'Lockers will be emptied at the end of the month. Read the [clean out checklist] so nothing important gets thrown away.',
+    find: ['tells you how to get your locker ready', 'has a checklist for cleaning out your locker'] },
+  { page: 'lost-and-found', topic: 'a blue jacket', text: 'Someone turned in a blue jacket and a pair of gloves. Look through the [lost and found list] if you are missing something.',
+    find: ['lists things that people have lost at school', 'could help you get back a missing jacket'] },
+  { page: 'garden-club', topic: 'the garden club', text: 'The garden club is planting tomatoes and sunflowers. New members can [join any time], and no experience is needed.',
+    find: ['lets you join the garden club', 'is for students who want to help grow tomatoes'] },
+  { page: 'math-help', topic: 'math help', text: 'Free math help is open to everyone after school. [Choose a day] that works for you, and bring your homework.',
+    find: ['lets you pick a day for math help', 'is for students who want help with math homework'] }
+];
+// Vague links. Every one is named Read more
+var VAGUE = [
+  { page: 'book-fair', topic: 'the book fair', text: 'The book fair is back in the library, with print, braille, and audio books.',
+    find: ['has the rest of the story about the book fair', 'tells you more about buying books at school'] },
+  { page: 'science-winners', topic: 'the science fair', text: 'Three students won ribbons at the science fair for a model of a volcano.',
+    find: ['has the rest of the story about the science fair', 'tells you more about the volcano model'] },
+  { page: 'swim-meet', topic: 'the swim team', text: 'The swim team won its first meet of the season by two points.',
+    find: ['has the rest of the story about the swim meet', 'tells you more about how the swim team won'] },
+  { page: 'visiting-chef', topic: 'the visiting chef', text: 'A visiting chef showed the cooking class how to bake bread.',
+    find: ['has the rest of the story about the visiting chef', 'tells you more about how the class baked bread'] },
+  { page: 'driver-retires', topic: 'the bus driver', text: 'A favorite bus driver is retiring after thirty years on the road.',
+    find: ['has the rest of the story about the bus driver', 'tells you more about someone who is retiring'] },
+  { page: 'water-fountains', topic: 'the water fountains', text: 'The new water fountains are ready, and they can fill a bottle in seconds.',
+    find: ['has the rest of the story about the water fountains', 'tells you more about a new way to fill your bottle'] },
+  { page: 'owl-family', topic: 'the owls', text: 'A family of owls has moved into the tall tree by the front gate.',
+    find: ['has the rest of the story about the owls', 'tells you more about the birds by the front gate'] },
+  { page: 'choir-trip', topic: 'the choir', text: 'The choir has been invited to sing at the city museum.',
+    find: ['has the rest of the story about the choir', 'tells you more about singing at the museum'] }
+];
+
+var ALL = {};
+[['menu', MENU], ['footer', FOOTER], ['inside', INSIDE], ['vague', VAGUE]].forEach(function (g) {
+  g[1].forEach(function (link) { link.kind = g[0]; ALL[link.page] = link; });
+});
+
+/* Each round shows three stories with a link inside a sentence and four with Read more, in a new order. The five tasks
+   are one menu link, one more from the menu or the bottom of the page, one link inside a sentence, and two Read more
+   links. No task page repeats from the round before, and a page never shows the number it had last time. */
+function newRound(last) {
+  var before = last.pages || [], wording = last.wording || {}, numbers = last.numbers || {}, used = [];
+  function names(list) { return list.map(function (l) { return l.page; }); }
+  function fresh(list) { return D.shuffle(names(list).filter(function (p) { return before.indexOf(p) === -1; })); }
+  var inside = fresh(INSIDE), vague = fresh(VAGUE), menu = fresh(MENU);
+  var second = D.pick(menu.slice(1).concat(fresh(FOOTER)));
+  var pages = [menu[0], second, inside[0], vague[0], vague[1]];
+  var stories = D.shuffle(inside.slice(0, 3).concat(vague.slice(0, 4)));
+  var tasks = D.shuffle(pages).map(function (page) {
+    var n, w = wording[page] === 0 ? 1 : wording[page] === 1 ? 0 : D.number(0, 1);
+    do { n = D.number(102, 987); } while (n === numbers[page] || used.indexOf(n) !== -1);
+    used.push(n); numbers[page] = n; wording[page] = w;
+    return { page: page, find: w, number: n };
+  });
+  return { tasks: tasks, stories: stories, last: { pages: pages, wording: wording, numbers: numbers } };
+}
+
+function current(round) { return round.tasks[round.index]; }
+function link(parent, page, name, round) {
+  var a = D.add(parent, 'a', name);
+  a.href = 'links-drill-page.html?page=' + page + '&round=' + round.id;
+  a.setAttribute('data-page', page);
+}
+function linkList(box, links, round) {
+  var ul = D.add(box, 'ul', '', 'site-links');
+  ul.setAttribute('role', 'list'); // VoiceOver needs this when the bullets are hidden
+  links.forEach(function (l) { link(D.add(ul, 'li'), l.page, l.name, round); });
+}
+function show(round) {
+  var box = document.getElementById('sample');
+  box.textContent = '';
+  box.hidden = false;
+  D.add(box, 'h2', 'Westlake Middle School');
+  D.add(box, 'p', 'Welcome to our school homepage.');
+  D.add(box, 'h3', 'Menu');
+  linkList(box, MENU, round);
+  D.add(box, 'h3', 'School News');
+  round.stories.forEach(function (page) {
+    var story = ALL[page], p = D.add(box, 'p');
+    if (story.kind === 'vague') {
+      p.appendChild(document.createTextNode(story.text + ' '));
+      link(p, page, 'Read more', round);
+      return;
+    }
+    var part = /^(.*)\[(.*)\](.*)$/.exec(story.text);
+    p.appendChild(document.createTextNode(part[1]));
+    link(p, page, part[2], round);
+    p.appendChild(document.createTextNode(part[3]));
+  });
+  D.add(box, 'h3', 'More Links');
+  linkList(box, FOOTER, round);
+}
+
+// Hints teach the strategy, not the answer
+function hints(round) {
+  var l = ALL[current(round).page];
+  if (l.kind === 'vague') return [
+    'Several links are named Read more, so a list of links cannot tell you which one to open. Read the words just before each link.',
+    'Move to the School News heading, then read one line at a time until you hear about ' + l.topic + '. The next link is the one to open.'];
+  if (l.kind === 'inside') return [
+    'This link is inside a sentence in School News. Its name may not say enough, so read the whole sentence around each link.',
+    'Move to the School News heading, then read one line at a time until you hear about ' + l.topic + '. Open the link in that story.'];
+  return [
+    'This link has a clear name. Move from link to link, or open your screen reader\'s list of links, and listen for the name that fits.',
+    'Move to the ' + (l.kind === 'menu' ? 'Menu' : 'More Links') + ' heading. The link you need is in the list right after it.'];
+}
+
+var drill = D.run({
+  name: 'Links Drill', key: 'links', skill: 'finding the right link and going back', button: 'Submit Answer', where: 'near the end of this page',
+  needsSaving: true,
+  newRound: newRound, show: show, hints: hints,
+  task: function (round) {
+    var t = current(round);
+    return { text: 'Find the page that ' + ALL[t.page].find[t.find] + '. What number is on that page?', label: 'What number is on the page?' };
+  },
+  check: function (round) {
+    return D.sameNumber(document.getElementById('answer').value, current(round).number) || 'Incorrect, try again.';
+  },
+  finished: function () { document.getElementById('sample').hidden = true; },
+  // The browser brought the student back, so they continue from the link they opened
+  back: function (round) {
+    var a = round.opened && document.querySelector('#sample a[data-page="' + round.opened + '"]');
+    if (a) window.addEventListener('load', function () { a.focus(); });
+  }
+});
+
+// Opening a link that does not fit the task counts as an incorrect try. The page it opens tells the student
+function opened(e) {
+  var a = e.target.closest('a[data-page]'), round = drill.round;
+  if (!a || (e.type === 'auxclick' && e.button !== 1)) return;
+  round.opened = a.getAttribute('data-page');
+  if (round.opened !== current(round).page) { round.wrong++; round.misses++; }
+  drill.leaving();
+}
+document.getElementById('sample').addEventListener('click', opened);
+document.getElementById('sample').addEventListener('auxclick', opened);
+})();
+</script>
+</body>
+</html>
