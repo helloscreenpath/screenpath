@@ -261,6 +261,16 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:3rem
 <button type="button" class="btn-global btn-reset" id="tables-drill-reset" aria-label="Reset all progress for Tables Drill. This cannot be undone.">Reset Progress</button>
 </div>
 </div>
+<div class="series-section">
+<h3>Forms Drill</h3>
+<p class="status-line">Status: <span class="series-status status-notstarted" id="forms-drill-status-badge">Not Started</span></p>
+<div id="forms-drill-history"></div>
+<div class="global-btns" id="forms-drill-global-btns" style="display:none;">
+<button type="button" class="btn-global btn-global-email" id="forms-drill-share-all" aria-label="Email all sessions for Forms Drill">Share All Sessions</button>
+<button type="button" class="btn-global btn-global-copy" id="forms-drill-copy-all" aria-label="Copy all sessions for Forms Drill">Copy All Sessions</button>
+<button type="button" class="btn-global btn-reset" id="forms-drill-reset" aria-label="Reset all progress for Forms Drill. This cannot be undone.">Reset Progress</button>
+</div>
+</div>
 </div>
 <div class="pg-cat narrow" style="margin-left:0;">
 <h2 id="privacy">How your results are saved</h2>
@@ -1828,7 +1838,8 @@ function announce(msg){var el=document.getElementById('live');if(!el)return;el.t
     // sp_NAME_drill_sessions = [ { date, durationSeconds, incorrectTries, hintsUsed } ]
     var SKILL_DRILLS = [
       { id: 'links-drill', key: 'sp_links_drill_sessions', name: 'Links Drill', skill: 'finding the right link and going back' },
-      { id: 'tables-drill', key: 'sp_tables_drill_sessions', name: 'Tables Drill', skill: 'moving through tables by row and column' }
+      { id: 'tables-drill', key: 'sp_tables_drill_sessions', name: 'Tables Drill', skill: 'moving through tables by row and column' },
+      { id: 'forms-drill', key: 'sp_forms_drill_sessions', name: 'Forms Drill', skill: 'filling in and sending a form' }
     ];
     function renderSkillDrills(){ SKILL_DRILLS.forEach(renderSkillDrill); }
     function loadSkillDrill(drill){ var s = recall(drill.key, []); return Array.isArray(s) ? s : []; }

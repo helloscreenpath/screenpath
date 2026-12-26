@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forms Drill on ScreenPath</title>
+<link rel="stylesheet" href="form-lab.css">
+<link rel="stylesheet" href="skill-drill.css">
+<style>
+.sample h3:first-of-type{margin-top:1.5rem;}
+.sample .field-note{color:var(--text-muted);font-size:.95rem;margin:0 0 .4rem;}
+.sample input[aria-invalid="true"],.sample select[aria-invalid="true"]{border-color:var(--red);}
+.choice{display:flex;align-items:center;gap:.7rem;padding:.35rem 0;cursor:pointer;}
+.choice input{width:1.25rem;height:1.25rem;flex-shrink:0;accent-color:var(--green);}
+.form-actions{display:flex;flex-wrap:wrap;gap:.75rem;}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div id="live" aria-live="assertive" aria-atomic="true"></div>
+
+<nav role="navigation" aria-label="Main navigation"><div class="nav-inner"><a class="sp-wordmark" href="index.html" aria-label="ScreenPath home">Screen<span>Path</span></a><ul class="nav-links"><li><a href="index.html">Activities</a></li><li><a href="progress.html">My Progress</a></li><li><a href="teachers.html">For Teachers</a></li><li><a href="about.html">About</a></li><li><a href="feedback.html">Feedback</a></li></ul><button id="menu-btn" class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open navigation menu">&#9776;</button></div><div class="nav-drawer" id="nav-drawer" hidden><a href="index.html">Activities</a><a href="progress.html">My Progress</a><a href="teachers.html">For Teachers</a><a href="about.html">About</a><a href="feedback.html">Feedback</a></div></nav>
+
+<main id="main-content" tabindex="-1">
+<div class="wrap">
+
+<a class="back-link" href="skill-drills.html">Back to Skill Drills</a>
+<p class="eyebrow">Skill Drills</p>
+<h1>Forms Drill</h1>
+
+<p>Practice filling in a form one field at a time, then sending it.</p>
+<p>You will check out a book from a school library. The student is made up, so never enter your own information. Each task tells you which field to find and what to enter or choose. When you have done it, use the Submit Answer button after the form to check it.</p>
+<p>Leave each field filled in as you go. When every field is ready, you will send the whole form.</p>
+<p>There is no time limit.</p>
+<div class="skill-focus"><p><strong>Skill Focus: </strong>filling in edit fields, a combo box, radio buttons, and checkboxes, then sending the form.</p></div>
+
+<p id="resume-note" hidden></p>
+<button type="button" class="btn primary" id="start-btn">Start Drill</button>
+
+<div id="drill" hidden>
+
+  <div class="card">
+    <h2 id="task-heading" tabindex="-1">Your Task</h2>
+    <p id="task-count"></p>
+    <p class="task-text" id="task-text"></p>
+    <p id="hint-note" hidden>A hint is available below the Submit Answer button.</p>
+  </div>
+
+  <div class="card sample" id="sample">
+    <h2>Westlake Middle School Library</h2>
+    <p>Fill in this form to check out a book.</p>
+    <form id="answer-form" autocomplete="off" novalidate>
+      <h3>Student</h3>
+      <div class="field">
+        <label for="full-name">Full Name</label>
+        <input type="text" id="full-name" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="card-number">Library Card Number</label>
+        <p class="field-note" id="card-format">Format: two letters, a dash, then five numbers</p>
+        <input type="text" id="card-number" autocomplete="off" spellcheck="false" aria-describedby="card-format">
+      </div>
+      <h3>Book</h3>
+      <div class="field">
+        <label for="category">Book Category</label>
+        <select id="category" autocomplete="off">
+          <option value="">Choose a category</option>
+          <option>Adventure</option>
+          <option>Biography</option>
+          <option>Fantasy</option>
+          <option>History</option>
+          <option>Humor</option>
+          <option>Mystery</option>
+          <option>Poetry</option>
+          <option>Science Fiction</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="book-title">Book Title</label>
+        <input type="text" id="book-title" autocomplete="off" spellcheck="false">
+      </div>
+      <h3>Pickup and Reminders</h3>
+      <fieldset>
+        <legend>Pickup Day</legend>
+        <label class="choice"><input type="radio" name="pickup-day" value="Monday"> Monday</label>
+        <label class="choice"><input type="radio" name="pickup-day" value="Tuesday"> Tuesday</label>
+        <label class="choice"><input type="radio" name="pickup-day" value="Wednesday"> Wednesday</label>
+        <label class="choice"><input type="radio" name="pickup-day" value="Thursday"> Thursday</label>
+        <label class="choice"><input type="radio" name="pickup-day" value="Friday"> Friday</label>
+      </fieldset>
+      <fieldset>
+        <legend>Send Me Reminders</legend>
+        <label class="choice"><input type="checkbox" name="reminders" value="When the book is ready"> When the book is ready</label>
+        <label class="choice"><input type="checkbox" name="reminders" value="The day before it is due"> The day before it is due</label>
+        <label class="choice"><input type="checkbox" name="reminders" value="The day it is due"> The day it is due</label>
+        <label class="choice"><input type="checkbox" name="reminders" value="If it is late"> If it is late</label>
+      </fieldset>
+      <div class="form-actions">
+        <button type="submit" class="btn primary" id="submit-btn">Submit Answer</button>
+        <button type="button" class="btn primary" id="checkout-btn" hidden>Check Out Book</button>
+      </div>
+      <p class="drill-status" id="answer-status" hidden></p>
+    </form>
+    <div id="hint-area" hidden>
+      <button type="button" class="btn" id="hint-btn">Get a Hint</button>
+      <p id="hint-text" hidden></p>
+    </div>
+  </div>
+
+  <div class="card" id="results" hidden></div>
+
+</div>
+
+</div>
+</main>
+
+<footer><div class="sp-footer"><p><strong>ScreenPath</strong>: free screen reader practice.</p><p>Built by Moises Betancourt for screen reader learners everywhere.</p><div class="sp-actions"><a href="progress.html#privacy">How your results are saved</a></div></div></footer>
+
+<script src="skill-drill.js"></script>
+<script>
+(function () {
+'use strict';
+var D = SPDrill;
+function $(id) { return document.getElementById(id); }
+function choices(name) { return Array.prototype.slice.call(document.querySelectorAll('input[name="' + name + '"]')); }
+function chosen(name) { return choices(name).filter(function (c) { return c.checked; }).map(function (c) { return c.value; }); }
+
+/* THE MADE UP STUDENTS AND BOOKS
+   Names come from public domain storybooks, and the books are public domain too. */
+var NAMES = ['Robin Hood', 'Dorothy Gale', 'Tom Sawyer', 'Jo March', 'Anne Shirley', 'Huck Finn', 'Mary Lennox', 'Wendy Darling', 'Jim Hawkins', 'Sara Crewe', 'Oliver Twist', 'Becky Thatcher'];
+var BOOKS = {
+  'Adventure': ['Treasure Island', 'The Call of the Wild', 'White Fang'],
+  'Biography': ['The Story of My Life', 'Up from Slavery'],
+  'Fantasy': ['The Wonderful Wizard of Oz', 'Through the Looking Glass', 'Peter and Wendy'],
+  'History': ['The Story of Mankind', 'The Oregon Trail'],
+  'Humor': ['Three Men in a Boat', 'The Diary of a Nobody'],
+  'Mystery': ['The Hound of the Baskervilles', 'The Moonstone', 'The Circular Staircase'],
+  'Poetry': ['The Song of Hiawatha', 'Songs of Innocence'],
+  'Science Fiction': ['The Time Machine', 'The War of the Worlds', 'The Invisible Man']
+};
+var DAYS = choices('pickup-day').map(function (c) { return c.value; });
+var REMINDERS = choices('reminders').map(function (c) { return c.value; });
+
+// Capitals, spaces, periods, and accents never matter. A "The" or "A" at the start of a title may be left out
+function plain(text) { return D.tokens(text).join(''); }
+function sameText(typed, answer) {
+  var given = plain(typed);
+  return given === plain(answer) || given === plain(answer.replace(/^(The|A) /, ''));
+}
+function card(text) { return text.toUpperCase().replace(/[\s.]/g, '').replace(/[\u2010-\u2015\u2212]/g, '-'); }
+
+/* THE FIELDS, one task for each, in the order of the form
+   name     the field's name on the page
+   make     a new value, different from the last round
+   ask      the task
+   empty    true when nothing has been entered or chosen yet
+   right    true when the field holds the value
+   fill     puts the value back when the student returns to an unfinished round. Only finished tasks are filled in,
+            from the task itself, so what the student typed is never saved
+   hints    two hints. They teach the strategy, never the answer */
+function edit(id, name, make, ask, right, tip) {
+  return {
+    id: id, name: name, make: make, ask: ask,
+    empty: function () { return !$(id).value.trim(); },
+    right: function (v) { return right($(id).value, v); },
+    fill: function (v) { $(id).value = v; },
+    hints: ['Use your screen reader\'s command to move by form field, or by edit field, until you hear ' + name + '.', tip]
+  };
+}
+var FIELDS = [
+  edit('full-name', 'Full Name', function () { return D.pick(NAMES); },
+    function (v) { return 'In the Full Name field, enter ' + v + '.'; }, sameText,
+    'Read the name in the task one letter at a time, then type it. Read the field back the same way to check it before you submit.'),
+  edit('card-number', 'Library Card Number', function () { return D.pick(['WL', 'WM', 'WS']) + '-' + D.number(10234, 98765); },
+    function (v) { return 'In the Library Card Number field, enter ' + v + '.'; }, function (typed, v) { return card(typed) === v; },
+    'Listen for the format that goes with the field. Then read the card number in the task one character at a time, so you hear every letter, number, and symbol.'),
+  { id: 'category', name: 'Book Category', make: function () { return D.pick(Object.keys(BOOKS)); },
+    ask: function (v) { return 'In the Book Category combo box, choose ' + v + '.'; },
+    empty: function () { return !$('category').value; },
+    right: function (v) { return $('category').value === v; },
+    fill: function (v) { $('category').value = v; },
+    hints: ['Use your screen reader\'s command to move by form field, or by combo box, until you hear Book Category.',
+      'Move through the list one choice at a time, or type the first letter of the one you want. Before you submit, go back to the combo box and listen to the choice it is on.'] },
+  edit('book-title', 'Book Title', null,
+    function (v) { return 'In the Book Title field, enter ' + v + '.'; }, sameText,
+    'Read the title in the task one word at a time, and spell out any word you are not sure of. Then type it, and read the field back before you submit.'),
+  { id: 'pickup-day', name: 'Pickup Day', make: function () { return D.pick(DAYS); },
+    ask: function (v) { return 'For Pickup Day, choose ' + v + '.'; },
+    empty: function () { return !chosen('pickup-day').length; },
+    right: function (v) { return chosen('pickup-day')[0] === v; },
+    fill: function (v) { choices('pickup-day').forEach(function (c) { c.checked = c.value === v; }); },
+    hints: ['Use your screen reader\'s command to move by form field, or by radio button, until you hear Pickup Day.',
+      'The days are one group of radio buttons, so only one can be chosen at a time. Move through the group, and listen for which day your screen reader says is checked or selected.'] },
+  { id: 'reminders', name: 'Send Me Reminders', make: function () { var n = D.number(1, 3); return D.shuffle(REMINDERS).slice(0, n).sort(function (a, b) { return REMINDERS.indexOf(a) - REMINDERS.indexOf(b); }).join(', '); },
+    ask: function (v) { return 'Under Send Me Reminders, check only ' + (v.indexOf(',') === -1 ? 'this box: ' : 'these boxes: ') + v + '.'; },
+    empty: function () { return !chosen('reminders').length; },
+    right: function (v) { return chosen('reminders').join(', ') === v; },
+    fill: function (v) { choices('reminders').forEach(function (c) { c.checked = v.split(', ').indexOf(c.value) !== -1; }); },
+    hints: ['Use your screen reader\'s command to move by form field, or by checkbox, until you hear Send Me Reminders.',
+      'Each checkbox works on its own. Move through all of them, and listen for checked or not checked on every one before you submit.'] }
+];
+
+// Every value is different from the round before
+function newRound(last) {
+  var before = last.values || [], values = [];
+  FIELDS.forEach(function (f, i) {
+    do { values[i] = f.make ? f.make() : D.pick(BOOKS[values[2]]); } while (values[i] === before[i]);
+  });
+  return { tasks: values.map(function (v) { return { value: v }; }), last: { values: values } };
+}
+function mark(field, wrong) {
+  var el = $(field.id);
+  if (!el) return;
+  if (wrong) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+}
+
+var drill = D.run({
+  name: 'Forms Drill', key: 'forms', skill: 'filling in and sending a form', button: 'Submit Answer', where: 'after the form',
+  newRound: newRound,
+  show: function (round) {
+    $('answer-form').reset();
+    FIELDS.forEach(function (f, i) { mark(f, false); if (i < round.index) f.fill(round.tasks[i].value); });
+    $('checkout-btn').removeAttribute('aria-disabled');
+  },
+  showTask: function (round) { $('checkout-btn').hidden = round.index < FIELDS.length; },
+  task: function (round) { return { text: FIELDS[round.index].ask(round.tasks[round.index].value) }; },
+  check: function (round) {
+    var f = FIELDS[round.index], value = round.tasks[round.index].value;
+    if (f.empty()) return { ask: f.id === 'reminders' ? 'No reminder is checked yet. Do this task first, then submit it.' : f.name + ' is still empty. Do this task first, then submit it.' };
+    var right = f.right(value);
+    mark(f, !right);
+    if (right) return true;
+    return 'Incorrect, try again.' + (f.id === 'card-number' && card($(f.id).value) === value.replace('-', '') ? ' The card number does not match the format.' : '');
+  },
+  hints: function (round) { return FIELDS[round.index].hints; },
+  lastStep: { count: 'Last step', text: 'Every field is filled in. Send the form with the Check Out Book button.' },
+  finished: function () { $('checkout-btn').setAttribute('aria-disabled', 'true'); }
+});
+
+// The last step sends the whole form, so a field that was changed by accident is caught here, as on a real form
+$('checkout-btn').addEventListener('click', function () {
+  var round = drill.round;
+  if (round.done) { drill.say('You finished this round. Your results are under the Your Results heading, just below.', 'right'); return; }
+  var wrong = FIELDS.filter(function (f, i) {
+    var bad = !f.right(round.tasks[i].value);
+    mark(f, bad);
+    return bad;
+  });
+  if (!wrong.length) { drill.finish('The book is checked out. You finished every task.'); return; }
+  drill.miss('Incorrect, try again. Something changed in ' + wrong.map(function (f, i) {
+    return f.name + ', which should be ' + round.tasks[FIELDS.indexOf(f)].value;
+  }).join('. Also check ') + '.');
+});
+})();
+</script>
+</body>
+</html>

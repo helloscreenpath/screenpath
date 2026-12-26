@@ -263,7 +263,7 @@ function run(cfg) {
     round.wrong++; round.misses++;
     showHints();
     keep();
-    say(msg + (round.misses === 2 ? ' A hint is available below the ' + cfg.button + ' button.' : ''), 'wrong');
+    say(msg + (round.misses === 2 && !onLastStep() ? ' A hint is available below the ' + cfg.button + ' button.' : ''), 'wrong');
   }
 
   // Hints are offered after two misses
