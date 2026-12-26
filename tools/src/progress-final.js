@@ -6,12 +6,16 @@
     // sp_school_sessions = [ { id, startDate, endDate, workDates[], screenReader, rooms:[ {room,skill,dateCompleted,attempts,timeUsed,timeAllowed,pct} ] } ]
 
     var ROOM_META = [
-      { key:'1', name:'The School Office',      skill:'Headings',         timeAllowed:240 },
-      { key:'2', name:'The Library',             skill:'Links and Tables', timeAllowed:300 },
-      { key:'3', name:'The Computer Lab',        skill:'Forms',            timeAllowed:240 },
+      { key:'1', name:'The School Office',      skill:'Headings',         timeAllowed:120, oldTime:240 },
+      { key:'2', name:'The Library',             skill:'Links and Tables', timeAllowed:150, oldTime:300 },
+      { key:'3', name:'The Computer Lab',        skill:'Forms',            timeAllowed:120, oldTime:240 },
     ];
 
-    // Escape room modes, as saved by the rooms
+    // The time a room gave. timeAllowed in the room lists is the room's time now, for rooms not finished yet.
+    // oldTime is what the room gave before December 2026, for finished rooms saved without their own time.
+    function allowed(roomData, rm) { return roomData ? (roomData.timeAllowed || rm.oldTime) : rm.timeAllowed; }
+
+    // Escape rooms had modes until December 2026. Sessions saved then still show theirs.
     function modeLabel(m) { return m === 'moy' ? 'Mr. Moy Mode (half the Challenge time)' : m === 'practice' ? 'Practice' : 'Challenge'; }
 
     function loadSchoolSessions() {
@@ -151,7 +155,7 @@
             '<td class="td-attempts">' + (roomData ? roomData.attempts : 'Not yet') + '</td>' +
             '<td class="td-attempts">' + (roomData ? (roomData.hints != null ? roomData.hints : 'Not recorded') : 'Not yet') + '</td>' +
             '<td class="td-time">' + (roomData ? fmtTime(roomData.timeUsed) : 'Not yet') + '</td>' +
-            '<td class="td-time">' + fmtTime(roomData && roomData.timeAllowed ? roomData.timeAllowed : rm.timeAllowed) + '</td>' +
+            '<td class="td-time">' + fmtTime(allowed(roomData, rm)) + '</td>' +
             '<td class="td-pct">' + (roomData ? roomData.pct + '%' : 'Not yet') + '</td>';
           tbody.appendChild(tr);
         });
@@ -220,7 +224,7 @@
         var r = rooms.find(function(x){ return x.roomKey===rm.key; });
         if (r) {
           lines.push('Room ' + rm.key + ', ' + rm.name + ', ' + rm.skill);
-          lines.push('Completed: ' + fmtDate(r.dateCompleted) + ', Attempts: ' + r.attempts + (r.hints != null ? ', Hints: ' + r.hints : '') + ', Time: ' + fmtTime(r.timeUsed) + ' of ' + fmtTime(r.timeAllowed || rm.timeAllowed) + ', ' + r.pct + '%');
+          lines.push('Completed: ' + fmtDate(r.dateCompleted) + ', Attempts: ' + r.attempts + (r.hints != null ? ', Hints: ' + r.hints : '') + ', Time: ' + fmtTime(r.timeUsed) + ' of ' + fmtTime(allowed(r, rm)) + ', ' + r.pct + '%');
           lines.push('');
         }
       });
@@ -293,10 +297,10 @@
     //   endDate, seriesComplete, seriesCompleteDate } ]
 
     var DOCTOR_ROOM_META = [
-      { key:'1', name:"The Check-In Desk", skill:'Edit Fields & Combo Boxes',      timeAllowed:300 },
-      { key:'2', name:'The Exam Room',      skill:'Auditory Attention',            timeAllowed:180 },
-      { key:'3', name:'Growth and Vitals History', skill:'Table Navigation',       timeAllowed:300 },
-      { key:'4', name:'The Front Desk',     skill:'Interactive Tables & Booking',  timeAllowed:300 },
+      { key:'1', name:"The Check-In Desk", skill:'Edit Fields & Combo Boxes',      timeAllowed:150, oldTime:300 },
+      { key:'2', name:'The Exam Room',      skill:'Auditory Attention',            timeAllowed:90, oldTime:180 },
+      { key:'3', name:'Growth and Vitals History', skill:'Table Navigation',       timeAllowed:150, oldTime:300 },
+      { key:'4', name:'The Front Desk',     skill:'Interactive Tables & Booking',  timeAllowed:150, oldTime:300 },
     ];
 
     function loadDoctorSessions() {
@@ -422,7 +426,7 @@
             '<td class="td-attempts">' + (roomData ? roomData.attempts : 'Not yet') + '</td>' +
             '<td class="td-attempts">' + (roomData ? (roomData.hints != null ? roomData.hints : 'Not recorded') : 'Not yet') + '</td>' +
             '<td class="td-time">' + (roomData ? fmtTime(roomData.timeUsed) : 'Not yet') + '</td>' +
-            '<td class="td-time">' + fmtTime(roomData && roomData.timeAllowed ? roomData.timeAllowed : rm.timeAllowed) + '</td>' +
+            '<td class="td-time">' + fmtTime(allowed(roomData, rm)) + '</td>' +
             '<td class="td-pct">' + (roomData ? roomData.pct + '%' : 'Not yet') + '</td>';
           tbody.appendChild(tr);
         });
@@ -489,7 +493,7 @@
         var r = rooms.find(function(x){ return x.roomKey===rm.key; });
         if (r) {
           lines.push('Room ' + rm.key + ', ' + rm.name + ', ' + rm.skill);
-          lines.push('Completed: ' + fmtDate(r.dateCompleted) + ', Attempts: ' + r.attempts + (r.hints != null ? ', Hints: ' + r.hints : '') + ', Time: ' + fmtTime(r.timeUsed) + ' of ' + fmtTime(r.timeAllowed || rm.timeAllowed) + ', ' + r.pct + '%');
+          lines.push('Completed: ' + fmtDate(r.dateCompleted) + ', Attempts: ' + r.attempts + (r.hints != null ? ', Hints: ' + r.hints : '') + ', Time: ' + fmtTime(r.timeUsed) + ' of ' + fmtTime(allowed(r, rm)) + ', ' + r.pct + '%');
           lines.push('');
         }
       });
@@ -544,10 +548,10 @@
     //   endDate, seriesComplete, seriesCompleteDate } ]
 
     var GROCERY_ROOM_META = [
-      { key:'1', name:'The Entrance',         skill:'Matching Questions',     timeAllowed:360 },
-      { key:'2', name:'The Aisles',           skill:'Tables and Checkboxes',  timeAllowed:300 },
-      { key:'3', name:'The Express Checkout', skill:'Links and Verification', timeAllowed:240 },
-      { key:'4', name:'Out the Door',         skill:'Radio Buttons',          timeAllowed:180 },
+      { key:'1', name:'The Entrance',         skill:'Matching Questions',     timeAllowed:180, oldTime:360 },
+      { key:'2', name:'The Aisles',           skill:'Tables and Checkboxes',  timeAllowed:150, oldTime:300 },
+      { key:'3', name:'The Express Checkout', skill:'Links and Verification', timeAllowed:120, oldTime:240 },
+      { key:'4', name:'Out the Door',         skill:'Radio Buttons',          timeAllowed:90, oldTime:180 },
     ];
 
     function loadGrocerySessions() {
@@ -665,7 +669,7 @@
             '<td class="td-attempts">' + (roomData ? roomData.attempts : 'Not yet') + '</td>' +
             '<td class="td-attempts">' + (roomData ? (roomData.hints != null ? roomData.hints : 'Not recorded') : 'Not yet') + '</td>' +
             '<td class="td-time">' + (roomData ? fmtTime(roomData.timeUsed) : 'Not yet') + '</td>' +
-            '<td class="td-time">' + fmtTime(roomData && roomData.timeAllowed ? roomData.timeAllowed : rm.timeAllowed) + '</td>' +
+            '<td class="td-time">' + fmtTime(allowed(roomData, rm)) + '</td>' +
             '<td class="td-pct">' + (roomData ? roomData.pct + '%' : 'Not yet') + '</td>';
           tbody.appendChild(tr);
         });
@@ -730,7 +734,7 @@
         var r = rooms.find(function(x){ return x.roomKey===rm.key; });
         if (r) {
           lines.push('Room ' + rm.key + ', ' + rm.name + ', ' + rm.skill);
-          lines.push('Completed: ' + fmtDate(r.dateCompleted) + ', Attempts: ' + r.attempts + (r.hints != null ? ', Hints: ' + r.hints : '') + ', Time: ' + fmtTime(r.timeUsed) + ' of ' + fmtTime(r.timeAllowed || rm.timeAllowed) + ', ' + r.pct + '%');
+          lines.push('Completed: ' + fmtDate(r.dateCompleted) + ', Attempts: ' + r.attempts + (r.hints != null ? ', Hints: ' + r.hints : '') + ', Time: ' + fmtTime(r.timeUsed) + ' of ' + fmtTime(allowed(r, rm)) + ', ' + r.pct + '%');
           lines.push('');
         }
       });

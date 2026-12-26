@@ -39,26 +39,6 @@ h3{font-size:1.1rem;font-weight:600;color:var(--amber);margin-bottom:1rem;}
 p{margin-bottom:1rem;}
 p:last-child{margin-bottom:0;}
 
-/* Landing gate (pre-start screen reader / mode gate for the whole series) */
-.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:.75rem;}
-#landing-gate h1{margin-bottom:1.1rem;}
-.synopsis{font-size:1.05rem;color:var(--text-muted);max-width:620px;line-height:1.75;margin-bottom:0;}
-.skills-summary{color:var(--text-muted);font-size:.98rem;margin-bottom:1.25rem;}
-.room-list{list-style:none;display:flex;flex-direction:column;gap:.6rem;padding:0;margin:0;}
-.room-item{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:var(--radius);padding:.9rem 1.4rem;display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap;}
-.room-number{font-family:var(--mono);color:var(--amber);font-size:.82rem;font-weight:700;}
-.room-name{font-size:1rem;font-weight:600;color:var(--text);}
-.room-skill{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green);background:var(--green-dim);border:1px solid rgba(57,217,138,.3);padding:.2rem .7rem;border-radius:100px;margin-left:auto;}
-.gate{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem 1.75rem 2rem;}
-.gate .field{margin-bottom:1.5rem;}
-.gate .field:last-of-type{margin-bottom:0;}
-.gate .field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:.5rem;color:var(--text);}
-.gate .field .req{color:var(--amber);font-weight:400;font-size:.82rem;}
-.gate select{width:100%;max-width:420px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:.75rem .9rem;font-size:1rem;font-family:var(--font);}
-.gate select:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
-.gate .help{color:var(--text-muted);font-size:.85rem;margin-top:.5rem;max-width:420px;min-height:1.2em;}
-.gate-actions{margin-top:1rem;padding-top:1.5rem;border-top:1px solid var(--border);}
-.gate-note{color:var(--text-muted);font-size:.85rem;margin-top:1rem;}
 
 /* Skill focus */
 .skill-focus{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:var(--radius);padding:1.5rem;margin:1.5rem 0;}
@@ -163,7 +143,6 @@ textarea:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px rgba(
 a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:3px;}
 
 /* Grocery Store additions */
-#landing-gate .synopsis{margin-bottom:2.5rem;}
 .story-time{font-family:var(--mono);font-size:.82rem;color:var(--text-muted);letter-spacing:.03em;margin:-1rem 0 2.5rem;}
 .skill-focus p + p{margin-top:.75rem;}
 .feedback-box a{color:inherit;text-decoration:underline;}
@@ -335,7 +314,7 @@ td input[type="checkbox"]:focus-visible{outline:2px solid var(--amber);outline-o
 
   // ── Shared: The Grocery Store (Dinner at Seven) ─────────────────
   var ROOM_KEY='2';
-  var TOTAL=SPRoom.seconds(300,'sp_grocery_mode');
+  var TOTAL=2*60+30;
 
   function $(id){return document.getElementById(id);}
 
@@ -362,7 +341,7 @@ td input[type="checkbox"]:focus-visible{outline:2px solid var(--amber);outline-o
     if(!s.workDates)s.workDates=[];
     if(s.workDates.indexOf(today)===-1)s.workDates.push(today);
     if(!s.rooms)s.rooms=[];
-    if(!s.screenReader){try{s.screenReader=localStorage.getItem('sp_grocery_screenreader')||'';}catch(e){}}
+    if(!s.screenReader)s.screenReader='';
     return s;
   }
   function saveSess(s){try{localStorage.setItem('sp_grocery_current_session',JSON.stringify(s));}catch(e){}}
@@ -377,11 +356,6 @@ td input[type="checkbox"]:focus-visible{outline:2px solid var(--amber);outline-o
     }catch(e){}
   }
   (function(){try{saveSess(ensureSess());}catch(e){}})();
-
-  // ── Practice vs Challenge: chosen in Room 1. A student who links straight
-  // ── into a later room gets Challenge, the same as the other series.
-  var practiceMode=false;
-  try{practiceMode=localStorage.getItem('sp_grocery_mode')==='practice';}catch(e){}
 
   // ── Narration ─────────────────────────────────────────────────
   var narSpeaking=false,narUtterance=null;
@@ -496,48 +470,31 @@ td input[type="checkbox"]:focus-visible{outline:2px solid var(--amber);outline-o
   var secondsLeft=TOTAL,elapsed=0,interval=null,started=false,complete=false,attempts=0;
   function fmtClock(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
   function fmtElapsed(s){var m=Math.floor(s/60),sec=s%60;if(m===0)return sec+' second'+(sec!==1?'s':'');if(sec===0)return m+' minute'+(m!==1?'s':'');return m+' minute'+(m!==1?'s':'')+' and '+sec+' second'+(sec!==1?'s':'');}
-  function setPracticeDisplay(){
-    var d=$('timer-display');
-    d.classList.remove('warning','critical');
-    d.textContent='No limit';
-    d.setAttribute('aria-label','Practice mode: no time limit');
-  }
   function updateDisplay(){
     var m=Math.floor(secondsLeft/60),s=secondsLeft%60;
     var d=$('timer-display');
     d.textContent=fmtClock(secondsLeft);
-    d.setAttribute('aria-label','Time remaining: '+m+' minutes and '+s+' seconds');
+    d.setAttribute('aria-label','Time remaining: '+fmtElapsed(secondsLeft));
   }
   function initTimerArea(){
-    if(practiceMode){
-      setPracticeDisplay();
-      $('timer-instructions').textContent=ROOM.preStartPractice;
-    }else{
-      updateDisplay();
-      $('timer-instructions').textContent=ROOM.preStartChallenge;
-    }
+    updateDisplay();
+    $('timer-instructions').textContent=ROOM.preStart;
   }
   function startRoomTimer(){
     if(started)return;
     started=true;
     unlockControls('prestart');
-    SPRoom.markStarted('start-timer-btn',practiceMode);
+    SPRoom.markStarted('start-timer-btn');
     var tog=$('sound-toggle');tog.disabled=true;tog.setAttribute('aria-disabled','true');
     sfxStart();
     if(window.speechSynthesis&&narSpeaking)stopNar();
-    if(practiceMode){
-      setPracticeDisplay();
-      $('timer-instructions').textContent=ROOM.startedPractice;
-    }else{
-      $('timer-instructions').textContent=ROOM.startedChallenge;
-    }
+    $('timer-instructions').textContent=ROOM.started;
     if(ROOM.onStart)ROOM.onStart();
-    announce(practiceMode?ROOM.startedPractice:ROOM.startedChallenge,true);
+    announce(ROOM.started,true);
     interval=setInterval(tick,1000);
   }
   $('start-timer-btn').addEventListener('click',startRoomTimer);
   function tick(){
-    if(practiceMode){elapsed++;return;}
     secondsLeft--;elapsed++;
     updateDisplay();
     var m=Math.floor(secondsLeft/60),s=secondsLeft%60;
@@ -550,19 +507,8 @@ td input[type="checkbox"]:focus-visible{outline:2px solid var(--amber);outline-o
   function handleTimeExpired(){
     sfxFail();
     lockControls('timeout');
-    SPRoom.timeUp({title:'Good Effort. The Clock Ran Out',message:ROOM.timeoutText,onPractice:switchToPractice});
+    SPRoom.timeUp({title:'Good Effort. The Clock Ran Out',message:ROOM.timeoutText});
   }
-  // Continue in Practice Mode: keep the student's work and turn off the clock
-  function switchToPractice(){
-    practiceMode=true;
-    hideFeedback();
-    unlockControls('timeout');
-    setPracticeDisplay();
-    $('timer-instructions').textContent='Practice mode: no deadline. Take your time.';
-    interval=setInterval(tick,1000);
-    focusEl($('timer-instructions'));
-  }
-
   function finishRoom(successText){
     if(complete)return;
     complete=true;
@@ -582,11 +528,9 @@ td input[type="checkbox"]:focus-visible{outline:2px solid var(--amber);outline-o
   var STOPS=[{"id": "s1", "title": "Stop 1: Fresh", "depts": "Produce and Bakery", "sign": "Stock clerk's sign: \"Bakery moved next to Produce in the remodel. Same bread, new spot!\"", "rows": [{"n": "Gala apples", "s": "3 pound bag", "price": 4.49, "note": "Picked this week", "target": true}, {"n": "Fuji apples", "s": "3 pound bag", "price": 4.49, "note": "Customer favorite", "target": false}, {"n": "Gala apples", "s": "5 pound bag", "price": 6.99, "note": "Best value", "target": false}, {"n": "Apple juice", "s": "64 ounces", "price": 3.79, "note": "Buy 2, save $1", "target": false}, {"n": "Baby carrots", "s": "2 pound bag", "price": 2.99, "note": "None", "target": true}, {"n": "Baby carrots", "s": "1 pound bag", "price": 1.79, "note": "None", "target": false}, {"n": "Shredded carrots", "s": "10 ounces", "price": 1.99, "note": "Great for salads", "target": false}, {"n": "Whole wheat bread", "s": "1 loaf", "price": 3.29, "note": "Baked this morning", "target": true}, {"n": "White bread", "s": "1 loaf", "price": 2.49, "note": "None", "target": false}, {"n": "Honey wheat bread", "s": "1 loaf", "price": 3.29, "note": "New recipe", "target": false}]}, {"id": "s2", "title": "Stop 2: Center Aisles", "depts": "Pantry", "sign": "Aisle sign: \"Pasta night favorites, all in one place.\"", "rows": [{"n": "Spaghetti", "s": "16 ounces", "price": 1.49, "note": "None", "target": true}, {"n": "Spaghetti", "s": "32 ounces", "price": 2.59, "note": "Family size", "target": false}, {"n": "Fettuccine", "s": "16 ounces", "price": 1.49, "note": "None", "target": false}, {"n": "Marinara sauce", "s": "24 ounce jar", "price": 3.49, "note": "Store favorite", "target": true}, {"n": "Marinara sauce", "s": "45 ounce jar", "price": 5.49, "note": "Family size", "target": false}, {"n": "Alfredo sauce", "s": "15 ounce jar", "price": 3.29, "note": "None", "target": false}, {"n": "Pizza sauce", "s": "14 ounce jar", "price": 2.29, "note": "None", "target": false}, {"n": "Plain breadcrumbs", "s": "15 ounce canister", "price": 1.99, "note": "None", "target": true}, {"n": "Italian style breadcrumbs", "s": "15 ounce canister", "price": 1.99, "note": "Seasoned", "target": false}, {"n": "Panko breadcrumbs", "s": "8 ounces", "price": 2.49, "note": "Extra crispy", "target": false}, {"n": "Plain breadcrumbs", "s": "8 ounce canister", "price": 1.49, "note": "None", "target": false}]}, {"id": "s3", "title": "Stop 3: Back Wall", "depts": "Meat and Seafood, plus Dairy and Eggs", "sign": "Back wall sign: \"Dairy case restocked at 5:30 PM.\"", "rows": [{"n": "Chicken breasts", "s": "1.5 pounds", "price": 7.49, "note": "Fresh, never frozen", "target": true}, {"n": "Chicken thighs", "s": "1.5 pounds", "price": 5.49, "note": "None", "target": false}, {"n": "Turkey breast", "s": "1.5 pounds", "price": 8.99, "note": "None", "target": false}, {"n": "2% milk", "s": "1 gallon", "price": 3.49, "note": "None", "target": true}, {"n": "Whole milk", "s": "1 gallon", "price": 3.69, "note": "None", "target": false}, {"n": "Skim milk", "s": "1 gallon", "price": 3.49, "note": "None", "target": false}, {"n": "2% milk", "s": "half gallon", "price": 2.29, "note": "None", "target": false}, {"n": "Chocolate milk", "s": "half gallon", "price": 2.99, "note": "Kids' pick", "target": false}, {"n": "Shredded mozzarella", "s": "8 ounces", "price": 2.79, "note": "None", "target": true}, {"n": "Shredded cheddar", "s": "8 ounces", "price": 2.79, "note": "None", "target": false}, {"n": "String cheese", "s": "12 count", "price": 4.49, "note": "Snack time", "target": false}]}, {"id": "s4", "title": "Stop 4: Last Stop", "depts": "Beverages, Household, and Frozen", "sign": "A note from Priya in the app: \"Ice cream goes in the cart last. Always.\"", "rows": [{"n": "Sparkling water", "s": "pack of 12", "price": 5.99, "note": "Sale $5.99, regular $7.49", "target": true}, {"n": "Sparkling water", "s": "pack of 8", "price": 4.49, "note": "None", "target": false}, {"n": "Club soda", "s": "pack of 12", "price": 5.49, "note": "None", "target": false}, {"n": "Tonic water", "s": "pack of 6", "price": 4.99, "note": "None", "target": false}, {"n": "Paper towels", "s": "pack of 6", "price": 8.99, "note": "None", "target": true}, {"n": "Paper napkins", "s": "pack of 250", "price": 3.49, "note": "None", "target": false}, {"n": "Toilet paper", "s": "pack of 12", "price": 9.99, "note": "None", "target": false}, {"n": "Vanilla ice cream", "s": "1.5 quarts", "price": 4.99, "note": "Grab this last", "target": true}, {"n": "Chocolate ice cream", "s": "1.5 quarts", "price": 4.99, "note": "None", "target": false}, {"n": "Vanilla frozen yogurt", "s": "1.5 quarts", "price": 5.29, "note": "Lower fat", "target": false}]}];
 
   var ROOM={
-    preStartChallenge:'Read Mom\'s list and look over the shelves if you like. When you are ready, press Start to unlock the Add to Cart checkboxes and start the five minute clock.',
-    preStartPractice:'Read Mom\'s list and look over the shelves if you like. When you are ready, press Start to unlock the Add to Cart checkboxes. Practice mode: no clock.',
-    startedChallenge:'Checkboxes unlocked. Add exactly the 12 items on Mom\'s list. Five minutes on the clock.',
-    startedPractice:'Checkboxes unlocked. Add exactly the 12 items on Mom\'s list. Practice mode: no deadline.',
-    timeoutText:'The five minutes ran out before your cart was ready, but you know these shelves better now than when you started.',
+    preStart:'Read Mom\'s list and look over the shelves if you like. When you are ready, choose Start to unlock the Add to Cart checkboxes and start the two and a half minute clock.',
+    started:'Checkboxes unlocked. Add exactly the 12 items on Mom\'s list. Two and a half minutes on the clock.',
+    timeoutText:'The two and a half minutes ran out before your cart was ready, but you know these shelves better now than when you started.',
     focusOnStart:'shelves-heading',
     bridgeText:'The store app reads: "Cart check: 12 items, exactly what Mom asked for. The express lane is open."'
   };
@@ -633,7 +577,7 @@ td input[type="checkbox"]:focus-visible{outline:2px solid var(--amber);outline-o
   initTimerArea();
 
   // ── Room settings for the shared escape room script ──
-  SPRoom.init({modeKey:'sp_grocery_mode',hintWhere:'below the My Cart Is Ready button',hints:[
+  SPRoom.init({sessionKey:'sp_grocery_current_session',hintWhere:'below the My Cart Is Ready button',hints:[
     'Each stop has its own heading and shelf table. Use your screen reader\'s table commands to move down the Product column. Check the Size column before you check Add to cart.',
     'Some products have almost the same name. Only one matches Mom\'s list in both name and size.'
   ]});

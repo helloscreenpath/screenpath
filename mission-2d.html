@@ -153,8 +153,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
         </button>
       </div>
       <p class="sound-note">Sound effects play during the room including timer warnings, booking feedback, and the finish. Turn them off here before starting if you prefer silence.</p>
-      <p class="timer-instructions" id="timer-instructions">Read through the calendar below first if you like. Its dates open when the clock starts. When you are ready, choose Start to hear which date to look for and start the five minute clock.</p>
-      <span id="timer-display" aria-live="off" aria-label="Time remaining: 5 minutes 0 seconds">5:00</span>
+      <p class="timer-instructions" id="timer-instructions">Read through the calendar below first if you like. Its dates open when the clock starts. When you are ready, choose Start to hear which date to look for and start the two and a half minute clock.</p>
+      <span id="timer-display" aria-live="off" aria-label="Time remaining: 2 minutes and 30 seconds">2:30</span>
       <div>
         <button class="btn btn-primary" id="start-timer-btn" onclick="startRoomTimer()">Start: Ask the Receptionist</button>
       </div>
@@ -170,7 +170,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
 
     <div class="table-container">
       <table>
-        <caption>September Appointment Calendar: press a date to see its available times</caption>
+        <caption>September Appointment Calendar: choose a date to see its available times</caption>
         <thead>
           <tr>
             <th scope="col">Sunday</th>
@@ -342,24 +342,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
   }
   function todayStr(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 
-  // ── Practice vs Challenge: chosen back in Room 1's gate. If a student ──
-  // ── links straight into this room, sp_doctor_mode is simply absent and ──
-  // ── the room falls back to normal timed Challenge behavior. ─────────────
-  let practiceMode=false;
-  (function(){
-    try{
-      practiceMode=localStorage.getItem('sp_doctor_mode')==='practice';
-      var sr=localStorage.getItem('sp_doctor_screenreader');
-      if(sr){
-        var sess=JSON.parse(localStorage.getItem('sp_doctor_current_session')||'null');
-        if(sess&&!sess.screenReader){
-          sess.screenReader=sr;
-          localStorage.setItem('sp_doctor_current_session',JSON.stringify(sess));
-        }
-      }
-    }catch(e){}
-  })();
-
   const datePool=[
     {dateNum:3,openTime:"10:15 AM",code:"APT-303"},
     {dateNum:8,openTime:"9:30 AM",code:"APT-808"},
@@ -374,7 +356,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
   let currentTargetDateNum=null,currentTargetTime="",currentTargetCode="",selectedDateNum=null,attempts=0;
 
   (function(){
-    const chosen=datePool[Math.floor(Math.random()*datePool.length)];
+    const chosen=SPRoom.pick(datePool,'doctor4');
     currentTargetDateNum=chosen.dateNum;
     currentTargetTime=chosen.openTime;
     currentTargetCode=chosen.code;
@@ -473,7 +455,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
     if(soundEnabled)sfxPing();
   }
 
-  const TOTAL=SPRoom.seconds(5*60,'sp_doctor_mode');
+  const TOTAL=2*60+30;
   let secondsLeft=TOTAL,elapsed=0,interval=null,started=false,complete=false;
 
   function startRoomTimer(){
@@ -484,23 +466,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
     document.getElementById('code-input').disabled=false;
     document.getElementById('submit-btn').disabled=false;
     setBookingOpen(true);
-    SPRoom.markStarted('start-timer-btn',practiceMode);
+    SPRoom.markStarted('start-timer-btn');
     const tog=document.getElementById('sound-toggle');tog.disabled=true;tog.setAttribute('aria-disabled','true');
     sfxStart();
-    if(practiceMode){
-      const d=document.getElementById('timer-display');
-      d.textContent='No limit';
-      d.setAttribute('aria-label','Practice mode: no time limit');
-      document.getElementById('timer-instructions').textContent='Your assigned date is revealed above. Practice mode: no deadline, work through the calendar at your own pace.';
-      announce('Your assigned date is revealed above the calendar. Practice mode: no deadline. Find that date in the calendar table.');
-    } else {
-      document.getElementById('timer-instructions').textContent='Your assigned date is revealed above. Find it in the calendar table. Five minutes on the clock.';
-      announce('Your assigned date is revealed above the calendar. Five minutes. Find that date in the calendar table.');
-    }
+    document.getElementById('timer-instructions').textContent='Your assigned date is revealed above. Find it in the calendar table. Two and a half minutes on the clock.';
+    announce('Your assigned date is revealed above the calendar. Two and a half minutes. Find that date in the calendar table.');
     interval=setInterval(tick,1000);
   }
   function tick(){
-    if(practiceMode){elapsed++;return;}
     secondsLeft--;elapsed++;
     updateDisplay();
     const m=Math.floor(secondsLeft/60),s=secondsLeft%60;
@@ -514,7 +487,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
     const m=Math.floor(secondsLeft/60),s=secondsLeft%60;
     const d=document.getElementById('timer-display');
     d.textContent=m+':'+String(s).padStart(2,'0');
-    d.setAttribute('aria-label','Time remaining: '+m+' minutes and '+s+' seconds');
+    d.setAttribute('aria-label','Time remaining: '+fmtElapsed(secondsLeft));
   }
   function fmtElapsed(s){const m=Math.floor(s/60),sec=s%60;if(m===0)return sec+' second'+(sec!==1?'s':'');if(sec===0)return m+' minute'+(m!==1?'s':'');return m+' minute'+(m!==1?'s':'')+' and '+sec+' second'+(sec!==1?'s':'');}
 
@@ -523,23 +496,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
     sfxFail();
     document.getElementById('confirm-form').querySelectorAll('input,button').forEach(function(el){el.disabled=true;});
     setBookingOpen(false);
-    SPRoom.timeUp({title:'Good Effort. The Clock Ran Out',message:'The five minutes ran out before you booked the appointment, but you know the calendar better now than when you started.',onPractice:switchToPractice});
-  }
-
-  function switchToPractice(){
-    try{localStorage.setItem('sp_doctor_mode','practice');}catch(e){}
-    practiceMode=true;
-    const feedback=document.getElementById('feedback-msg');
-    feedback.className='feedback-box';feedback.style.display='';feedback.textContent='';
-    document.getElementById('confirm-form').querySelectorAll('input,button').forEach(function(el){el.disabled=false;});
-    setBookingOpen(true);
-    const d=document.getElementById('timer-display');
-    d.classList.remove('warning','critical');
-    d.textContent='No limit';
-    d.setAttribute('aria-label','Practice mode: no time limit');
-    document.getElementById('timer-instructions').textContent='Practice mode: no deadline. Take your time booking the appointment.';
-    interval=setInterval(tick,1000);
-    focusEl(document.getElementById('timer-instructions'));
+    SPRoom.timeUp({title:'Good Effort. The Clock Ran Out',message:'The two and a half minutes ran out before you booked the appointment, but you know the calendar better now than when you started.'});
   }
 
   let narSpeaking=false,narUtterance=null;
@@ -674,12 +631,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
   var finishedSession=null;
   function showDoctorResults(){
     SPRoom.results({heading:"The Doctor's Visit Complete",sub:'Your results for all four rooms',emailTitle:"The Doctor's Visit",
-      lines:SPRoom.resultLines(finishedSession,[['1','The Check-In Desk'],['2','The Exam Room'],['3','Growth and Vitals History'],['4','The Front Desk']],'sp_doctor_mode',fmtElapsed),
+      lines:SPRoom.resultLines(finishedSession,[['1','The Check-In Desk'],['2','The Exam Room'],['3','Growth and Vitals History'],['4','The Front Desk']],fmtElapsed),
       onClose:showSeriesComplete});
   }
 
   // ── Room settings for the shared escape room script ──
-  SPRoom.init({modeKey:'sp_doctor_mode',hintWhere:'below the Confirm Appointment button',hints:[
+  SPRoom.init({sessionKey:'sp_doctor_current_session',hintWhere:'below the Confirm Appointment button',hints:[
     'Use your screen reader\'s table commands to move through the calendar until you hear your assigned date, then activate it to open that day\'s times.',
     'In the times table, move down the Status column and listen for Open. Activate the button in that row to get your confirmation code.'
   ]});

@@ -206,8 +206,8 @@
           </button>
         </div>
         <p class="sound-note">Sound effects play during the room including timer warnings and feedback on your answers. Turn them off here before starting if you prefer silence.</p>
-        <p class="timer-instructions" id="timer-instructions">Read your student information above carefully. When you are ready press the button below to activate the form and start the four minute clock.</p>
-        <span id="timer-display" aria-live="off" aria-label="Time remaining: 4 minutes 0 seconds">4:00</span>
+        <p class="timer-instructions" id="timer-instructions">Read your student information above carefully. When you are ready, choose Start to activate the form and start the two minute clock.</p>
+        <span id="timer-display" aria-live="off" aria-label="Time remaining: 2 minutes">2:00</span>
         <div>
           <button class="btn btn-primary" id="start-btn" onclick="startTimer()">
             Start: Sit Down at the Computer
@@ -313,7 +313,7 @@
     let currentProfile=null;
 
     function selectProfile(){
-      currentProfile=PROFILES[Math.floor(Math.random()*PROFILES.length)];
+      currentProfile=SPRoom.pick(PROFILES,'school3');
       document.getElementById('p-firstname').textContent =currentProfile.firstname;
       document.getElementById('p-lastname').textContent  =currentProfile.lastname;
       document.getElementById('p-studentid').textContent =currentProfile.studentid;
@@ -369,14 +369,8 @@
     function toggleSound(){soundEnabled=!soundEnabled;const btn=document.getElementById('sound-toggle');btn.setAttribute('aria-checked',soundEnabled?'true':'false');document.getElementById('sound-text').textContent=soundEnabled?'On':'Off';announce('Sound effects '+(soundEnabled?'on':'off'));if(soundEnabled)sfxPing();}
 
     // ── State ──────────────────────────────────────
-    const TOTAL=SPRoom.seconds(4*60,'sp_school_mode');
+    const TOTAL=2*60;
     let secondsLeft=TOTAL,elapsed=0,interval=null,started=false,complete=false,attempts=0;
-
-    // ── Practice vs Challenge: chosen back in Room 1's gate. If a student ──
-    // ── links straight into this room, sp_school_mode is simply absent and ──
-    // ── the room falls back to normal timed Challenge behavior. ─────────────
-    let practiceMode=false;
-    try{practiceMode=(localStorage.getItem('sp_school_mode')==='practice');}catch(e){}
 
     // ── Timer ──────────────────────────────────────
     function startTimer(){
@@ -384,24 +378,15 @@
       started=true;
       const ct=document.getElementById('computer-terminal');
       ct.classList.remove('terminal-locked');ct.removeAttribute('aria-hidden');ct.removeAttribute('inert');
-      SPRoom.markStarted('start-btn',practiceMode);
+      SPRoom.markStarted('start-btn');
       const tog=document.getElementById('sound-toggle');tog.disabled=true;tog.setAttribute('aria-disabled','true');
       sfxStart();
-      if(practiceMode){
-        const d=document.getElementById('timer-display');
-        d.textContent='No limit';
-        d.setAttribute('aria-label','Practice mode: no time limit');
-        document.getElementById('timer-instructions').textContent='Form is active. Practice mode: no deadline. Navigate through each field and enter the matching value from your student information.';
-        announce('Computer session started. Practice mode: no deadline. Navigate through the five fields in the form. Enter each value from your student information and press Submit when all five fields are complete.');
-      } else {
-        document.getElementById('timer-instructions').textContent='Form is active. Navigate through each field, enter the matching value from your student information, and submit before the session expires.';
-        announce('Computer session started. Four minutes. Navigate through the five fields in the form. Enter each value from your student information and press Submit when all five fields are complete.');
-      }
+      document.getElementById('timer-instructions').textContent='Form is active. Navigate through each field, enter the matching value from your student information, and submit before the session expires.';
+      announce('Computer session started. Two minutes. Navigate through the five fields in the form. Enter each value from your student information and choose Submit when all five fields are complete.');
       interval=setInterval(tick,1000);
     }
 
     function tick(){
-      if(practiceMode){elapsed++;return;}
       secondsLeft--;elapsed++;
       updateDisplay();
       const m=Math.floor(secondsLeft/60),s=secondsLeft%60;
@@ -412,24 +397,11 @@
       if(secondsLeft<=0){clearInterval(interval);showFail();}
     }
 
-    function updateDisplay(){const m=Math.floor(secondsLeft/60),s=secondsLeft%60;const d=document.getElementById('timer-display');d.textContent=m+':'+String(s).padStart(2,'0');d.setAttribute('aria-label','Time remaining: '+m+' minutes and '+s+' seconds');}
+    function updateDisplay(){const m=Math.floor(secondsLeft/60),s=secondsLeft%60;const d=document.getElementById('timer-display');d.textContent=m+':'+String(s).padStart(2,'0');d.setAttribute('aria-label','Time remaining: '+fmtElapsed(secondsLeft));}
     function fmtElapsed(s){const m=Math.floor(s/60),sec=s%60;if(m===0)return sec+' second'+(sec!==1?'s':'');if(sec===0)return m+' minute'+(m!==1?'s':'');return m+' minute'+(m!==1?'s':'')+' and '+sec+' second'+(sec!==1?'s':'');}
 
     // ── Fail / Success ─────────────────────────────
-    function showFail(){sfxFail();SPRoom.timeUp({title:'Good Effort. The Clock Ran Out',message:"You found the terminal and you know what the form is asking for. The session timed out this time, and you know more about this room now than when you started.",onPractice:switchToPractice});}
-    function switchToPractice(){
-      try{localStorage.setItem('sp_school_mode','practice');}catch(e){}
-      practiceMode=true;
-      const d=document.getElementById('timer-display');
-      d.classList.remove('warning','critical');
-      d.textContent='No limit';
-      d.setAttribute('aria-label','Practice mode: no time limit');
-      document.getElementById('timer-instructions').textContent='Practice mode: no deadline. Keep filling in the form fields at your own pace.';
-      interval=setInterval(tick,1000);
-      focusEl(document.getElementById('timer-instructions'));
-    }
-
-
+    function showFail(){sfxFail();SPRoom.timeUp({title:'Good Effort. The Clock Ran Out',message:"You found the terminal and you know what the form is asking for. The session timed out this time, and you know more about this room now than when you started."});}
     // ── Announcer ──────────────────────────────────
     function announce(msg){const el=document.createElement('div');el.setAttribute('aria-live','assertive');el.setAttribute('aria-atomic','true');el.style.cssText='position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;';document.body.appendChild(el);setTimeout(()=>{el.textContent=msg;setTimeout(()=>el.remove(),4500);},100);}
 
@@ -504,7 +476,7 @@
       try {
         var today = localDate();
         var sess  = JSON.parse(localStorage.getItem('sp_school_current_session') || 'null');
-        if (!sess) sess = { startDate: today, workDates: [today], screenReader: localStorage.getItem('sp_school_screenreader')||'', rooms: [] };
+        if (!sess) sess = { startDate: today, workDates: [today], screenReader: '', rooms: [] };
         if (!sess.workDates) sess.workDates = [];
         if (sess.workDates.indexOf(today) === -1) sess.workDates.push(today);
         sess.endDate = today;
@@ -531,14 +503,14 @@
       var sess=null;
       try{ var list=JSON.parse(localStorage.getItem('sp_school_sessions')||'[]'); sess=list[list.length-1]||null; }catch(e){}
       SPRoom.results({heading:'The School Complete',sub:'Your results for all three rooms',emailTitle:'The School',
-        lines:SPRoom.resultLines(sess,[['1','The School Office'],['2','The Library'],['3','The Computer Lab']],'sp_school_mode',fmtElapsed),
+        lines:SPRoom.resultLines(sess,[['1','The School Office'],['2','The Library'],['3','The Computer Lab']],fmtElapsed),
         onClose:showSeriesComplete});
     }
 
 
 
     // ── Room settings for the shared escape room script ──
-    SPRoom.init({modeKey:'sp_school_mode',hintWhere:'below the Submit button',hints:[
+    SPRoom.init({sessionKey:'sp_school_current_session',hintWhere:'below the Submit button',hints:[
         'Use your screen reader\'s command to move to the next form field. Listen to each label and its number, then type the matching item from your student information.',
         'Before you submit, move back through the fields one at a time and listen to what you typed in each one. Fix any field that does not match exactly, including any letters and dashes.'
     ]});
