@@ -9,9 +9,9 @@
       --bg: #0a0a0a;
       --surface: #111111;
       --surface-2: #1a1a1a;
-      --border: #2a2a2a;
+      --border: #626874;
       --text: #f0f0f0;
-      --text-muted: #8a8a8a;
+      --text-muted: #b8bcc5;
       --green: #39d98a;
       --green-dim: #0d2e1c;
       --red: #ff4d4d;
@@ -20,7 +20,6 @@
       --amber-dim: #0d2e1c;
       --blue: #4da6ff;
       --blue-dim: #0d2438;
-      --gold: #ffd700;
       --radius: 12px;
       --font: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
@@ -35,7 +34,8 @@
     .skip-link { position: absolute; top: -100px; left: 10px; background: var(--green); color: #000; padding: 8px 16px; border-radius: var(--radius); text-decoration: none; font-weight: bold; z-index: 1100; }
     .skip-link:focus { top: 10px; }
 
-    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 3px; }
+    /* One thick focus ring everywhere, the same as the shared ScreenPath focus ring */
+    :focus-visible { outline: 3px solid #65e4a5 !important; outline-offset: 4px; }
 
     main { max-width: 900px; margin: 0 auto; padding: 24px; }
 
@@ -60,7 +60,7 @@
       background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
       padding: 22px; border-radius: var(--radius); text-align: left; cursor: pointer;
     }
-    .mode-btn:hover, .mode-btn:focus { border-color: var(--amber); background: var(--amber-dim); outline: none; }
+    .mode-btn:hover, .mode-btn:focus { border-color: var(--amber); background: var(--amber-dim); }
     .mode-btn .mode-title { display: block; font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
     .mode-btn .mode-desc { display: block; font-weight: 400; font-size: .85rem; color: var(--text-muted); }
     .mode-btn:hover .mode-desc, .mode-btn:focus .mode-desc { color: var(--amber); }
@@ -96,30 +96,23 @@
     .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
     .btn-secondary:hover:not(:disabled) { background: var(--surface); }
     .btn-amber { background: var(--amber); color: #000; }
-    .btn-gold { background: var(--gold); color: #000; font-weight: 700; }
     .btn-link { background: transparent; color: var(--text-muted); border: 1px solid var(--border); font-weight: 500; }
     .btn-link:hover { color: var(--amber); border-color: var(--amber); }
 
-    .topic-card {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 20px; margin-bottom: 16px;
-    }
-    .topic-card .topic-label { font-size: .78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
-    .topic-card .topic-text { font-size: 1.3rem; font-weight: 700; }
 
     .writing-area {
       width: 100%; min-height: 240px; background: var(--surface-2); border: 2px solid var(--blue); color: var(--text);
       padding: 16px 18px; border-radius: var(--radius); font-size: 1.05rem; font-family: var(--font);
       resize: vertical; line-height: 1.7;
     }
-    .writing-area:focus { border-color: var(--green); outline: none; }
-    .writing-hint { font-size: .8rem; color: var(--text-muted); margin-top: 8px; }
+    .writing-area:focus { border-color: var(--green); }
+    .writing-hint { font-size: .9rem; color: var(--text-muted); margin-top: 8px; }
 
     .capture-input {
       width: 100%; background: var(--surface-2); border: 2px solid var(--blue); color: var(--text);
       padding: 16px 18px; border-radius: var(--radius); font-size: 1.1rem; font-family: var(--font);
     }
-    .capture-input:focus { border-color: var(--green); outline: none; }
+    .capture-input:focus { border-color: var(--green); }
 
     .pause-banner {
       background: var(--amber-dim); border: 2px solid var(--amber); color: var(--amber);
@@ -133,37 +126,33 @@
 
     .ready-info { color: var(--text-muted); margin-bottom: 18px; }
 
-    .catchphrase { font-size: 1.6rem; font-weight: 800; margin: 16px 0; padding: 16px; border-radius: var(--radius); text-align: center; }
-    .catchphrase-result { background: var(--green-dim); color: var(--green); border: 2px solid var(--green); }
 
-    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 16px 0; }
-    .stat-tile { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; text-align: center; }
-    .stat-tile .stat-num { font-size: 1.6rem; font-weight: 800; color: var(--amber); font-family: var(--mono); }
-    .stat-tile .stat-label { font-size: .78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; margin-top: 4px; }
 
-    .email-input {
-      flex: 1; min-width: 220px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-      padding: 10px 12px; color: var(--text); font-family: var(--font); font-size: .95rem;
+
+    .eyebrow { font-family: var(--mono); font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--amber); display: block; margin-bottom: .75rem; }
+
+    /* Results pop-up, the same layout as the shared ScreenPath results pop-up */
+    .sp-dialog { width: min(640px, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; margin: auto; padding: 1.5rem; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 16px; }
+    .sp-dialog::backdrop { background: rgba(0,0,0,.8); }
+    .sp-dialog h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+    .results-rows p { padding: .35rem 0; border-bottom: 1px solid var(--border); }
+    .results-rows p:last-child { border-bottom: none; }
+    .results-btns { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.25rem; }
+    .results-status { color: var(--text-muted); margin-top: .75rem; min-height: 1.5em; }
+    .data-lines p { font-family: var(--mono); font-size: .95rem; }
+    .data-lines .status-val { color: var(--amber); font-weight: 700; }
+    .field-label { display: block; font-size: .95rem; font-weight: 600; margin-bottom: 8px; }
+    .pause-banner h3 { color: var(--amber); margin-bottom: 8px; }
+
+    @media (max-width: 600px) {
+      .sp-dialog { padding: 1rem; }
+      .results-btns > *, .end-actions > * { flex: 1 1 100%; }
     }
 
-    /* Landing gate: non-modal entry screen */
-    .eyebrow { font-family: var(--mono); font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--amber); display: block; margin-bottom: .75rem; }
-    #landing-gate h1 { margin: .5rem 0 1.1rem; }
-    .synopsis { font-size: 1.05rem; color: var(--text-muted); max-width: 620px; line-height: 1.75; margin-bottom: 2rem; }
-    .gate-section { margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
-    .skills-summary { color: var(--text-muted); font-size: .98rem; margin-bottom: 1.25rem; }
-    .skills-tags { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem; padding: 0; margin: 0; }
-    .skill-tag { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--green); background: var(--green-dim); border: 1px solid rgba(57,217,138,.3); padding: .4rem .9rem; border-radius: 100px; }
-    .gate { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem 1.75rem 2rem; }
-    .gate .field { margin-bottom: 1.5rem; }
-    .gate .field:last-of-type { margin-bottom: 0; }
-    .gate .field label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: .5rem; color: var(--text); }
-    .gate .field .req { color: var(--amber); font-weight: 400; font-size: .82rem; }
-    .gate select { width: 100%; max-width: 420px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: .75rem .9rem; font-size: 1rem; font-family: var(--font); }
-    .gate select:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
-    .gate-actions { margin-top: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
-    .gate-note { color: var(--text-muted); font-size: .85rem; margin-top: 1rem; }
-
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
 
     @media (max-width: 768px) {
       main { padding: 1.25rem; }
@@ -182,7 +171,6 @@
     .nav-drawer[hidden]{display:none;}
     .nav-drawer a{color:var(--text-muted);text-decoration:none;font-size:1rem;font-weight:500;padding:.65rem 0;border-bottom:1px solid var(--border);}
     .nav-drawer a:last-child{border-bottom:none;}
-    nav[role="navigation"] a:focus-visible,.menu-btn:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:3px;}
     footer{background:var(--surface);border-top:1px solid var(--border);padding:3rem 2rem 2rem;}
     .sp-footer{max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:.75rem;text-align:center;}
     .sp-footer p{color:var(--text-muted);font-size:.88rem;margin:0;}
@@ -201,45 +189,12 @@
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Landing gate: non-modal entry screen -->
-  <!-- (see #landing-gate below, inside main) -->
-
   <nav role="navigation" aria-label="Main navigation"><div class="nav-inner"><a class="sp-wordmark" href="index.html" aria-label="ScreenPath home">Screen<span>Path</span></a><ul class="nav-links"><li><a href="index.html">Activities</a></li><li><a href="progress.html">My Progress</a></li><li><a href="teachers.html">For Teachers</a></li><li><a href="about.html">About</a></li><li><a href="feedback.html">Feedback</a></li></ul><button id="menu-btn" class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open navigation menu">&#9776;</button></div><div class="nav-drawer" id="nav-drawer" hidden><a href="index.html">Activities</a><a href="progress.html">My Progress</a><a href="teachers.html">For Teachers</a><a href="about.html">About</a><a href="feedback.html">Feedback</a></div></nav>
 
   <main id="main-content" tabindex="-1">
-    <div id="landing-gate">
-      <span class="eyebrow">Skill Drills</span>
-      <h1>Writing Lab</h1>
-      <p class="focus-label">Focus: Typing and Dictation</p>
-      <p class="synopsis">Build typing fluency and dictation accuracy. Choose Free Write to type freely about a topic of your choice, or Dictation Practice to listen to sentences read aloud and type them back exactly.</p>
-
-
-      <div class="gate-section" style="border-bottom:none;">
-        <h2 id="gate-heading">Before you start</h2>
-        <div class="gate">
-          <div class="field">
-            <label for="gate-screen-reader">Screen reader <span class="req">(required)</span></label>
-            <select id="gate-screen-reader" required aria-required="true">
-              <option value="">Choose one&hellip;</option>
-              <option value="JAWS">JAWS</option>
-              <option value="NVDA">NVDA</option>
-              <option value="VoiceOver">VoiceOver</option>
-              <option value="Narrator">Narrator</option>
-              <option value="ChromeVox">ChromeVox</option>
-              <option value="TalkBack">TalkBack</option>
-              <option value="Prefer not to say">Prefer not to say</option>
-            </select>
-          </div>
-          <div class="gate-actions">
-            <button type="button" id="gate-continue-btn" class="btn btn-amber" disabled aria-describedby="gate-note">Continue to Writing Lab</button>
-            <p class="gate-note" id="gate-note">Choose a screen reader above to continue. You will not be asked again.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div id="game-content" hidden>
-    <h1 class="game-title">Writing Lab</h1>
+    <span class="eyebrow">Skill Drills</span>
+    <h1>Writing Lab</h1>
+    <p class="focus-label">Focus: Typing and Dictation</p>
 
     <!-- Settings -->
     <div class="game-card">
@@ -261,11 +216,11 @@
       <div class="mode-grid">
         <button type="button" class="mode-btn" id="mode-freewrite-btn">
           <span class="mode-title">Free Write</span>
-          <span class="mode-desc">Choose a topic and write freely about it. There is no fixed correct answer, this builds typing fluency.</span>
+          <span class="mode-desc">Choose a topic and write freely about it. There is no correct answer. This builds typing fluency.</span>
         </button>
         <button type="button" class="mode-btn" id="mode-dictation-btn">
           <span class="mode-title">Dictation Practice</span>
-          <span class="mode-desc">Listen to sentences read aloud and type them back exactly. Choose sentence by sentence, or one passage read once.</span>
+          <span class="mode-desc">Listen to sentences read aloud and type them back exactly. Choose a few words at a time, sentence by sentence, or one passage read once.</span>
         </button>
       </div>
     </div>
@@ -314,90 +269,81 @@
       <button type="button" id="start-round-btn" class="btn btn-amber">Start</button>
     </div>
 
-    <!-- Status Bar (shown during play) -->
-    <div id="status-section" style="display:none;">
-      <div class="status-bar">
-        <div class="status-group">
-          <div class="status-item">Level: <span id="stat-level" class="status-val">Not chosen yet</span></div>
-          <div class="status-item">Time Left: <span id="stat-time" class="status-val">60</span>s</div>
-        </div>
-        <div class="status-group">
-          <div class="status-item" id="status-words-item">Words: <span id="stat-words" class="status-val">0</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div id="pause-banner" class="pause-banner" role="status">
-      <div class="pause-title">Paused</div>
-      <div id="pause-stats" class="pause-stats"></div>
-      <div class="pause-actions">
-        <button id="resume-btn" type="button" class="btn btn-primary">Resume</button>
-        <button id="end-round-now-btn" type="button" class="btn btn-secondary">End Session Now</button>
-        <button id="quit-round-btn" type="button" class="btn btn-secondary">Quit to Setup</button>
-      </div>
-    </div>
-
     <!-- Play Area -->
     <div id="play-section" class="game-card" style="display: none;">
-      <div class="topic-card">
-        <div class="topic-label" id="topic-card-label">Your topic</div>
-        <div id="topic-display" class="topic-text" tabindex="-1"></div>
+      <h2 id="play-header"></h2>
+
+      <!-- Status Bar (shown during play) -->
+      <div id="status-section" style="display:none;">
+        <div class="status-bar">
+          <div class="status-group">
+            <p class="status-item">Level: <span id="stat-level" class="status-val">Not chosen yet</span></p>
+            <p class="status-item">Time left: <span id="stat-time" class="status-val">60 seconds</span></p>
+          </div>
+          <div class="status-group">
+            <p class="status-item"><span id="status-words-label">Words</span>: <span id="stat-words" class="status-val">0</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div id="pause-banner" class="pause-banner">
+        <h3 id="pause-header" tabindex="-1">Paused</h3>
+        <div id="pause-stats" class="pause-stats data-lines"></div>
+        <div class="pause-actions">
+          <button id="resume-btn" type="button" class="btn btn-primary">Resume</button>
+          <button id="end-round-now-btn" type="button" class="btn btn-secondary">End Session Now</button>
+          <button id="quit-round-btn" type="button" class="btn btn-secondary">Quit to Setup</button>
+        </div>
       </div>
 
       <!-- Free Write and Dictation (Whole Passage) share this free-typing area -->
       <div id="freetype-play" style="display:none;">
-        <textarea id="writing-area" class="writing-area" aria-label="Writing area." spellcheck="false"></textarea>
+        <label for="writing-area" id="writing-area-label" class="field-label">Your writing</label>
+        <textarea id="writing-area" class="writing-area" spellcheck="false"></textarea>
         <p id="freetype-hint" class="writing-hint"></p>
         <button type="button" id="pause-btn-write" class="btn btn-secondary pause-btn">Pause</button>
       </div>
 
       <!-- Dictation (Sentence by Sentence, or A Few Words at a Time) -->
       <div id="dictation-sentence-play" style="display:none;">
-        <div class="topic-card">
-          <div class="topic-label"><span id="sentence-unit-label">Sentence</span> <span id="sentence-progress"></span></div>
-          <button type="button" id="repeat-sentence-btn" class="btn btn-secondary" style="margin-top:10px;">Hear It Again</button>
-        </div>
+        <label for="sentence-input" id="sentence-input-label" class="field-label">Type the sentence you hear</label>
         <input type="text" id="sentence-input" class="capture-input"
-          autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
-          aria-label="Type what you hear, then press Enter. Press Shift and Enter together to hear it again.">
-        <p id="sentence-input-hint" class="writing-hint">Type what you hear, then press Enter. Press Shift and Enter together, or select Hear It Again, to hear it once more. To pause or resume, press <span class="pause-keys">Alt</span> and P together.</p>
+          autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <p id="sentence-input-hint" class="writing-hint"></p>
+        <button type="button" id="repeat-sentence-btn" class="btn btn-secondary" style="margin-top:10px;">Hear It Again</button>
         <button type="button" id="pause-btn-dictation" class="btn btn-secondary pause-btn">Pause</button>
       </div>
     </div>
 
-    <!-- End Card -->
+    <!-- End Card: the results open in a pop-up, and this card holds what to do next -->
     <div id="end-card" class="game-card" style="display: none;">
-      <h2 id="end-header" tabindex="-1">Session Complete!</h2>
-      <div id="catchphrase-container"></div>
-      <div id="stat-grid" class="stat-grid"></div>
-      <p id="word-list-text" style="margin-bottom: 20px;"></p>
-
-      <div class="topic-card">
-        <div class="topic-label">Send Results to Teacher</div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:10px;">
-          <label for="teacher-email-input" class="sr-only">Teacher's email address</label>
-          <input type="email" id="teacher-email-input" class="email-input" placeholder="teacher@school.org">
-          <button type="button" id="send-teacher-email-btn" class="btn btn-secondary">Send Results to Teacher</button>
-          <button type="button" id="copy-teacher-email-btn" class="btn btn-secondary">Copy Results to Clipboard</button>
-        </div>
-        <p style="font-size:.8rem; color:var(--text-muted); margin-top:8px;">If the email button does not open your email app, use Copy Results to Clipboard and paste the results into an email or message yourself.</p>
-        <p id="teacher-email-status" style="font-size:.8rem; color:var(--text-muted); margin-top:8px;" aria-live="polite"></p>
-      </div>
-
-      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:16px;">
-        <button id="play-again-btn" class="btn btn-amber">Go Again (Same Setup)</button>
-        <button id="change-setup-btn" class="btn btn-secondary">Change Setup</button>
-        <button id="end-switch-mode-btn" class="btn btn-link">Switch Mode</button>
+      <h2 id="end-header" tabindex="-1">Session Complete</h2>
+      <div class="end-actions" style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;">
+        <button type="button" id="show-results-btn" class="btn btn-secondary">Show Results Again</button>
+        <button type="button" id="play-again-btn" class="btn btn-amber">Go Again (Same Setup)</button>
+        <button type="button" id="change-setup-btn" class="btn btn-secondary">Change Setup</button>
+        <button type="button" id="end-switch-mode-btn" class="btn btn-link">Switch Mode</button>
         <a href="index.html" class="btn btn-secondary">Return to ScreenPath</a>
       </div>
     </div>
 
-    </div><!-- /#game-content -->
   </main>
 
   <footer><div class="sp-footer"><p><strong>ScreenPath</strong>: free screen reader practice.</p><p>Built by Moises Betancourt for screen reader learners everywhere.</p><div class="sp-actions"><a href="progress.html#privacy">How your results are saved</a></div></div></footer>
 
   <div id="live" aria-live="assertive" aria-atomic="true" class="sr-only"></div>
+
+  <!-- Results pop-up, the same layout as the shared ScreenPath results pop-up: Email Results, Copy Results, Skip -->
+  <dialog id="results-dialog" class="sp-dialog" aria-labelledby="results-heading">
+    <h2 id="results-heading" tabindex="-1">Session Complete</h2>
+    <div id="results-rows" class="results-rows"></div>
+    <div class="results-btns">
+      <button type="button" class="btn btn-primary" id="res-email-btn">Email Results</button>
+      <button type="button" class="btn btn-secondary" id="res-copy-btn">Copy Results</button>
+      <button type="button" class="btn btn-secondary" id="res-skip-btn">Skip</button>
+    </div>
+    <p id="results-status" class="results-status" aria-live="polite"></p>
+  </dialog>
 
   <script>
     /* ===================================================================
@@ -3633,19 +3579,35 @@
       setTimeout(() => { if (sfxEnabled) triggerPercussion('applause', 0.3, 1.6); }, 280);
     }
 
-    // The browser's voice reads dictation sentences only. Everything else comes from the student's screen reader.
+    // The browser's voice reads dictation sentences only, because the student starts them on purpose.
+    // Everything else comes from the student's screen reader. Each new sentence waits a moment so the
+    // screen reader can finish what it is saying first, and any earlier sentence is stopped so two
+    // never play at once.
     function speakText(text) {
-      if ('speechSynthesis' in window) {
-        const utt = new SpeechSynthesisUtterance(text);
-        utt.rate = 0.85;
-        utt.pitch = 0.9;
-        const voices = window.speechSynthesis.getVoices();
-        const sel = voices.find(v => v.lang.startsWith('en') && /natural|enhanced|premium/i.test(v.name))
-          || voices.find(v => v.lang.startsWith('en') && /daniel|samantha|google|microsoft/i.test(v.name))
-          || voices.find(v => v.lang === 'en-US') || voices.find(v => v.lang.startsWith('en')) || null;
-        if (sel) utt.voice = sel;
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utt = new SpeechSynthesisUtterance(text);
+      utt.rate = 0.85;
+      utt.pitch = 0.9;
+      const voices = window.speechSynthesis.getVoices();
+      const sel = voices.find(v => v.lang.startsWith('en') && /natural|enhanced|premium/i.test(v.name))
+        || voices.find(v => v.lang.startsWith('en') && /daniel|samantha|google|microsoft/i.test(v.name))
+        || voices.find(v => v.lang === 'en-US') || voices.find(v => v.lang.startsWith('en')) || null;
+      if (sel) utt.voice = sel;
+      window.speechSynthesis.speak(utt);
+    }
+    // iPhone and iPad only let the browser speak after a tap, so a silent sentence is spoken
+    // when the student selects Start. Later sentences can then play on their own.
+    function primeSpeech() {
+      if (!('speechSynthesis' in window)) return;
+      try {
+        const utt = new SpeechSynthesisUtterance(' ');
+        utt.volume = 0;
         window.speechSynthesis.speak(utt);
-      }
+      } catch (e) {}
+    }
+    function stopSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     }
 
     // Settings UI wiring
@@ -3692,6 +3654,11 @@
     const FREEWRITE_SESSIONS_KEY = 'sp_writing_lab_sessions';
     const DICTATION_SESSIONS_KEY = 'sp_writing_lab_dictation_sessions';
 
+    // How long the dictation voice waits after focus moves into the field, so the screen reader
+    // finishes reading the field first, and how long it waits after Enter before the next sentence.
+    const FIRST_SPEECH_DELAY_MS = 2000;
+    const NEXT_SPEECH_DELAY_MS = 700;
+
     let gameMode = null; // 'freewrite' | 'dictation'
     let dictationStyle = 'sentence';
 
@@ -3702,6 +3669,7 @@
     let currentPassage = [];
     let currentUnits = [];
     let currentUnitIndex = 0;
+    let currentUnitSpoken = false;
     let dictationCorrectWords = 0;
     let dictationTotalWords = 0;
     let dictationMismatches = [];
@@ -3709,11 +3677,12 @@
     let roundActive = false;
     let paused = false;
     let pausedManually = false;
+    let clockStarted = false;
     let roundEndTime = 0;
+    let pausedRemainingMs = 0;
     let roundTickTimer = null;
-    let sessionStartTime = null;
-    let lastEmailBody = '';
-    let lastEmailSubject = 'ScreenPath Writing Results';
+    let speechTimer = null;
+    let lastResults = null; // { heading, lines, emailTitle, emailExtra }
 
     // DOM refs
     const modeSection = document.getElementById('mode-section');
@@ -3732,41 +3701,41 @@
     const setupSwitchModeBtn = document.getElementById('setup-switch-mode-btn');
 
     const readySection = document.getElementById('ready-section');
-    const readyHeader = document.getElementById('ready-header');
     const readyInfo = document.getElementById('ready-info');
     const startRoundBtn = document.getElementById('start-round-btn');
 
     const statusSection = document.getElementById('status-section');
     const statLevel = document.getElementById('stat-level');
     const statTime = document.getElementById('stat-time');
-    const statusWordsItem = document.getElementById('status-words-item');
+    const statusWordsLabel = document.getElementById('status-words-label');
     const statWords = document.getElementById('stat-words');
 
     const playSection = document.getElementById('play-section');
-    const topicCardLabel = document.getElementById('topic-card-label');
-    const topicDisplay = document.getElementById('topic-display');
+    const playHeader = document.getElementById('play-header');
     const freetypePlay = document.getElementById('freetype-play');
     const freetypeHint = document.getElementById('freetype-hint');
     const writingArea = document.getElementById('writing-area');
+    const writingAreaLabel = document.getElementById('writing-area-label');
     const dictationSentencePlay = document.getElementById('dictation-sentence-play');
-    const sentenceUnitLabelEl = document.getElementById('sentence-unit-label');
-    const sentenceProgressEl = document.getElementById('sentence-progress');
     const sentenceInput = document.getElementById('sentence-input');
+    const sentenceInputLabel = document.getElementById('sentence-input-label');
     const repeatSentenceBtn = document.getElementById('repeat-sentence-btn');
     const sentenceInputHint = document.getElementById('sentence-input-hint');
 
     const endCard = document.getElementById('end-card');
     const endHeader = document.getElementById('end-header');
-    const catchphraseContainer = document.getElementById('catchphrase-container');
-    const statGridEl = document.getElementById('stat-grid');
-    const wordListText = document.getElementById('word-list-text');
-    const teacherEmailInput = document.getElementById('teacher-email-input');
-    const sendTeacherEmailBtn = document.getElementById('send-teacher-email-btn');
-    const copyTeacherEmailBtn = document.getElementById('copy-teacher-email-btn');
-    const teacherEmailStatus = document.getElementById('teacher-email-status');
+    const showResultsBtn = document.getElementById('show-results-btn');
     const playAgainBtn = document.getElementById('play-again-btn');
     const changeSetupBtn = document.getElementById('change-setup-btn');
     const endSwitchModeBtn = document.getElementById('end-switch-mode-btn');
+
+    const resultsDialog = document.getElementById('results-dialog');
+    const resultsHeading = document.getElementById('results-heading');
+    const resultsRows = document.getElementById('results-rows');
+    const resultsStatus = document.getElementById('results-status');
+    const resEmailBtn = document.getElementById('res-email-btn');
+    const resCopyBtn = document.getElementById('res-copy-btn');
+    const resSkipBtn = document.getElementById('res-skip-btn');
 
     const pauseBanner = document.getElementById('pause-banner');
     const pauseStatsEl = document.getElementById('pause-stats');
@@ -3799,53 +3768,17 @@
       populateTopics(currentLevel);
     });
 
-    // ── Landing gate: screen reader choice, once per student ──
-    (function () {
-      var gate = document.getElementById('landing-gate');
-      var gameContent = document.getElementById('game-content');
-      var srSelect = document.getElementById('gate-screen-reader');
-      var continueBtn = document.getElementById('gate-continue-btn');
+    if (musicEnabled) startBgMusic();
 
-      function checkReady() {
-        continueBtn.disabled = (srSelect.value === '');
-      }
-      srSelect.addEventListener('change', checkReady);
+    // Shortcut wording, written as words: "Alt plus P" ("Option plus P" on a Mac)
+    const PAUSE_KEYS = (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? 'Option' : 'Alt') + ' plus P';
+    const PAUSE_SENTENCE = PAUSE_KEYS + ' pauses and resumes.';
 
-      function revealGameContent(isFirstEntry) {
-        gate.hidden = true;
-        gameContent.hidden = false;
-        if (musicEnabled) startBgMusic();
-        if (isFirstEntry) {
-          announce('Welcome to Writing Lab. Choose a mode below to begin.');
-          setTimeout(() => modeHeader.focus(), 60);
-        }
-      }
-
-      continueBtn.addEventListener('click', function () {
-        var sr = srSelect.value;
-        if (!sr) return;
-        try { localStorage.setItem('sp_writing_lab_screenreader', sr); } catch (e) {}
-        revealGameContent(true);
-      });
-
-      window.addEventListener('DOMContentLoaded', () => {
-        if (!gate.hidden) {
-          var gateH1 = gate.querySelector('h1');
-          if (gateH1) {
-            if (!gateH1.hasAttribute('tabindex')) gateH1.setAttribute('tabindex', '-1');
-            gateH1.focus();
-          }
-        }
-      });
-
-      // If a student already chose a screen reader before, skip straight to Writing Lab.
-      try {
-        var savedSR = localStorage.getItem('sp_writing_lab_screenreader');
-        if (savedSR) {
-          revealGameContent(false);
-        }
-      } catch (e) {}
-    })();
+    function secondsText(sec) { return sec + (sec === 1 ? ' second' : ' seconds'); }
+    function durationText(ms) {
+      const minutes = ms / 60000;
+      return minutes < 1 ? secondsText(Math.round(ms / 1000)) : minutes + ' minute' + (minutes === 1 ? '' : 's');
+    }
 
     function hideAllSections() {
       modeSection.style.display = 'none';
@@ -3885,24 +3818,32 @@
       showGetReady();
     });
 
+    // The Get Ready text is the Start button's description, so the screen reader reads it with the
+    // button and nothing is announced on top of the focus change.
     function showGetReady() {
       hideAllSections();
       readySection.style.display = 'block';
-      const minutes = currentTimeMs / 60000;
-      const timeLabel = minutes < 1 ? Math.round(currentTimeMs / 1000) + ' seconds' : minutes + ' minute' + (minutes === 1 ? '' : 's');
+      const timeLabel = durationText(currentTimeMs);
       let info;
       if (gameMode === 'freewrite') {
-        info = 'Free Write, ' + LEVEL_LABELS[currentLevel] + '. Topic: ' + currentTopic + '. ' + timeLabel + ' on the clock. Press Enter, press Space, or select Start when you are ready.';
+        info = 'Free Write, ' + LEVEL_LABELS[currentLevel] + '. Topic: ' + currentTopic + '. ' + timeLabel + ' on the clock. ' +
+          'When you select Start, the clock starts and you move to the writing area. ' + PAUSE_SENTENCE;
+      } else if (dictationStyle === 'passage') {
+        info = 'Dictation Practice, ' + LEVEL_LABELS[currentLevel] + '. Topic: ' + currentTopic + '. Style: ' + dictationStyleSpokenLabel(dictationStyle) + '. ' + timeLabel + ' on the clock. ' +
+          'When you select Start, you move to the typing area, and the passage is read once after a short pause. ' + PAUSE_SENTENCE;
       } else {
-        const styleLabel = dictationStyleSpokenLabel(dictationStyle);
-        info = 'Dictation Practice, ' + LEVEL_LABELS[currentLevel] + '. Topic: ' + currentTopic + '. Style: ' + styleLabel + '. ' + timeLabel + ' on the clock. Press Enter, press Space, or select Start when you are ready.';
+        const unitWord = dictationStyle === 'phrase' ? 'phrase' : 'sentence';
+        info = 'Dictation Practice, ' + LEVEL_LABELS[currentLevel] + '. Topic: ' + currentTopic + '. Style: ' + dictationStyleSpokenLabel(dictationStyle) + '. ' + timeLabel + ' on the clock. ' +
+          'When you select Start, you move to the typing field, and the first ' + unitWord + ' plays after a short pause. ' +
+          'Enter submits your ' + unitWord + '. Shift plus Enter plays it again. ' + PAUSE_SENTENCE;
       }
       readyInfo.textContent = info;
-      announce(info);
+      startRoundBtn.setAttribute('aria-describedby', 'ready-info');
       setTimeout(() => startRoundBtn.focus(), 60);
     }
     startRoundBtn.addEventListener('click', () => {
-      if (gameMode === 'freewrite') startFreewriteRound(); else startDictationRound();
+      if (gameMode === 'freewrite') startFreewriteRound();
+      else { primeSpeech(); startDictationRound(); }
     });
 
     function countWords(text) {
@@ -3915,17 +3856,31 @@
       return matches ? matches.length : 0;
     }
     function normalizeWord(w) {
-      return (w || '').replace(/[^A-Za-z']/g, '').toUpperCase();
+      // Phones type a curly apostrophe, which counts the same as a straight one
+      return (w || '').replace(/[\u2018\u2019]/g, "'").replace(/[^A-Za-z']/g, '').toUpperCase();
     }
+    // Lines up what the student typed with what was read, keeping the order, so a word that is
+    // skipped, added or misspelled counts once and the words after it still match
     function compareWordLists(typedWords, referenceWords) {
-      let correct = 0;
       const total = referenceWords.length;
+      const typed = typedWords.map(normalizeWord);
+      const ref = referenceWords.map(normalizeWord);
+      // best[i][j]: the most matches possible from reference word i and typed word j onward
+      const best = Array.from({ length: total + 1 }, () => new Array(typed.length + 1).fill(0));
+      for (let i = total - 1; i >= 0; i--) {
+        for (let j = typed.length - 1; j >= 0; j--) {
+          best[i][j] = ref[i] && ref[i] === typed[j]
+            ? best[i + 1][j + 1] + 1
+            : Math.max(best[i + 1][j], best[i][j + 1]);
+        }
+      }
+      const correct = best[0][0];
       const mismatches = [];
+      let j = 0;
       for (let i = 0; i < total; i++) {
-        const ref = normalizeWord(referenceWords[i]);
-        const typed = normalizeWord(typedWords[i]);
-        if (ref && typed === ref) correct++;
-        else if (ref) mismatches.push(referenceWords[i]);
+        while (j < typed.length && ref[i] !== typed[j] && best[i][j + 1] === best[i][j]) j++;
+        if (j < typed.length && ref[i] && ref[i] === typed[j]) j++;
+        else mismatches.push(referenceWords[i]);
       }
       const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
       return { correct, total, accuracy, mismatches };
@@ -3969,12 +3924,36 @@
     }
 
     /* ===================================================================
+       CLOCK
+       =================================================================== */
+    function startClock() {
+      roundEndTime = Date.now() + currentTimeMs;
+      clockStarted = true;
+      clearInterval(roundTickTimer);
+      roundTickTimer = setInterval(tickRound, 250);
+    }
+    // Time on the clock only, so paused time never counts, and time used plus time left is the time chosen
+    function secondsUsed(timeLeftMs) {
+      return Math.round(currentTimeMs / 1000) - Math.round(timeLeftMs / 1000);
+    }
+    function showTimeLeft(ms) {
+      const sec = Math.max(0, Math.ceil(ms / 1000));
+      statTime.textContent = secondsText(sec);
+      return sec;
+    }
+
+    function resetStatus() {
+      statLevel.textContent = LEVEL_LABELS[currentLevel];
+      showTimeLeft(currentTimeMs);
+      statTime.classList.remove('time-low');
+    }
+
+    /* ===================================================================
        FREE WRITE
        =================================================================== */
     function startFreewriteRound() {
       clearAllTimers();
-      roundActive = true; paused = false; pausedManually = false;
-      sessionStartTime = Date.now();
+      roundActive = true; paused = false; pausedManually = false; clockStarted = false;
       writingArea.value = '';
 
       hideAllSections();
@@ -3982,40 +3961,34 @@
       statusSection.style.display = 'block';
       freetypePlay.style.display = 'block';
       dictationSentencePlay.style.display = 'none';
-      freetypeHint.textContent = 'There is no right or wrong answer, just keep typing. To pause or resume, press ' + PAUSE_KEYS + '.';
-      writingArea.setAttribute('aria-label', 'Writing area. Type freely about your topic.');
-      topicCardLabel.textContent = 'Your topic';
 
-      statusWordsItem.firstChild.textContent = 'Words: ';
-      statLevel.textContent = LEVEL_LABELS[currentLevel];
+      playHeader.textContent = 'Free Write: ' + currentTopic;
+      writingAreaLabel.textContent = 'Your writing';
+      freetypeHint.textContent = 'There is no right or wrong answer, so keep typing. ' + PAUSE_SENTENCE;
+
+      statusWordsLabel.textContent = 'Words';
       statWords.textContent = '0';
-      statTime.textContent = Math.round(currentTimeMs / 1000);
-      statTime.classList.remove('time-low');
-      topicDisplay.textContent = currentTopic;
+      resetStatus();
 
-      announce('Get ready. Topic: ' + currentTopic + '. Writing time starting now.');
-
-      setTimeout(() => {
-        writingArea.focus();
-        roundEndTime = Date.now() + currentTimeMs;
-        roundTickTimer = setInterval(tickRound, 250);
-      }, 900);
+      startClock();
+      setTimeout(() => writingArea.focus(), 60);
     }
 
     writingArea.addEventListener('input', () => {
       if (!roundActive || paused) return;
-      statWords.textContent = countWords(writingArea.value);
+      if (gameMode === 'freewrite' || dictationStyle === 'passage') statWords.textContent = countWords(writingArea.value);
     });
 
     function endFreewriteRound() {
+      const timeLeftMs = !clockStarted ? currentTimeMs : (paused ? pausedRemainingMs : Math.max(0, roundEndTime - Date.now()));
       roundActive = false;
       paused = false;
       clearAllTimers();
-      window.speechSynthesis && window.speechSynthesis.cancel();
+      stopSpeech();
 
       const text = writingArea.value;
       const wordCount = countWords(text);
-      const durationSeconds = sessionStartTime ? Math.round((Date.now() - sessionStartTime) / 1000) : 0;
+      const durationSeconds = secondsUsed(timeLeftMs);
       const minutes = durationSeconds > 0 ? durationSeconds / 60 : (currentTimeMs / 60000);
       const wpm = minutes > 0 ? Math.round(wordCount / minutes) : 0;
       const punctuationCount = trackPunctuation ? countPunctuation(text) : null;
@@ -4041,51 +4014,36 @@
       } catch (err) {}
 
       sfxRoundEnd();
-      hideAllSections();
-      endCard.style.display = 'block';
 
-      endHeader.textContent = 'Session Complete!';
-      endHeader.style.color = 'var(--gold)';
-      catchphraseContainer.innerHTML = '<div class="catchphrase catchphrase-result">Words Written: ' + wordCount + '</div>';
+      // One result per line, "Label: value"
+      const lines = [
+        'Skill: Typing',
+        'Mode: Free Write',
+        'Level: ' + LEVEL_LABELS[currentLevel],
+        'Topic: ' + currentTopic,
+        'Words: ' + wordCount,
+        'Words per minute: ' + wpm,
+        'Spelling accuracy: ' + (spelling.accuracy !== null ? spelling.accuracy + '%' : 'Not available'),
+        'Misspelled words: ' + (spelling.misspelled.length ? spelling.misspelled.join(', ') : 'None')
+      ];
+      if (trackPunctuation) lines.push('Punctuation marks: ' + punctuationCount);
+      lines.push('Time used: ' + secondsText(durationSeconds));
+      lines.push('Time left: ' + secondsText(Math.round(timeLeftMs / 1000)));
 
-      let tiles = statTile(wordCount, 'Words') + statTile(wpm, 'Words / Min');
-      if (spelling.accuracy !== null) tiles += statTile(spelling.accuracy + '%', 'Spelling Accuracy');
-      tiles += statTile(durationSeconds + 's', 'Time Spent');
-      if (trackPunctuation) tiles += statTile(punctuationCount, 'Punctuation Marks');
-      statGridEl.innerHTML = tiles;
-
-      wordListText.textContent = spelling.misspelled.length
-        ? 'Misspelled words (' + spelling.misspelled.length + '): ' + spelling.misspelled.join(', ') + '.'
-        : (spelling.checked > 0 ? 'No misspelled words found, nice work!' : '');
-
-      let announceMsg = 'Session complete. ' + wordCount + ' words written, at ' + wpm + ' words per minute.';
-      if (spelling.accuracy !== null) announceMsg += ' Spelling accuracy ' + spelling.accuracy + ' percent.';
-      if (trackPunctuation) announceMsg += ' ' + punctuationCount + ' punctuation marks used.';
-      announce(announceMsg);
-
-      lastEmailSubject = 'ScreenPath Writing Results: ' + recordLevelLabel(currentLevel);
-      const lines = [];
-      lines.push('ScreenPath Skill Drills: Writing Lab (Free Write)');
-      lines.push('');
-      lines.push('Level: ' + recordLevelLabel(currentLevel));
-      lines.push('Topic: ' + currentTopic);
-      lines.push('Word count: ' + wordCount);
-      lines.push('Words per minute: ' + wpm);
-      lines.push('Spelling accuracy: ' + (spelling.accuracy !== null ? spelling.accuracy + '%' : 'Not available'));
-      lines.push('Misspelled words: ' + (spelling.misspelled.length ? spelling.misspelled.join(', ') : 'None'));
-      if (trackPunctuation) lines.push('Punctuation marks used: ' + punctuationCount);
-      lines.push('Time spent: ' + durationSeconds + ' seconds');
-      lines.push('');
-      lines.push('What the student wrote:');
-      lines.push(text);
-      lastEmailBody = lines.join('\n');
-
-      setTimeout(() => endHeader.focus(), 60);
+      finishSession({
+        lines,
+        emailTitle: 'Writing Lab, Free Write',
+        // The teacher sees the grade band and what the student wrote; the student's screen does not repeat it
+        emailLines: lines.map(l => l.indexOf('Level: ') === 0 ? 'Level: ' + recordLevelLabel(currentLevel) : l),
+        emailExtra: ['', 'What the student wrote:', text]
+      });
     }
 
     /* ===================================================================
        DICTATION PRACTICE
        =================================================================== */
+    function unitWordFor(style) { return style === 'phrase' ? 'phrase' : 'sentence'; }
+
     function startDictationRound() {
       clearAllTimers();
       currentPassage = DICTATION_PASSAGES[currentLevel][currentTopic];
@@ -4095,64 +4053,70 @@
         currentUnits = currentPassage.slice();
       }
       currentUnitIndex = 0;
+      currentUnitSpoken = false;
       dictationCorrectWords = 0; dictationTotalWords = 0; dictationMismatches = [];
-      roundActive = true; paused = false; pausedManually = false;
-      sessionStartTime = Date.now();
+      roundActive = true; paused = false; pausedManually = false; clockStarted = false;
 
       hideAllSections();
       playSection.style.display = 'block';
       statusSection.style.display = 'block';
-      topicDisplay.textContent = currentTopic;
-      topicCardLabel.textContent = 'Topic';
+      playHeader.textContent = 'Dictation Practice: ' + currentTopic;
+      resetStatus();
 
-      statLevel.textContent = LEVEL_LABELS[currentLevel];
-      statTime.textContent = Math.round(currentTimeMs / 1000);
-      statTime.classList.remove('time-low');
-
+      let field;
       if (dictationStyle === 'sentence' || dictationStyle === 'phrase') {
+        const unitWord = unitWordFor(dictationStyle);
         freetypePlay.style.display = 'none';
         dictationSentencePlay.style.display = 'block';
-        sentenceUnitLabelEl.textContent = dictationStyle === 'phrase' ? 'Phrase' : 'Sentence';
-        const unitWord = dictationStyle === 'phrase' ? 'phrase' : 'sentence';
-        sentenceInput.setAttribute('aria-label', 'Type the ' + unitWord + ' you hear, then press Enter. Press Shift and Enter together to hear it again.');
-        sentenceInputHint.textContent = 'Type the ' + unitWord + ' you hear, then press Enter. Press Shift and Enter together, or select Hear It Again, to hear it once more. To pause or resume, press ' + PAUSE_KEYS + '.';
-        statusWordsItem.firstChild.textContent = 'Progress: ';
-        statWords.textContent = '1 / ' + currentUnits.length;
+        // A short label, so the screen reader is done speaking before the sentence plays
+        sentenceInputLabel.textContent = 'Type the ' + unitWord + ' you hear';
+        sentenceInputHint.textContent = 'Enter submits your ' + unitWord + '. Shift plus Enter plays it again, or select Hear It Again. ' + PAUSE_SENTENCE;
+        statusWordsLabel.textContent = unitWord === 'phrase' ? 'Phrase' : 'Sentence';
+        statWords.textContent = '1 of ' + currentUnits.length;
         sentenceInput.value = '';
+        field = sentenceInput;
       } else {
         freetypePlay.style.display = 'block';
         dictationSentencePlay.style.display = 'none';
-        freetypeHint.textContent = 'The passage was read once. Type as much as you remember. To pause or resume, press ' + PAUSE_KEYS + '.';
-        writingArea.setAttribute('aria-label', 'Type the passage you heard, as much as you remember.');
+        writingAreaLabel.textContent = 'Type the passage you heard';
+        freetypeHint.textContent = 'The passage is read once. Type as much as you remember. ' + PAUSE_SENTENCE;
         writingArea.value = '';
-        statusWordsItem.firstChild.textContent = 'Words: ';
+        statusWordsLabel.textContent = 'Words';
         statWords.textContent = '0';
+        field = writingArea;
       }
 
-      announce('Get ready. Topic: ' + currentTopic + '. Dictation starting now.');
-
-      setTimeout(() => {
-        roundEndTime = Date.now() + currentTimeMs;
-        roundTickTimer = setInterval(tickRound, 250);
-        if (dictationStyle === 'sentence' || dictationStyle === 'phrase') {
-          sentenceInput.focus();
-          announceCurrentUnit();
-        } else {
-          writingArea.focus();
-          speakText(currentPassage.join(' '));
-        }
-      }, 900);
+      setTimeout(() => field.focus(), 60);
+      // The clock starts with the first sentence, after the screen reader has read the field
+      scheduleCurrentUnit(FIRST_SPEECH_DELAY_MS, true);
     }
 
-    function announceCurrentUnit() {
-      sentenceProgressEl.textContent = (currentUnitIndex + 1) + ' of ' + currentUnits.length;
-      statWords.textContent = (currentUnitIndex + 1) + ' / ' + currentUnits.length;
-      speakText(currentUnits[currentUnitIndex]);
+    function scheduleCurrentUnit(delayMs, startClockToo) {
+      clearTimeout(speechTimer);
+      speechTimer = setTimeout(() => {
+        speechTimer = null;
+        if (!roundActive || paused) return;
+        if (startClockToo && !clockStarted) startClock();
+        playCurrentUnit();
+      }, delayMs);
     }
+
+    function playCurrentUnit() {
+      currentUnitSpoken = true;
+      if (dictationStyle === 'passage') {
+        speakText(currentPassage.join(' '));
+      } else {
+        statWords.textContent = (currentUnitIndex + 1) + ' of ' + currentUnits.length;
+        speakText(currentUnits[currentUnitIndex]);
+      }
+    }
+
+    // Hear It Again keeps focus where it is: on the button, or in the field after Shift plus Enter
     function repeatCurrentUnit() {
       if (roundActive && !paused && gameMode === 'dictation' && (dictationStyle === 'sentence' || dictationStyle === 'phrase')) {
-        speakText(currentUnits[currentUnitIndex]);
-        sentenceInput.focus();
+        clearTimeout(speechTimer); speechTimer = null;
+        if (!clockStarted) startClock();
+        playCurrentUnit();
       }
     }
     repeatSentenceBtn.addEventListener('click', repeatCurrentUnit);
@@ -4168,12 +4132,15 @@
       dictationTotalWords += cmp.total;
       dictationMismatches.push(...cmp.mismatches);
       sentenceInput.value = '';
+      stopSpeech();
       sfxBlip();
       currentUnitIndex++;
+      currentUnitSpoken = false;
       if (currentUnitIndex >= currentUnits.length) {
         endDictationRound();
       } else {
-        announceCurrentUnit();
+        statWords.textContent = (currentUnitIndex + 1) + ' of ' + currentUnits.length;
+        scheduleCurrentUnit(NEXT_SPEECH_DELAY_MS, true);
       }
     }
     sentenceInput.addEventListener('keydown', (e) => {
@@ -4189,10 +4156,11 @@
     });
 
     function endDictationRound() {
+      const timeLeftMs = !clockStarted ? currentTimeMs : (paused ? pausedRemainingMs : Math.max(0, roundEndTime - Date.now()));
       roundActive = false;
       paused = false;
       clearAllTimers();
-      window.speechSynthesis && window.speechSynthesis.cancel();
+      stopSpeech();
 
       let correct = dictationCorrectWords;
       let total = dictationTotalWords;
@@ -4205,11 +4173,9 @@
         const typedWords = typedFullText.trim().split(/\s+/);
         const cmp = compareWordLists(typedWords, referenceWords);
         correct = cmp.correct; total = cmp.total; mismatches = cmp.mismatches;
-      } else {
-        typedFullText = '(typed ' + dictationStyleSpokenLabel(dictationStyle) + ')';
       }
 
-      const durationSeconds = sessionStartTime ? Math.round((Date.now() - sessionStartTime) / 1000) : 0;
+      const durationSeconds = secondsUsed(timeLeftMs);
       const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
 
       const record = {
@@ -4231,49 +4197,106 @@
       } catch (err) {}
 
       sfxRoundEnd();
+
+      const lines = [
+        'Skill: Dictation',
+        'Mode: Dictation Practice',
+        'Dictation style: ' + dictationStyleDisplayLabel(dictationStyle),
+        'Level: ' + LEVEL_LABELS[currentLevel],
+        'Topic: ' + currentTopic,
+        'Accuracy: ' + accuracy + '%',
+        'Correct words: ' + correct + ' of ' + total,
+        'Missed words: ' + Math.max(0, total - correct),
+        'Words that did not match: ' + (mismatches.length ? mismatches.join(', ') : 'None'),
+        'Time used: ' + secondsText(durationSeconds),
+        'Time left: ' + secondsText(Math.round(timeLeftMs / 1000))
+      ];
+      const extra = dictationStyle === 'passage'
+        ? ['', 'What the student typed:', typedFullText, '', 'Correct passage:', currentPassage.join(' ')]
+        : [];
+
+      finishSession({
+        lines,
+        emailTitle: 'Writing Lab, Dictation Practice',
+        emailLines: lines.map(l => l.indexOf('Level: ') === 0 ? 'Level: ' + recordLevelLabel(currentLevel) : l),
+        emailExtra: extra
+      });
+    }
+
+    /* ===================================================================
+       RESULTS: one pop-up at the end of the session, with Email Results,
+       Copy Results and Skip, the same as the shared ScreenPath results
+       =================================================================== */
+    function finishSession(results) {
+      lastResults = results;
       hideAllSections();
       endCard.style.display = 'block';
-
-      endHeader.textContent = 'Session Complete!';
-      endHeader.style.color = 'var(--gold)';
-      catchphraseContainer.innerHTML = '<div class="catchphrase catchphrase-result">Accuracy: ' + accuracy + '%</div>';
-
-      const styleLabel = dictationStyleDisplayLabel(dictationStyle);
-      statGridEl.innerHTML =
-        statTile(correct, 'Correct Words') +
-        statTile(Math.max(0, total - correct), 'Missed Words') +
-        statTile(accuracy + '%', 'Accuracy') +
-        statTile(durationSeconds + 's', 'Time Spent');
-
-      wordListText.textContent = mismatches.length
-        ? 'Words that did not match (' + mismatches.length + '): ' + mismatches.join(', ') + '.'
-        : 'Every word matched, nice work!';
-
-      announce('Session complete. Accuracy ' + accuracy + ' percent. ' + correct + ' of ' + total + ' words correct.');
-
-      lastEmailSubject = 'ScreenPath Writing Results: ' + recordLevelLabel(currentLevel);
-      const lines = [];
-      lines.push('ScreenPath Skill Drills: Writing Lab (Dictation Practice)');
-      lines.push('');
-      lines.push('Level: ' + recordLevelLabel(currentLevel));
-      lines.push('Topic: ' + currentTopic);
-      lines.push('Dictation style: ' + styleLabel);
-      lines.push('Accuracy: ' + accuracy + '%');
-      lines.push('Correct words: ' + correct + ' of ' + total);
-      lines.push('Words that did not match: ' + (mismatches.length ? mismatches.join(', ') : 'None'));
-      lines.push('Time spent: ' + durationSeconds + ' seconds');
-      if (dictationStyle === 'passage') {
-        lines.push('');
-        lines.push('What the student typed:');
-        lines.push(typedFullText);
-        lines.push('');
-        lines.push('Correct passage:');
-        lines.push(currentPassage.join(' '));
-      }
-      lastEmailBody = lines.join('\n');
-
-      setTimeout(() => endHeader.focus(), 60);
+      openResults(false);
     }
+
+    function resultsBody() {
+      const ds = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      return ['ScreenPath: ' + lastResults.emailTitle, ds, ''].concat(lastResults.emailLines, lastResults.emailExtra || []).join('\n');
+    }
+
+    let resultsReturnFocus = null;
+    function openResults(fromButton) {
+      if (!lastResults) return;
+      resultsReturnFocus = fromButton ? showResultsBtn : endHeader;
+      resultsHeading.textContent = 'Session Complete';
+      resultsRows.innerHTML = '';
+      lastResults.lines.forEach(t => { const p = document.createElement('p'); p.textContent = t; resultsRows.appendChild(p); });
+      resultsStatus.textContent = '';
+      resCopyBtn.textContent = 'Copy Results';
+      if (typeof resultsDialog.showModal === 'function') resultsDialog.showModal();
+      else resultsDialog.setAttribute('open', '');
+      setTimeout(() => resultsHeading.focus(), 60);
+    }
+    resultsDialog.addEventListener('close', () => {
+      const target = resultsReturnFocus || endHeader;
+      setTimeout(() => target.focus(), 60);
+    });
+    resSkipBtn.addEventListener('click', () => {
+      if (typeof resultsDialog.close === 'function') resultsDialog.close();
+      else { resultsDialog.removeAttribute('open'); resultsDialog.dispatchEvent(new Event('close')); }
+    });
+    showResultsBtn.addEventListener('click', () => openResults(true));
+
+    resEmailBtn.addEventListener('click', () => {
+      if (!lastResults) return;
+      window.location.href = 'mailto:?subject=' + encodeURIComponent('ScreenPath Activity Results') + '&body=' + encodeURIComponent(resultsBody());
+      resultsStatus.textContent = 'Your email app should open with the results filled in. If it does not, select Copy Results and paste them into a message.';
+    });
+
+    resCopyBtn.addEventListener('click', () => {
+      if (!lastResults) return;
+      const fullText = resultsBody();
+      const onSuccess = () => {
+        resCopyBtn.textContent = 'Copied';
+        resultsStatus.textContent = 'Results copied. You can paste them into an email or message.';
+        setTimeout(() => { resCopyBtn.textContent = 'Copy Results'; }, 2500);
+      };
+      const onFailure = () => {
+        resultsStatus.textContent = 'The results could not be copied. Select Email Results instead.';
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fullText).then(onSuccess, onFailure);
+      } else {
+        try {
+          const temp = document.createElement('textarea');
+          temp.value = fullText;
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(temp);
+          ok ? onSuccess() : onFailure();
+        } catch (err) {
+          onFailure();
+        }
+      }
+    });
 
     /* ===================================================================
        SHARED INPUT / PAUSE / QUIT
@@ -4286,8 +4309,7 @@
         }
       });
       el.addEventListener('blur', (e) => {
-        // Moving focus to the repeat button is an intentional in-flow
-        // action, not the student walking away, so it should not pause.
+        // Moving to Hear It Again or Pause is part of the activity, not the student walking away, so it does not pause.
         if (e.relatedTarget === repeatSentenceBtn || (e.relatedTarget && e.relatedTarget.classList.contains('pause-btn'))) return;
         if (roundActive && !paused) pauseRound(false);
       });
@@ -4299,10 +4321,9 @@
     attachPauseHandlers(sentenceInput);
 
     function tickRound() {
-      if (!roundActive || paused) return;
+      if (!roundActive || paused || !clockStarted) return;
       const remainingMs = roundEndTime - Date.now();
-      const remainingSec = Math.max(0, Math.ceil(remainingMs / 1000));
-      statTime.textContent = remainingSec;
+      const remainingSec = showTimeLeft(remainingMs);
       if (remainingSec <= 10) statTime.classList.add('time-low');
       if (remainingSec <= 5 && remainingSec > 0) sfxTick();
       if (remainingMs <= 0) {
@@ -4310,38 +4331,56 @@
       }
     }
 
-    const PAUSE_KEYS = (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? 'Option' : 'Alt') + ' and P together';
-    document.querySelectorAll('.pause-keys').forEach(el => { el.textContent = PAUSE_KEYS.split(' ')[0]; });
+    function activeField() {
+      return (gameMode === 'dictation' && (dictationStyle === 'sentence' || dictationStyle === 'phrase')) ? sentenceInput : writingArea;
+    }
 
+    // Manual pause (Pause button or the shortcut) opens the pause panel and moves focus to Resume.
+    // Leaving the field pauses too, but focus stays wherever the student went.
     function pauseRound(manual) {
       if (!roundActive || paused) return;
       paused = true;
       pausedManually = !!manual;
+      if (clockStarted) pausedRemainingMs = Math.max(0, roundEndTime - Date.now());
+      if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
+      // A sentence that is still being read stops, so it never talks over the pause, and plays again after Resume
+      if (gameMode === 'dictation' && 'speechSynthesis' in window && window.speechSynthesis.speaking) {
+        stopSpeech();
+        currentUnitSpoken = false;
+      }
       renderPauseSnapshot();
       pauseBanner.classList.add('active');
-      announce('Paused. To resume, press ' + PAUSE_KEYS + ', or select Resume.');
-      setTimeout(() => resumeBtn.focus(), 60);
+      if (manual) {
+        setTimeout(() => resumeBtn.focus(), 60);
+        setTimeout(() => { if (paused) announce('Paused.'); }, 900);
+      } else {
+        setTimeout(() => { if (paused && !pausedManually) announce('Paused. Go back to the typing area to keep going.'); }, 900);
+      }
     }
 
     function renderPauseSnapshot() {
-      const remainingSec = Math.max(0, Math.ceil((roundEndTime - Date.now()) / 1000));
+      const remainingMs = clockStarted ? pausedRemainingMs : currentTimeMs;
+      const lines = [];
       if (gameMode === 'freewrite' || dictationStyle === 'passage') {
-        const words = countWords(writingArea.value);
-        pauseStatsEl.textContent = 'Words so far: ' + words + '. Time left: ' + remainingSec + 's.';
+        lines.push('Words so far: ' + countWords(writingArea.value));
       } else {
-        const unitWord = dictationStyle === 'phrase' ? 'Phrase' : 'Sentence';
-        pauseStatsEl.textContent = unitWord + ' ' + (currentUnitIndex + 1) + ' of ' + currentUnits.length + '. Time left: ' + remainingSec + 's.';
+        lines.push((dictationStyle === 'phrase' ? 'Phrase' : 'Sentence') + ': ' + (currentUnitIndex + 1) + ' of ' + currentUnits.length);
       }
+      lines.push('Time left: ' + secondsText(Math.ceil(remainingMs / 1000)));
+      pauseStatsEl.innerHTML = '';
+      lines.forEach(t => { const p = document.createElement('p'); p.textContent = t; pauseStatsEl.appendChild(p); });
     }
 
     function resumeRound() {
       if (!roundActive || !paused) return;
       paused = false;
       pausedManually = false;
+      if (clockStarted) roundEndTime = Date.now() + pausedRemainingMs;
       pauseBanner.classList.remove('active');
-      announce('Resumed.');
-      if (gameMode === 'dictation' && (dictationStyle === 'sentence' || dictationStyle === 'phrase')) sentenceInput.focus();
-      else writingArea.focus();
+      const field = activeField();
+      if (document.activeElement !== field) field.focus();
+      // A sentence that had not played yet plays once the screen reader has read the field
+      if (gameMode === 'dictation' && !currentUnitSpoken) scheduleCurrentUnit(FIRST_SPEECH_DELAY_MS, true);
     }
 
     function quitRound() {
@@ -4349,8 +4388,7 @@
       roundActive = false;
       paused = false;
       clearAllTimers();
-      window.speechSynthesis && window.speechSynthesis.cancel();
-      announce('Session abandoned.');
+      stopSpeech();
       hideAllSections();
       showSetup();
     }
@@ -4361,8 +4399,8 @@
       if (gameMode === 'freewrite') endFreewriteRound(); else endDictationRound();
     });
 
-    // ── Pause shortcut: Alt and P together (Option and P on a Mac) pauses, and pressing it again resumes.
-    //    Screen readers and browsers leave this combination alone, so it works from inside the text field.
+    // Pause shortcut: Alt plus P (Option plus P on a Mac) pauses, and pressing it again resumes.
+    // Screen readers and browsers leave this combination alone, so it works from inside the text field.
     document.addEventListener('keydown', (e) => {
       if (!roundActive) return;
       if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyP') {
@@ -4379,55 +4417,9 @@
     function clearAllTimers() {
       clearInterval(roundTickTimer);
       roundTickTimer = null;
+      clearTimeout(speechTimer);
+      speechTimer = null;
     }
-
-    function statTile(num, label) {
-      return '<div class="stat-tile"><div class="stat-num">' + num + '</div><div class="stat-label">' + label + '</div></div>';
-    }
-
-    /* ===================================================================
-       TEACHER EMAIL
-       =================================================================== */
-    sendTeacherEmailBtn.addEventListener('click', () => {
-      const addr = teacherEmailInput.value.trim();
-      if (!addr) {
-        teacherEmailStatus.textContent = "Please enter the teacher's email address first.";
-        return;
-      }
-      window.location.href = 'mailto:' + addr + '?subject=' + encodeURIComponent(lastEmailSubject) + '&body=' + encodeURIComponent(lastEmailBody);
-      teacherEmailStatus.textContent = 'Opening your email app with the results filled in...';
-    });
-
-    copyTeacherEmailBtn.addEventListener('click', () => {
-      const fullText = 'Subject: ' + lastEmailSubject + '\n\n' + lastEmailBody;
-      const restoreLabel = 'Copy Results to Clipboard';
-      const onSuccess = () => {
-        teacherEmailStatus.textContent = 'Results copied. You can paste them into an email or message now.';
-        copyTeacherEmailBtn.textContent = 'Copied!';
-        setTimeout(() => { copyTeacherEmailBtn.textContent = restoreLabel; }, 2000);
-      };
-      const onFailure = () => {
-        teacherEmailStatus.textContent = 'Could not copy automatically. Please select and copy the results manually.';
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(fullText).then(onSuccess, onFailure);
-      } else {
-        try {
-          const temp = document.createElement('textarea');
-          temp.value = fullText;
-          temp.style.position = 'fixed';
-          temp.style.opacity = '0';
-          document.body.appendChild(temp);
-          temp.focus();
-          temp.select();
-          const ok = document.execCommand('copy');
-          document.body.removeChild(temp);
-          ok ? onSuccess() : onFailure();
-        } catch (err) {
-          onFailure();
-        }
-      }
-    });
 
     playAgainBtn.addEventListener('click', showGetReady);
     changeSetupBtn.addEventListener('click', showSetup);
