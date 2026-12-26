@@ -1550,7 +1550,8 @@
     // The drills that use skill-drill.js. To add one, add a line here and its pg_series line in build.py.
     // sp_NAME_drill_sessions = [ { date, durationSeconds, incorrectTries, hintsUsed } ]
     var SKILL_DRILLS = [
-      { id: 'links-drill', key: 'sp_links_drill_sessions', name: 'Links Drill', skill: 'finding the right link and going back' }
+      { id: 'links-drill', key: 'sp_links_drill_sessions', name: 'Links Drill', skill: 'finding the right link and going back' },
+      { id: 'tables-drill', key: 'sp_tables_drill_sessions', name: 'Tables Drill', skill: 'moving through tables by row and column' }
     ];
     function renderSkillDrills(){ SKILL_DRILLS.forEach(renderSkillDrill); }
     function loadSkillDrill(drill){ var s = recall(drill.key, []); return Array.isArray(s) ? s : []; }
