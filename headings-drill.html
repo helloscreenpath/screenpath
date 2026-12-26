@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Headings Drill on ScreenPath</title>
+<link rel="stylesheet" href="form-lab.css">
+<style>
+:root{
+  --bg:#0a0a0a; --surface:#111111; --surface-2:#1a1a1a; --border:#2a2a2a;
+  --text:#f0f0f0; --text-muted:#a6abb5;
+  --green:#39d98a; --green-dim:#0d2e1c;
+  --red:#ff4d4d; --red-dim:#2e0d0d;
+  --amber:#f5a623; --amber-dim:#2e1f00;
+  --radius:12px;
+  --font:'SF Pro Display',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --mono:'SF Mono','Fira Code','Consolas',monospace;
+}
+.eyebrow{margin-bottom:.25rem;font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);}
+h1{margin-bottom:1.25rem;}
+#start-btn{margin-bottom:2rem;}
+.btn[aria-disabled="true"]{background:var(--surface-2);color:var(--text-muted);border-color:var(--border);cursor:default;opacity:1;}
+.task-text{font-size:1.15rem;font-weight:600;}
+.newsletter{border-top:4px solid var(--green);}
+.newsletter h2{font-size:1.5rem;}
+.newsletter h3{font-size:1.25rem;font-weight:700;color:var(--green);margin:2.25rem 0 .6rem;}
+.newsletter h4{font-size:1.05rem;font-weight:700;margin:1.35rem 0 .35rem;}
+.menu-line{margin-bottom:.25rem;}
+.field{max-width:26rem;}
+.field input[type=text]{
+  width:100%;background:var(--surface-2);border:1px solid #8f8f8f;border-radius:8px;color:var(--text);
+  padding:.7rem .85rem;font-family:var(--font);font-size:1rem;
+}
+#answer-status{margin:1rem 0 0;font-weight:600;}
+#answer-status.right{color:var(--green);}
+#answer-status.wrong{color:var(--red);}
+#hint-area{margin-top:1.25rem;}
+#hint-text{margin-top:.9rem;padding-left:.9rem;border-left:3px solid var(--green);}
+[hidden]{display:none!important;}
+@media (max-width:480px){.wrap{padding-left:1rem;padding-right:1rem;}.card{padding:1.25rem;}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*,*::before,*::after{transition:none!important;animation:none!important;}}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div id="live" aria-live="assertive" aria-atomic="true"></div>
+
+<nav role="navigation" aria-label="Main navigation"><div class="nav-inner"><a class="sp-wordmark" href="index.html" aria-label="ScreenPath home">Screen<span>Path</span></a><ul class="nav-links"><li><a href="index.html">Activities</a></li><li><a href="progress.html">My Progress</a></li><li><a href="teachers.html">For Teachers</a></li><li><a href="about.html">About</a></li><li><a href="feedback.html">Feedback</a></li></ul><button id="menu-btn" class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open navigation menu">&#9776;</button></div><div class="nav-drawer" id="nav-drawer" hidden><a href="index.html">Activities</a><a href="progress.html">My Progress</a><a href="teachers.html">For Teachers</a><a href="about.html">About</a><a href="feedback.html">Feedback</a></div></nav>
+
+<main id="main-content" tabindex="-1">
+<div class="wrap">
+
+<a class="back-link" href="skill-drills.html">Back to Skill Drills</a>
+<p class="eyebrow">Skill Drills</p>
+<h1>Headings Drill</h1>
+
+<p>Practice using headings to find what you need on a long page, without listening to every line.</p>
+<p>You will read a school newsletter. Each task names a heading and asks a short question about what is under it. Go to that heading, find the answer, and type it in the Your Answer section after the newsletter.</p>
+<p>There is no time limit.</p>
+<div class="skill-focus"><p><strong>Skill Focus: </strong>moving by heading.</p></div>
+
+<button type="button" class="btn primary" id="start-btn">Start Drill</button>
+
+<div id="drill" hidden>
+
+  <div class="card">
+    <h2 id="task-heading" tabindex="-1">Your Task</h2>
+    <p id="task-count"></p>
+    <p class="task-text" id="task-text"></p>
+  </div>
+
+  <div class="card newsletter" id="newsletter"></div>
+
+  <div class="card">
+    <h2>Your Answer</h2>
+    <form id="answer-form" autocomplete="off" novalidate>
+      <div class="field">
+        <label for="answer" id="answer-label"></label>
+        <input type="text" id="answer" name="answer" autocomplete="off" autocapitalize="none" spellcheck="false">
+      </div>
+      <button type="submit" class="btn primary" id="submit-btn">Submit Answer</button>
+      <p id="answer-status" hidden></p>
+    </form>
+    <div id="hint-area" hidden>
+      <button type="button" class="btn" id="hint-btn">Get a Hint</button>
+      <p id="hint-text" hidden></p>
+    </div>
+  </div>
+
+  <div class="card" id="results" hidden>
+    <h2>Your Results</h2>
+    <p id="res-praise"></p>
+    <p id="res-time"></p>
+    <p id="res-last"></p>
+    <p id="res-compare"></p>
+    <p id="res-wrong"></p>
+    <p id="res-hints"></p>
+    <p>Skill practiced: moving by heading</p>
+    <div class="modal-actions">
+      <button type="button" class="btn primary" id="again-btn">Try Again with New Tasks</button>
+      <button type="button" class="btn" id="email-btn">Email Results</button>
+      <button type="button" class="btn" id="copy-btn">Copy Results</button>
+    </div>
+    <p id="res-status" hidden></p>
+  </div>
+
+</div>
+
+</div>
+</main>
+
+<footer><div class="sp-footer"><p><strong>ScreenPath</strong>: free screen reader practice.</p><p>Built by Moises Betancourt for screen reader learners everywhere.</p><div class="sp-actions"><a href="progress.html#privacy">How your results are saved</a></div></div></footer>
+
+<script>
+(function () {
+'use strict';
+
+/* THE NEWSLETTER AND ITS QUESTIONS
+   Three questions for each section, four possible answers for each question. {a} is where the answer goes.
+   show:   the words the newsletter uses.
+   accept: every short answer that counts. The answer checker below already forgives capitals, periods, accents,
+           plurals, small spelling slips, and extra words such as "in my" or words copied from the same sentence.
+   An answer must never appear anywhere else in the newsletter, and the question must not give it away.
+   A heading with no q is there to make the page real; it is never asked about. */
+var NEWS = [
+  { name: "Principal's Message",
+    intro: 'Thank you for a wonderful start to the season. Here is what I would like every student and family to know.',
+    parts: [
+      { h: 'Welcome Back',
+        text: ['It is good to see everyone again after the break. All month long, our classes are talking about one word and what it looks like at school.', 'The word of the month is {a}.'],
+        q: 'What is the word of the month?',
+        a: [{ show: 'kindness', accept: ['kindness', 'kind'] }, { show: 'courage', accept: ['courage'] },
+            { show: 'respect', accept: ['respect'] }, { show: 'patience', accept: ['patience'] }] },
+      { h: 'New Phone Rule',
+        text: ['A new rule will help everyone stay focused. Phones stay in {a} during class. You may use your phone before the first bell and after the last bell.'],
+        q: 'Where do phones go during class?',
+        a: [{ show: 'your backpack', accept: ['backpack', 'back pack', 'bag', 'book bag'] }, { show: 'your locker', accept: ['locker'] },
+            { show: 'your desk', accept: ['desk'] }, { show: 'the basket by the door', accept: ['basket', 'basket door'] }] },
+      { h: 'Thank You Volunteers',
+        text: ['Parents and neighbors came to help us last weekend. They painted the {a} and planted flowers near the parking lot. The school has never looked better.'],
+        q: 'What did the volunteers paint?',
+        a: [{ show: 'fence', accept: ['fence'] }, { show: 'benches', accept: ['benches', 'bench'] },
+            { show: 'bleachers', accept: ['bleachers'] }, { show: 'bike racks', accept: ['bike racks', 'bike rack', 'bicycle racks'] }] }
+    ] },
+  { name: "This Week's Events",
+    intro: 'There is something for everyone this week, so mark your calendar.',
+    parts: [
+      { h: 'Picture Day',
+        text: ['Wear your favorite colors and bring your best smile. Photos start at {a}. Order forms are in the main office.'],
+        q: 'What time do photos start?',
+        a: [{ show: '8:20 AM', accept: ['820', 'eight twenty'] }, { show: '9:10 AM', accept: ['910', 'nine ten'] },
+            { show: '10:40 AM', accept: ['1040', 'ten forty'] }, { show: '11:30 AM', accept: ['1130', 'eleven thirty', 'half past eleven'] }] },
+      { h: 'Science Fair',
+        text: ['Come and see student projects about weather, magnets, and the night sky. The fair is in the {a}. Judges will announce the winners before the last bell.'],
+        q: 'Where is the Science Fair?',
+        a: [{ show: 'gym', accept: ['gym', 'gymnasium'] }, { show: 'cafeteria', accept: ['cafeteria', 'lunchroom', 'lunch room'] },
+            { show: 'auditorium', accept: ['auditorium'] }, { show: 'courtyard', accept: ['courtyard', 'court yard'] }] },
+      { h: 'Family Game Night',
+        text: ['Bring your favorite board game and play with friends and neighbors. The student council will serve free {a}. Everyone is welcome.'],
+        q: 'What free snack will be served?',
+        a: [{ show: 'popcorn', accept: ['popcorn', 'pop corn'] }, { show: 'pretzels', accept: ['pretzels'] },
+            { show: 'cookies', accept: ['cookies', 'cookie'] }, { show: 'nachos', accept: ['nachos'] }] }
+    ] },
+  { name: 'Lunch Menu',
+    intro: 'Every lunch comes with milk or water.',
+    parts: [
+      { h: 'Monday', menu: true,
+        text: ['Main dish: {a}', 'Vegetable: side salad', 'Fruit: apple slices'],
+        q: 'What is the main dish?',
+        a: [{ show: 'pizza', accept: ['pizza'] }, { show: 'tacos', accept: ['tacos'] },
+            { show: 'spaghetti', accept: ['spaghetti'] }, { show: 'grilled cheese', accept: ['grilled cheese', 'grill cheese', 'grilled cheese sandwich'] }] },
+      { h: 'Tuesday', menu: true, text: ['Main dish: chicken sandwich', 'Vegetable: celery sticks', 'Fruit: orange wedges'] },
+      { h: 'Wednesday', menu: true,
+        text: ['Main dish: turkey wrap', 'Vegetable: peas', 'Fruit: {a}'],
+        q: 'What is the fruit?',
+        a: [{ show: 'grapes', accept: ['grapes'] }, { show: 'peaches', accept: ['peaches', 'peach'] },
+            { show: 'pears', accept: ['pears'] }, { show: 'strawberries', accept: ['strawberries', 'strawberry'] }] },
+      { h: 'Thursday', menu: true, text: ['Main dish: hamburger', 'Vegetable: cucumber slices', 'Fruit: banana'] },
+      { h: 'Friday', menu: true,
+        text: ['Main dish: fish sticks', 'Vegetable: {a}', 'Fruit: watermelon'],
+        q: 'What is the vegetable?',
+        a: [{ show: 'carrots', accept: ['carrots'] }, { show: 'green beans', accept: ['green beans', 'beans'] },
+            { show: 'corn', accept: ['corn'] }, { show: 'broccoli', accept: ['broccoli'] }] }
+    ] },
+  { name: 'Clubs and Sports',
+    intro: 'New members are always welcome. Ask your homeroom teacher how to join.',
+    parts: [
+      { h: 'Robotics Club',
+        text: ['Learn to build and program your own robot. The club meets in Room {a} after school. No experience is needed.'],
+        q: 'What room does the club meet in?',
+        a: [{ show: '104', accept: ['104', 'one oh four', 'one zero four', 'one hundred four'] }, { show: '112', accept: ['112', 'one twelve', 'one one two', 'one hundred twelve'] },
+            { show: '207', accept: ['207', 'two oh seven', 'two zero seven', 'two hundred seven'] }, { show: '215', accept: ['215', 'two fifteen', 'two one five', 'two hundred fifteen'] }] },
+      { h: 'Drama Club',
+        text: ['Auditions for the spring play are open to every grade. This year the play is {a}. Help is also needed with costumes and lights.'],
+        q: 'What is the name of the spring play?',
+        a: [{ show: 'Peter Pan', accept: ['peter pan'] }, { show: 'Robin Hood', accept: ['robin hood', 'robinhood'] },
+            { show: 'The Wizard of Oz', accept: ['wizard of oz', 'wizard'] }, { show: 'Alice in Wonderland', accept: ['alice in wonderland', 'alice', 'alice wonderland'] }] },
+      { h: 'Soccer Team',
+        text: ['The team won both games last week. The new jerseys are {a}, and they look great on the field. Come and cheer at the next home game.'],
+        q: 'What color are the new jerseys?',
+        a: [{ show: 'purple', accept: ['purple'] }, { show: 'red', accept: ['red'] },
+            { show: 'gold', accept: ['gold', 'golden'] }, { show: 'blue', accept: ['blue'] }] }
+    ] },
+  { name: 'Library News',
+    intro: 'Stop by the library to read, study, or find something new.',
+    parts: [
+      { h: 'Library Hours',
+        text: ['The library opens when the first bus arrives. It closes at {a}. Homework help is free every day.'],
+        q: 'What time does the library close?',
+        a: [{ show: '3:45 PM', accept: ['345', 'three forty five'] }, { show: '4:15 PM', accept: ['415', 'four fifteen'] },
+            { show: '4:50 PM', accept: ['450', 'four fifty'] }, { show: '5:00 PM', accept: ['500', '5', 'five'] }] },
+      { h: 'Book of the Month',
+        text: ['Our librarian picked a classic that every student can enjoy. This month we are reading {a}. Ask for a print, braille, or audio copy.'],
+        q: 'What is the title of the book?',
+        a: [{ show: 'Treasure Island', accept: ['treasure island'] }, { show: 'Black Beauty', accept: ['black beauty'] },
+            { show: 'The Secret Garden', accept: ['secret garden'] }, { show: 'Little Women', accept: ['little women', 'little woman'] }] },
+      { h: 'Reading Challenge',
+        text: ['Read for twenty minutes each day and fill in your reading log. Everyone who turns in a full log will win a {a}.'],
+        q: 'What will you win?',
+        a: [{ show: 'bookmark', accept: ['bookmark', 'book mark'] }, { show: 'poster', accept: ['poster'] },
+            { show: 'journal', accept: ['journal'] }, { show: 'T-shirt', accept: ['t shirt', 'tshirt', 'tee shirt', 'shirt'] }] }
+    ] }
+];
+
+// One flat list of the questions, each with its section
+var QUESTIONS = [];
+NEWS.forEach(function (sec, s) {
+  sec.parts.forEach(function (p) { if (p.q) { p.section = s; p.id = QUESTIONS.length; QUESTIONS.push(p); } });
+});
+
+var LAST_KEY = 'sp_headings_drill_last', SESSIONS_KEY = 'sp_headings_drill_sessions';
+var memory = {}; // Keeps the drill working for this visit when the browser blocks storage
+
+function $(id) { return document.getElementById(id); }
+function recall(key) {
+  try { var v = JSON.parse(localStorage.getItem(key)); if (v) return v; } catch (e) {}
+  return memory[key] || null;
+}
+function store(key, value) {
+  memory[key] = value;
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+}
+var liveTimer = null;
+function announce(msg) {
+  var el = $('live');
+  clearTimeout(liveTimer);
+  el.textContent = '';
+  liveTimer = setTimeout(function () { el.textContent = msg; }, 120);
+}
+function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+
+// ── Choosing a round ──
+/* Every fact in the newsletter changes each round, so nothing remembered from last time still works.
+   A question also never repeats the answer it had the last time it was asked, however long ago that was. */
+function newRound() {
+  var last = recall(LAST_KEY) || {}, facts = [], asked = [], picks = [];
+  function was(list, i) { return Array.isArray(list) ? list[i] : null; }
+  QUESTIONS.forEach(function (q, i) {
+    var options = q.a.map(function (_, n) { return n; }).filter(function (n) {
+      return n !== was(last.facts, i) && n !== was(last.asked, i);
+    });
+    facts.push(pick(options));
+    asked.push(was(last.asked, i) == null ? null : last.asked[i]);
+  });
+  NEWS.forEach(function (_, s) {
+    var ids = QUESTIONS.filter(function (q) { return q.section === s && q.id !== was(last.picks, s); }).map(function (q) { return q.id; });
+    var id = pick(ids);
+    picks.push(id);
+    asked[id] = facts[id];
+  });
+  store(LAST_KEY, { facts: facts, asked: asked, picks: picks });
+  var order = picks.slice();
+  for (var i = order.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1)), t = order[i]; order[i] = order[j]; order[j] = t;
+  }
+  return { facts: facts, tasks: order, index: 0, wrong: 0, hints: 0, misses: 0, hintStep: 0, shownMs: 0, shownFrom: Date.now(), done: false };
+}
+
+// ── Checking an answer ──
+var SMALL_WORDS = 'a an the in inside into at on to of by it its is are was be i you we they he she my your our their his her go goes going put keep will and number oclock'.split(' ');
+function words(text) {
+  return String(text).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/['\u2018\u2019`.]/g, '').replace(/(\d):(\d)/g, '$1$2')
+    .replace(/(\d)([a-z])/g, '$1 $2').replace(/([a-z])(\d)/g, '$1 $2')
+    .replace(/[^a-z0-9]+/g, ' ').replace(/(\d) (?=\d)/g, '$1').trim().split(' ').filter(Boolean)
+    .map(function (w) {
+      if (/^\d+$/.test(w) || w.length < 4) return w;
+      if (/ies$/.test(w)) return w.slice(0, -3) + 'y';
+      if (/(ch|sh|ss|x)es$/.test(w)) return w.slice(0, -2);
+      return /[^s]s$/.test(w) ? w.slice(0, -1) : w;
+    });
+}
+// How many single letter changes, additions, removals, or swaps separate two answers
+function slips(a, b) {
+  var d = [], i, j;
+  for (i = 0; i <= a.length; i++) { d[i] = [i]; }
+  for (j = 0; j <= b.length; j++) { d[0][j] = j; }
+  for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) {
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+  }
+  return d[a.length][b.length];
+}
+function isRight(q, n, typed) {
+  // Words that may come along with an answer: small words, the question, and the sentence the answer sits in
+  var keep = {}, extra = {};
+  q.a.forEach(function (ans) { ans.accept.forEach(function (v) { words(v).forEach(function (w) { if (SMALL_WORDS.indexOf(w) === -1) keep[w] = true; }); }); });
+  SMALL_WORDS.concat(words(q.q), words(q.h), words(q.text.join(' ').replace('{a}', q.a[n].show))).forEach(function (w) { extra[w] = true; });
+  function core(text) { return words(text).filter(function (w) { return SMALL_WORDS.indexOf(w) === -1; }).join(''); }
+  function letters(text) { return String(text).toLowerCase().replace(/[^a-z]+/g, ''); }
+  var given = words(typed).filter(function (w) { return keep[w] || !extra[w]; }).join(''), plain = core(typed);
+  if (!given && !plain) return false;
+  function matches(ans, exact) {
+    return ans.accept.some(function (v) {
+      var want = core(v);
+      if (want === given || want === plain) return true;
+      if (exact || /\d/.test(want + given) || want.length < 5) return false;
+      return Math.min(slips(want, given), slips(want, plain), slips(letters(v), letters(typed))) <= (want.length > 8 ? 2 : 1);
+    });
+  }
+  if (q.a.some(function (ans, i) { return i !== n && matches(ans, true); })) return false;
+  return matches(q.a[n], false);
+}
+
+// ── Showing the round ──
+var round = null;
+function current() { return QUESTIONS[round.tasks[round.index]]; }
+function add(parent, tag, text, cls) {
+  var el = document.createElement(tag);
+  el.textContent = text;
+  if (cls) el.className = cls;
+  parent.appendChild(el);
+}
+function showNewsletter() {
+  var box = $('newsletter');
+  box.textContent = '';
+  add(box, 'h2', 'Westlake Middle School News');
+  NEWS.forEach(function (sec) {
+    add(box, 'h3', sec.name);
+    add(box, 'p', sec.intro);
+    sec.parts.forEach(function (p) {
+      add(box, 'h4', p.h);
+      p.text.forEach(function (line) {
+        add(box, 'p', p.q ? line.replace('{a}', p.a[round.facts[p.id]].show) : line, p.menu ? 'menu-line' : '');
+      });
+    });
+  });
+}
+function taskCount() { return 'Task ' + (round.index + 1) + ' of ' + round.tasks.length; }
+function taskText() { return 'Find ' + current().h + '. ' + current().q; }
+function showTask() {
+  $('task-count').textContent = taskCount();
+  $('task-text').textContent = taskText();
+  $('answer-label').textContent = current().q;
+  $('answer').value = '';
+  round.misses = 0; round.hintStep = 0;
+  $('hint-area').hidden = true;
+  $('hint-text').hidden = true; $('hint-text').textContent = '';
+  $('hint-btn').textContent = 'Get a Hint';
+  $('hint-btn').removeAttribute('aria-disabled');
+}
+function say(msg, cls) {
+  var el = $('answer-status');
+  el.className = cls || '';
+  el.textContent = msg;
+  el.hidden = !msg;
+  if (msg) announce(msg);
+}
+function beginRound() {
+  round = newRound();
+  showNewsletter();
+  showTask();
+  say('');
+  $('answer').readOnly = false;
+  $('submit-btn').removeAttribute('aria-disabled');
+  $('results').hidden = true;
+  $('drill').hidden = false;
+}
+
+$('start-btn').addEventListener('click', function () {
+  if (round) return;
+  beginRound();
+  this.textContent = 'Drill Started';
+  this.setAttribute('aria-disabled', 'true');
+  announce('Drill started. ' + taskCount() + '. ' + taskText());
+});
+
+$('answer-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  if (round.done) { say('You finished this round. Your results are under the Your Results heading, just below.', 'right'); return; }
+  var typed = $('answer').value;
+  if (!typed.trim()) { say('Type your answer first, then submit it.', 'wrong'); return; }
+  if (!isRight(current(), round.facts[current().id], typed)) {
+    round.wrong++; round.misses++;
+    if (round.misses >= 2) $('hint-area').hidden = false;
+    say('Incorrect, try again.' + (round.misses === 2 ? ' A hint is available below the Submit Answer button.' : ''), 'wrong');
+    return;
+  }
+  round.index++;
+  if (round.index < round.tasks.length) {
+    showTask();
+    say('Correct. ' + taskCount() + '. ' + taskText(), 'right');
+  } else finish();
+});
+
+// ── Hints: offered after two misses. They teach the strategy, not the answer ──
+$('hint-btn').addEventListener('click', function () {
+  if (round.hintStep >= 2) return;
+  var q = current(), sec = NEWS[q.section].name;
+  var hint = round.hintStep === 0
+    ? 'Newsletter sections are level 3 headings. Use your screen reader\'s command to move by level 3 heading until you hear ' + sec + '.'
+    : 'Smaller headings inside a section are level 4. From ' + sec + ', move by level 4 heading until you hear ' + q.h + '. The answer is in the text right after it.';
+  round.hintStep++; round.hints++;
+  $('hint-text').textContent = hint;
+  $('hint-text').hidden = false;
+  this.textContent = round.hintStep === 1 ? 'Get Another Hint' : 'No More Hints';
+  if (round.hintStep === 2) this.setAttribute('aria-disabled', 'true');
+  announce(hint);
+});
+
+// ── Time: counted quietly, only while the page is showing ──
+document.addEventListener('visibilitychange', function () {
+  if (!round || round.done) return;
+  if (document.hidden) { round.shownMs += Date.now() - round.shownFrom; round.shownFrom = null; }
+  else if (round.shownFrom === null) round.shownFrom = Date.now();
+});
+function fmt(sec) {
+  var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60, out = [];
+  function part(n, name) { if (n) out.push(n + ' ' + name + (n === 1 ? '' : 's')); }
+  part(h, 'hour'); part(m, 'minute'); part(s, 'second');
+  return out.join(' ') || '0 seconds';
+}
+
+// ── Results ──
+var report = '';
+function finish() {
+  round.index = round.tasks.length - 1;
+  round.done = true;
+  if (round.shownFrom !== null) round.shownMs += Date.now() - round.shownFrom;
+  var time = Math.max(1, Math.round(round.shownMs / 1000));
+  var sessions = recall(SESSIONS_KEY);
+  if (!Array.isArray(sessions)) sessions = [];
+  var before = sessions.length ? sessions[sessions.length - 1].durationSeconds : null;
+  sessions = sessions.concat([{ date: new Date().toISOString(), durationSeconds: time, incorrectTries: round.wrong, hintsUsed: round.hints }]);
+  store(SESSIONS_KEY, sessions);
+
+  var hasLast = typeof before === 'number' && isFinite(before);
+  $('res-praise').textContent = 'Great work. You found every answer.';
+  $('res-time').textContent = 'Time this round: ' + fmt(time);
+  $('res-last').textContent = 'Last time: ' + (hasLast ? fmt(before) : 'Not yet, this was your first round');
+  $('res-compare').hidden = !hasLast;
+  $('res-compare').textContent = !hasLast ? '' : time < before ? 'You were ' + fmt(before - time) + ' faster than last time.'
+    : time > before ? 'This round took ' + fmt(time - before) + ' longer than last time. Each round builds the skill, so keep going.'
+    : 'You matched your last time.';
+  $('res-wrong').textContent = 'Incorrect tries: ' + (round.wrong || 'None');
+  $('res-hints').textContent = 'Hints used: ' + (round.hints || 'None');
+  $('res-status').hidden = true;
+  report = ['Skill Drills: Headings Drill', 'Skill practiced: moving by heading', $('res-time').textContent, $('res-last').textContent,
+    $('res-wrong').textContent, $('res-hints').textContent].join('\n');
+
+  $('task-count').textContent = 'All tasks finished';
+  $('task-text').textContent = 'Your results are under the Your Results heading, after the newsletter.';
+  $('hint-area').hidden = true;
+  $('answer').readOnly = true;
+  $('submit-btn').setAttribute('aria-disabled', 'true');
+  $('results').hidden = false;
+  say('Correct. You finished every task. Your results are under the Your Results heading, just below.', 'right');
+}
+
+function note(msg) { $('res-status').textContent = msg; $('res-status').hidden = false; announce(msg); }
+$('email-btn').addEventListener('click', function () {
+  window.location.href = 'mailto:?subject=' + encodeURIComponent('ScreenPath Activity Results') + '&body=' + encodeURIComponent(report);
+  note('Your email app should open with the results filled in. If it does not, select Copy Results and paste them into a message.');
+});
+$('copy-btn').addEventListener('click', function () {
+  function ok() { note('Results copied.'); }
+  function no() { note('The results could not be copied. Select Email Results instead.'); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(report).then(ok, no);
+  else no();
+});
+
+// The student chose to move on and the page changed, so focus goes to the new task
+$('again-btn').addEventListener('click', function () {
+  $('start-btn').hidden = true;
+  beginRound();
+  $('task-heading').focus();
+});
+
+// ── Site menu button, the same as every other ScreenPath page ──
+$('menu-btn').addEventListener('click', function () {
+  var d = $('nav-drawer'), open = d.hidden;
+  d.hidden = !open;
+  this.setAttribute('aria-expanded', open ? 'true' : 'false');
+  this.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+  this.innerHTML = open ? '&#10005;' : '&#9776;';
+});
+})();
+</script>
+</body>
+</html>
