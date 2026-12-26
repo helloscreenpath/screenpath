@@ -39,26 +39,6 @@ h3{font-size:1.1rem;font-weight:600;color:var(--amber);margin-bottom:1rem;}
 p{margin-bottom:1rem;}
 p:last-child{margin-bottom:0;}
 
-/* Landing gate (pre-start screen reader / mode gate for the whole series) */
-.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:.75rem;}
-#landing-gate h1{margin-bottom:1.1rem;}
-.synopsis{font-size:1.05rem;color:var(--text-muted);max-width:620px;line-height:1.75;margin-bottom:0;}
-.skills-summary{color:var(--text-muted);font-size:.98rem;margin-bottom:1.25rem;}
-.room-list{list-style:none;display:flex;flex-direction:column;gap:.6rem;padding:0;margin:0;}
-.room-item{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:var(--radius);padding:.9rem 1.4rem;display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap;}
-.room-number{font-family:var(--mono);color:var(--amber);font-size:.82rem;font-weight:700;}
-.room-name{font-size:1rem;font-weight:600;color:var(--text);}
-.room-skill{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green);background:var(--green-dim);border:1px solid rgba(57,217,138,.3);padding:.2rem .7rem;border-radius:100px;margin-left:auto;}
-.gate{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem 1.75rem 2rem;}
-.gate .field{margin-bottom:1.5rem;}
-.gate .field:last-of-type{margin-bottom:0;}
-.gate .field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:.5rem;color:var(--text);}
-.gate .field .req{color:var(--amber);font-weight:400;font-size:.82rem;}
-.gate select{width:100%;max-width:420px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:.75rem .9rem;font-size:1rem;font-family:var(--font);}
-.gate select:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
-.gate .help{color:var(--text-muted);font-size:.85rem;margin-top:.5rem;max-width:420px;min-height:1.2em;}
-.gate-actions{margin-top:1rem;padding-top:1.5rem;border-top:1px solid var(--border);}
-.gate-note{color:var(--text-muted);font-size:.85rem;margin-top:1rem;}
 
 /* Skill focus */
 .skill-focus{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:var(--radius);padding:1.5rem;margin:1.5rem 0;}
@@ -163,7 +143,6 @@ textarea:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px rgba(
 a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:3px;}
 
 /* Grocery Store additions */
-#landing-gate .synopsis{margin-bottom:2.5rem;}
 .story-time{font-family:var(--mono);font-size:.82rem;color:var(--text-muted);letter-spacing:.03em;margin:-1rem 0 2.5rem;}
 .skill-focus p + p{margin-top:.75rem;}
 .feedback-box a{color:inherit;text-decoration:underline;}
@@ -324,7 +303,7 @@ td input[type="checkbox"]:focus-visible{outline:2px solid var(--amber);outline-o
 
   // ── Shared: The Grocery Store (Dinner at Seven) ─────────────────
   var ROOM_KEY='3';
-  var TOTAL=SPRoom.seconds(240,'sp_grocery_mode');
+  var TOTAL=2*60;
 
   function $(id){return document.getElementById(id);}
 
@@ -351,7 +330,7 @@ td input[type="checkbox"]:focus-visible{outline:2px solid var(--amber);outline-o
     if(!s.workDates)s.workDates=[];
     if(s.workDates.indexOf(today)===-1)s.workDates.push(today);
     if(!s.rooms)s.rooms=[];
-    if(!s.screenReader){try{s.screenReader=localStorage.getItem('sp_grocery_screenreader')||'';}catch(e){}}
+    if(!s.screenReader)s.screenReader='';
     return s;
   }
   function saveSess(s){try{localStorage.setItem('sp_grocery_current_session',JSON.stringify(s));}catch(e){}}
@@ -366,11 +345,6 @@ td input[type="checkbox"]:focus-visible{outline:2px solid var(--amber);outline-o
     }catch(e){}
   }
   (function(){try{saveSess(ensureSess());}catch(e){}})();
-
-  // ── Practice vs Challenge: chosen in Room 1. A student who links straight
-  // ── into a later room gets Challenge, the same as the other series.
-  var practiceMode=false;
-  try{practiceMode=localStorage.getItem('sp_grocery_mode')==='practice';}catch(e){}
 
   // ── Narration ─────────────────────────────────────────────────
   var narSpeaking=false,narUtterance=null;
@@ -485,48 +459,31 @@ td input[type="checkbox"]:focus-visible{outline:2px solid var(--amber);outline-o
   var secondsLeft=TOTAL,elapsed=0,interval=null,started=false,complete=false,attempts=0;
   function fmtClock(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
   function fmtElapsed(s){var m=Math.floor(s/60),sec=s%60;if(m===0)return sec+' second'+(sec!==1?'s':'');if(sec===0)return m+' minute'+(m!==1?'s':'');return m+' minute'+(m!==1?'s':'')+' and '+sec+' second'+(sec!==1?'s':'');}
-  function setPracticeDisplay(){
-    var d=$('timer-display');
-    d.classList.remove('warning','critical');
-    d.textContent='No limit';
-    d.setAttribute('aria-label','Practice mode: no time limit');
-  }
   function updateDisplay(){
     var m=Math.floor(secondsLeft/60),s=secondsLeft%60;
     var d=$('timer-display');
     d.textContent=fmtClock(secondsLeft);
-    d.setAttribute('aria-label','Time remaining: '+m+' minutes and '+s+' seconds');
+    d.setAttribute('aria-label','Time remaining: '+fmtElapsed(secondsLeft));
   }
   function initTimerArea(){
-    if(practiceMode){
-      setPracticeDisplay();
-      $('timer-instructions').textContent=ROOM.preStartPractice;
-    }else{
-      updateDisplay();
-      $('timer-instructions').textContent=ROOM.preStartChallenge;
-    }
+    updateDisplay();
+    $('timer-instructions').textContent=ROOM.preStart;
   }
   function startRoomTimer(){
     if(started)return;
     started=true;
     unlockControls('prestart');
-    SPRoom.markStarted('start-timer-btn',practiceMode);
+    SPRoom.markStarted('start-timer-btn');
     var tog=$('sound-toggle');tog.disabled=true;tog.setAttribute('aria-disabled','true');
     sfxStart();
     if(window.speechSynthesis&&narSpeaking)stopNar();
-    if(practiceMode){
-      setPracticeDisplay();
-      $('timer-instructions').textContent=ROOM.startedPractice;
-    }else{
-      $('timer-instructions').textContent=ROOM.startedChallenge;
-    }
+    $('timer-instructions').textContent=ROOM.started;
     if(ROOM.onStart)ROOM.onStart();
-    announce(practiceMode?ROOM.startedPractice:ROOM.startedChallenge,true);
+    announce(ROOM.started,true);
     interval=setInterval(tick,1000);
   }
   $('start-timer-btn').addEventListener('click',startRoomTimer);
   function tick(){
-    if(practiceMode){elapsed++;return;}
     secondsLeft--;elapsed++;
     updateDisplay();
     var m=Math.floor(secondsLeft/60),s=secondsLeft%60;
@@ -539,19 +496,8 @@ td input[type="checkbox"]:focus-visible{outline:2px solid var(--amber);outline-o
   function handleTimeExpired(){
     sfxFail();
     lockControls('timeout');
-    SPRoom.timeUp({title:'Good Effort. The Clock Ran Out',message:ROOM.timeoutText,onPractice:switchToPractice});
+    SPRoom.timeUp({title:'Good Effort. The Clock Ran Out',message:ROOM.timeoutText});
   }
-  // Continue in Practice Mode: keep the student's work and turn off the clock
-  function switchToPractice(){
-    practiceMode=true;
-    hideFeedback();
-    unlockControls('timeout');
-    setPracticeDisplay();
-    $('timer-instructions').textContent='Practice mode: no deadline. Take your time.';
-    interval=setInterval(tick,1000);
-    focusEl($('timer-instructions'));
-  }
-
   function finishRoom(successText){
     if(complete)return;
     complete=true;
@@ -572,11 +518,9 @@ td input[type="checkbox"]:focus-visible{outline:2px solid var(--amber);outline-o
   var LABELS={"keep": "Keep It", "swap": "Swap It", "price": "Ask for a Price Check"};
 
   var ROOM={
-    preStartChallenge:'Look over the flags and the price table if you like. When you are ready, press Start to unlock the decision buttons and start the four minute clock.',
-    preStartPractice:'Look over the flags and the price table if you like. When you are ready, press Start to unlock the decision buttons. Practice mode: no clock.',
-    startedChallenge:'Decision buttons unlocked. Clear all three flags. Four minutes on the clock.',
-    startedPractice:'Decision buttons unlocked. Clear all three flags. Practice mode: no deadline.',
-    timeoutText:'The four minutes ran out before the flags were cleared, but you know how to check a scanner flag better now than when you started.',
+    preStart:'Look over the flags and the price table if you like. When you are ready, choose Start to unlock the decision buttons and start the two minute clock.',
+    started:'Decision buttons unlocked. Clear all three flags. Two minutes on the clock.',
+    timeoutText:'The two minutes ran out before the flags were cleared, but you know how to check a scanner flag better now than when you started.',
     focusOnStart:'flags-heading',
     bridgeText:'The self checkout screen reads: "All three flags are cleared. Your total is $51.48." Priya nods toward the doors: "Pay, pack, and go."'
   };
@@ -640,7 +584,7 @@ td input[type="checkbox"]:focus-visible{outline:2px solid var(--amber);outline-o
   initTimerArea();
 
   // ── Room settings for the shared escape room script ──
-  SPRoom.init({modeKey:'sp_grocery_mode',hintWhere:'below the price table',hints:[
+  SPRoom.init({sessionKey:'sp_grocery_current_session',hintWhere:'below the price table',hints:[
     'Each flag has a link to that item\'s row in the Price Table. Read across the row, then use the Go back link to return to the flag.',
     'Compare “On Mom\'s list” with “Scanned as” first. If they\'re different, choose Swap It. If they match but the shelf price and scanned price are different, choose Ask for a Price Check. If both match, choose Keep It.'
   ]});

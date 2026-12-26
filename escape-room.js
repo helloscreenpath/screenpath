@@ -2,14 +2,14 @@
    Load this file before the room's own script. Each room calls SPRoom.init({...}) with its settings.
 
    Room settings:
-     modeKey    localStorage key for Practice or Challenge, such as 'sp_school_mode'
-     hints      the room's two hints, in screen reader terms with no key names
-     hintWhere  where the Get a Hint button is, such as 'below the Submit button'
+     sessionKey  localStorage key of the escape room's run in progress, such as 'sp_school_current_session'
+     hints       the room's two hints, in screen reader terms with no key names
+     hintWhere   where the Get a Hint button is, such as 'below the Submit button'
 
-   Each room sets its clock with SPRoom.seconds(roomSeconds, modeKey), so Mr. Moy Mode gets half the time.
+   Every room has one version, with a clock. There are no modes, and there is no setup page before Room 1.
 
    House rules this file follows: focus never jumps on its own, no computer voice,
-   both choices when time runs out, results once at the end of an escape room. */
+   Try Again with the same time when the clock runs out, results once at the end of an escape room. */
 (function () {
   'use strict';
   var SP = window.SPRoom = { cfg: {} };
@@ -34,66 +34,33 @@
   SP.localDate = function () { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   function say(msg) { if (typeof window.announce === 'function') window.announce(msg); }
 
-  // ── Modes: Practice (no clock), Challenge (the room's time), Mr. Moy Mode (half the Challenge time) ──
-  var MODE_NAMES = { practice: 'Practice Mode', challenge: 'Challenge Mode', moy: 'Mr. Moy Mode' };
-  var MODE_LABELS = { practice: 'Practice', challenge: 'Challenge', moy: 'Mr. Moy Mode' };
-  function modeOf(key) { try { return localStorage.getItem(key || SP.cfg.modeKey) || 'challenge'; } catch (e) { return 'challenge'; } }
-  SP.modeName = function (key) { return MODE_NAMES[modeOf(key)] || 'Challenge Mode'; };
-  SP.modeLabel = function (key) { return MODE_LABELS[modeOf(key)] || 'Challenge'; };
-  // The room's time limit in seconds for the chosen mode. Call it where the room sets its clock.
-  SP.seconds = function (sec, key) {
-    SP.total = modeOf(key) === 'moy' ? Math.round(sec / 2) : sec;
-    SP.isMoy = modeOf(key) === 'moy';
-    return SP.total;
+  // Pick one item at random, never the same one twice in a row, so Try Again brings something new
+  SP.pick = function (list, name) {
+    var key = 'sp_last_' + name, last = null, i;
+    try { last = sessionStorage.getItem(key); } catch (e) {}
+    do { i = Math.floor(Math.random() * list.length); } while (list.length > 1 && String(i) === last);
+    try { sessionStorage.setItem(key, String(i)); } catch (e) {}
+    return list[i];
   };
-  // In Mr. Moy Mode, the room's own words about its clock are halved: "five minute clock" becomes "two and a half minute clock"
-  var HALF = { three: 'one and a half', four: 'two', five: 'two and a half', six: 'three' };
-  SP.mins = function (text) {
-    if (!SP.isMoy || typeof text !== 'string') return text;
-    return text.replace(/\b(three|four|five|six)( minutes?)\b/gi, function (m, w, rest) {
-      var h = HALF[w.toLowerCase()];
-      return (w[0] === w[0].toUpperCase() ? h[0].toUpperCase() + h.slice(1) : h) + rest;
-    });
-  };
-  function applyMoy() {
-    if (!SP.isMoy) return;
-    // Announcements
-    var orig = window.announce;
-    if (typeof orig === 'function' && !orig._moy) { window.announce = function (msg, p) { return orig(SP.mins(msg), p); }; window.announce._moy = true; }
-    // The clock instructions, now and whenever the room changes them
-    var ins = document.getElementById('timer-instructions');
-    if (ins) {
-      // Halve each new text once: skip the text this function itself just wrote
-      var fix = function () { if (ins.textContent === ins._moyOut) return; var t = SP.mins(ins.textContent); ins._moyOut = t; if (t !== ins.textContent) ins.textContent = t; };
-      fix(); new MutationObserver(fix).observe(ins, { childList: true, characterData: true, subtree: true });
-    }
-    // The clock itself, before Start
-    var d = document.getElementById('timer-display');
-    if (d && /^\d+:\d\d$/.test(d.textContent.trim())) {
-      var m = Math.floor(SP.total / 60), s = SP.total % 60;
-      d.textContent = m + ':' + String(s).padStart(2, '0');
-      d.setAttribute('aria-label', 'Time remaining: ' + m + ' minutes and ' + s + ' seconds');
-    }
-  }
-  // Remember the mode on the escape room's session, so My Progress can show it
-  function recordMode() {
-    var key = SP.cfg.modeKey; if (!key) return;
-    var skey = key.replace(/_mode$/, '_current_session'), today = SP.localDate();
+  // Make sure this escape room has a run in progress. A run begun when the rooms still had modes loses its mode here,
+  // because from now on its clock is the same as everyone's. Finished runs keep theirs in My Progress.
+  function recordStart() {
+    var key = SP.cfg.sessionKey; if (!key) return;
+    var today = SP.localDate();
     try {
-      var sess = JSON.parse(localStorage.getItem(skey) || 'null') ||
-        { startDate: today, workDates: [today], screenReader: localStorage.getItem(key.replace(/_mode$/, '_screenreader')) || '', rooms: [] };
-      sess.mode = modeOf(key);
-      localStorage.setItem(skey, JSON.stringify(sess));
+      var sess = JSON.parse(localStorage.getItem(key) || 'null') || { startDate: today, workDates: [today], screenReader: '', rooms: [] };
+      delete sess.mode;
+      localStorage.setItem(key, JSON.stringify(sess));
     } catch (e) {}
   }
 
   // ── Start: the button stays where it is, so focus stays on it ──
-  SP.markStarted = function (btn, practice) {
+  SP.markStarted = function (btn) {
     if (typeof btn === 'string') btn = document.getElementById(btn);
     if (!btn) return;
     btn.setAttribute('aria-disabled', 'true');
-    btn.textContent = practice ? 'Started: No Time Limit' : 'Started: Clock Running';
-    recordMode();
+    btn.textContent = 'Started: Clock Running';
+    recordStart();
   };
 
   // ── Hints: offered after two misses; they teach the strategy, not the answer ──
@@ -121,8 +88,7 @@
     });
   }
 
-  // ── Time up: Continue in Practice Mode or Try Again in Challenge Mode ──
-  var timeUpOpts = null;
+  // ── Time up: Try Again with the same time, or go to Skill Drills ──
   function timeUpOverlay() {
     var ov = document.getElementById('fail-overlay');
     if (ov) return ov;
@@ -132,43 +98,36 @@
     ov.setAttribute('aria-labelledby', 'fail-heading'); ov.setAttribute('aria-describedby', 'fail-desc');
     ov.innerHTML = '<p class="fail-glitch" aria-hidden="true">Time Is Up</p>' +
       '<h2 id="fail-heading" class="fail-title"></h2><p id="fail-desc" class="fail-message"></p>' +
-      '<div class="fail-buttons"><button type="button" class="btn btn-primary" id="switch-practice">Continue in Practice Mode</button>' +
-      '<button type="button" class="btn btn-secondary" id="retry-challenge"></button></div>';
+      '<div class="fail-buttons"><button type="button" class="btn btn-primary" id="try-again-btn">Try Again</button>' +
+      '<a class="btn btn-secondary" id="skill-drills-link" href="skill-drills.html">Go to Skill Drills</a></div>';
     document.body.appendChild(ov);
-    document.getElementById('switch-practice').addEventListener('click', choosePractice);
-    document.getElementById('retry-challenge').addEventListener('click', SP.retry);
+    document.getElementById('try-again-btn').addEventListener('click', SP.retry);
     ov.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { e.preventDefault(); choosePractice(); return; }
+      if (e.key === 'Escape') { e.preventDefault(); SP.retry(); return; }
       if (e.key !== 'Tab') return;
-      var els = Array.prototype.slice.call(ov.querySelectorAll('button')), first = els[0], last = els[els.length - 1];
+      var els = Array.prototype.slice.call(ov.querySelectorAll('button,a[href]')), first = els[0], last = els[els.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
     return ov;
   }
-  function choosePractice() {
-    var ov = document.getElementById('fail-overlay'); if (ov) ov.classList.remove('active');
-    try { if (SP.cfg.modeKey) localStorage.setItem(SP.cfg.modeKey, 'practice'); } catch (e) {}
-    if (timeUpOpts && typeof timeUpOpts.onPractice === 'function') timeUpOpts.onPractice();
-  }
-  // opts: title, message, onPractice (the room keeps the student's work and turns off its clock)
+  // opts: title, message
   SP.timeUp = function (opts) {
-    timeUpOpts = opts || {};
+    opts = opts || {};
     // Close any open pop-up so the choices can be reached
     Array.prototype.forEach.call(document.querySelectorAll('dialog[open]'), function (d) { d.close(); });
     var ov = timeUpOverlay();
-    document.getElementById('fail-heading').textContent = timeUpOpts.title || 'Good Effort. The Clock Ran Out';
-    var again = 'Try Again in ' + SP.modeName();
-    document.getElementById('retry-challenge').textContent = again;
-    document.getElementById('fail-desc').textContent = SP.mins(timeUpOpts.message || '') +
-      ' Continue in Practice Mode keeps your work and turns off the clock. ' + again + ' starts this room over with a new task and a fresh clock.';
+    document.getElementById('fail-heading').textContent = opts.title || 'Good Effort. The Clock Ran Out';
+    document.getElementById('fail-desc').textContent = (opts.message || '') +
+      ' Try Again starts this room over with the same amount of time. If you want to practice your skills without a clock first, go to Skill Drills.';
     ov.classList.add('active');
-    setTimeout(function () { document.getElementById('switch-practice').focus(); }, 150);
+    // Nothing behind the pop-up can be reached. Try Again loads the room fresh, so this never needs undoing.
+    Array.prototype.forEach.call(document.querySelectorAll('body > nav, body > main, body > footer'), function (el) { el.setAttribute('inert', ''); });
+    setTimeout(function () { document.getElementById('try-again-btn').focus(); }, 150);
   };
   SP.timeUpOpen = function () { var ov = document.getElementById('fail-overlay'); return !!(ov && ov.classList.contains('active')); };
   SP.retry = function () {
-    // Same timed mode as before: Challenge stays Challenge, Mr. Moy Mode stays Mr. Moy Mode
-    try { if (SP.cfg.modeKey && modeOf() !== 'moy') localStorage.setItem(SP.cfg.modeKey, 'challenge'); sessionStorage.setItem('sp_retry_room', '1'); } catch (e) {}
+    try { sessionStorage.setItem('sp_retry_room', '1'); } catch (e) {}
     window.location.reload();
   };
   // After Try Again, land on the room heading so the student can review the new task
@@ -178,9 +137,9 @@
     if (!retry) return;
     window.scrollTo(0, 0);
     setTimeout(function () {
-      var h = document.querySelector('#room-content h1') || document.querySelector('main h1');
+      var h = document.querySelector('main h1');
       window.focusEl(h);
-      say('New attempt in ' + SP.modeName() + '. Review your new task, then press Start when you are ready.');
+      say('New attempt. Review your task, then choose Start when you are ready.');
     }, 400);
   }
 
@@ -223,7 +182,7 @@
     document.getElementById('results-heading').focus();
   };
   // One line per room: "Room 1, The School Office: 2 minutes, 1 attempt, 0 hints"
-  SP.resultLines = function (session, rooms, modeKey, fmt) {
+  SP.resultLines = function (session, rooms, fmt) {
     var lines = [], total = 0;
     rooms.forEach(function (m) {
       var r = session && session.rooms ? session.rooms.find(function (x) { return x.roomKey === m[0]; }) : null;
@@ -234,8 +193,6 @@
       } else lines.push('Room ' + m[0] + ', ' + m[1] + ': Not recorded');
     });
     lines.push('Total time: ' + fmt(total));
-    lines.push('Mode: ' + SP.modeLabel(modeKey));
-    if (session && session.screenReader) lines.push('Screen reader: ' + session.screenReader);
     return lines;
   };
 
@@ -266,39 +223,9 @@
     });
   };
 
-  // ── Setup screen in Room 1: asked at the start of every run, with the last choices filled in ──
-  // True when this page load follows the setup screen itself or Try Again, so the student is not asked twice
-  SP.setupDone = function () {
-    try { return !!(sessionStorage.getItem('sp_setup_msg') || sessionStorage.getItem('sp_retry_room')); } catch (e) { return false; }
-  };
-  // Puts the last choices back in the setup screen. A saved value that is no longer in the list leaves the question empty.
-  SP.fillSetup = function (srSelect, modeSelect, modeKey) {
-    [[srSelect, modeKey.replace(/_mode$/, '_screenreader')], [modeSelect, modeKey]].forEach(function (p) {
-      var v = ''; try { v = localStorage.getItem(p[1]) || ''; } catch (e) {}
-      if (Array.prototype.some.call(p[0].options, function (o) { return o.value === v; })) p[0].value = v;
-    });
-  };
-  // The clock is set when the page loads, so a change to or from Mr. Moy Mode needs a fresh load
-  SP.clockNeedsReload = function (mode) { return (mode === 'moy') !== !!SP.isMoy; };
-  // Reload so the room sets the right clock, then land on the room heading
-  SP.reloadAfterSetup = function (msg) {
-    try { sessionStorage.setItem('sp_setup_msg', msg); } catch (e) {}
-    window.location.reload();
-  };
-  function afterSetup() {
-    var msg = null;
-    try { msg = sessionStorage.getItem('sp_setup_msg'); sessionStorage.removeItem('sp_setup_msg'); } catch (e) {}
-    if (!msg) return;
-    window.scrollTo(0, 0);
-    setTimeout(function () { window.focusEl(document.querySelector('#room-content h1') || document.querySelector('main h1')); say(msg); }, 400);
-  }
-
   SP.init = function (cfg) {
     SP.cfg = cfg || {};
-    if (SP.total == null) SP.isMoy = false;
-    applyMoy();
     setupHints();
     afterRetry();
-    afterSetup();
   };
 })();

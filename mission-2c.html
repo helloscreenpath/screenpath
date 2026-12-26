@@ -100,7 +100,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
   <div class="room-section">
     <h2 id="situation-heading">Where You Are</h2>
     <p id="scene-p1">The hearing screening is behind you now, signed off and on file. <span id="doctor-name-slot">The doctor</span> flips open your chart, and you already know what is coming. Give this doctor one quiet moment and they will read through every year of your old charts out loud, height by height, appointment by appointment, until the whole visit stalls out. Once that starts, there is no cutting it short, you just have to sit through it.</p>
-    <p id="scene-p2">Your growth and vitals history table is already on the screen. Your best move is to speak up before the doctor gets going: offer to help pull up the exact number they are after, so you land on the right visit together instead of drifting through years of old charts. It costs a few seconds to ask, but it saves you the whole ramble, and a few seconds is worth it if it gets you out the door faster. Press the button below to hear which comparison the doctor needs, then find it in the table before the clock runs out.</p>
+    <p id="scene-p2">Your growth and vitals history table is already on the screen. Your best move is to speak up before the doctor gets going: offer to help pull up the exact number they are after, so you land on the right visit together instead of drifting through years of old charts. It costs a few seconds to ask, but it saves you the whole ramble, and a few seconds is worth it if it gets you out the door faster. Choose Start to learn which comparison the doctor needs, then find it in the table before the clock runs out.</p>
 
     <div class="narration-row">
       <button class="narrate-btn" id="narrate-btn" onclick="toggleNarration()" aria-pressed="false" aria-label="Play Scene, hear the situation read aloud">
@@ -128,8 +128,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
         </button>
       </div>
       <p class="sound-note">Sound effects play during the room including timer warnings and feedback on your answer. Turn them off here before starting if you prefer silence.</p>
-      <p class="timer-instructions" id="timer-instructions">Explore the table below first if you like. When you are ready, press the button to get your assigned question and start the five minute clock.</p>
-      <span id="timer-display" aria-live="off" aria-label="Time remaining: 5 minutes 0 seconds">5:00</span>
+      <p class="timer-instructions" id="timer-instructions">Explore the table below first if you like. When you are ready, choose Start to get your assigned question and start the two and a half minute clock.</p>
+      <span id="timer-display" aria-live="off" aria-label="Time remaining: 2 minutes and 30 seconds">2:30</span>
       <div>
         <button class="btn btn-primary" id="start-timer-btn" onclick="startRoomTimer()">Start: Ask for the Question</button>
       </div>
@@ -205,24 +205,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
     }catch(e){}
   })();
 
-  // ── Practice vs Challenge: chosen back in Room 1's gate. If a student ──
-  // ── links straight into this room, sp_doctor_mode is simply absent and ──
-  // ── the room falls back to normal timed Challenge behavior. ─────────────
-  let practiceMode=false;
-  (function(){
-    try{
-      practiceMode=localStorage.getItem('sp_doctor_mode')==='practice';
-      var sr=localStorage.getItem('sp_doctor_screenreader');
-      if(sr){
-        var sess=JSON.parse(localStorage.getItem('sp_doctor_current_session')||'null');
-        if(sess&&!sess.screenReader){
-          sess.screenReader=sr;
-          localStorage.setItem('sp_doctor_current_session',JSON.stringify(sess));
-        }
-      }
-    }catch(e){}
-  })();
-
   const baseVisits=[
     {age:"Infant (Age 1)",baseW:22,baseH:30},
     {age:"Toddler (Age 2)",baseW:29,baseH:35},
@@ -266,7 +248,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
       {target:activeVisits[8].heightNum-activeVisits[0].heightNum,unitLabel:"total inches grown",question:"Compare your Infant (Age 1) visit to your Middle School (Age 11) visit. How many total inches did you grow between those visits?"},
       {target:activeVisits[9].weightNum-activeVisits[6].weightNum,unitLabel:"pounds gained",question:"Compare your 3rd Grade (Age 8) visit to Today's (Age 13) visit. How many pounds did you gain?"}
     ];
-    const selected=promptOptions[Math.floor(Math.random()*promptOptions.length)];
+    const selected=SPRoom.pick(promptOptions,'doctor3');
     currentTargetNum=selected.target;
     selectedQuestionText='The doctor would like to know your growth over time. '+selected.question;
     document.getElementById('input-label-text').textContent='Enter the numeric answer ('+selected.unitLabel+')';
@@ -303,7 +285,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
     if(soundEnabled)sfxPing();
   }
 
-  const TOTAL=SPRoom.seconds(5*60,'sp_doctor_mode');
+  const TOTAL=2*60+30;
   let secondsLeft=TOTAL,elapsed=0,interval=null,started=false,complete=false;
 
   function startRoomTimer(){
@@ -313,23 +295,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
     document.getElementById('target-question-text').textContent=selectedQuestionText;
     document.getElementById('code-input').disabled=false;
     document.getElementById('submit-btn').disabled=false;
-    SPRoom.markStarted('start-timer-btn',practiceMode);
+    SPRoom.markStarted('start-timer-btn');
     const tog=document.getElementById('sound-toggle');tog.disabled=true;tog.setAttribute('aria-disabled','true');
     sfxStart();
-    if(practiceMode){
-      const d=document.getElementById('timer-display');
-      d.textContent='No limit';
-      d.setAttribute('aria-label','Practice mode: no time limit');
-      document.getElementById('timer-instructions').textContent='Question revealed above. Practice mode: no deadline, navigate the table at your own pace.';
-      announce('Your question is revealed above the table. Practice mode: no deadline. Navigate the table to find the answer.');
-    } else {
-      document.getElementById('timer-instructions').textContent='Question revealed above. Navigate the table to find the answer. Five minutes on the clock.';
-      announce('Your question is revealed above the table. Five minutes. Navigate the table to find the answer.');
-    }
+    document.getElementById('timer-instructions').textContent='Question revealed above. Navigate the table to find the answer. Two and a half minutes on the clock.';
+    announce('Your question is revealed above the table. Two and a half minutes. Navigate the table to find the answer.');
     interval=setInterval(tick,1000);
   }
   function tick(){
-    if(practiceMode){elapsed++;return;}
     secondsLeft--;elapsed++;
     updateDisplay();
     const m=Math.floor(secondsLeft/60),s=secondsLeft%60;
@@ -343,29 +316,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
     const m=Math.floor(secondsLeft/60),s=secondsLeft%60;
     const d=document.getElementById('timer-display');
     d.textContent=m+':'+String(s).padStart(2,'0');
-    d.setAttribute('aria-label','Time remaining: '+m+' minutes and '+s+' seconds');
+    d.setAttribute('aria-label','Time remaining: '+fmtElapsed(secondsLeft));
   }
   function fmtElapsed(s){const m=Math.floor(s/60),sec=s%60;if(m===0)return sec+' second'+(sec!==1?'s':'');if(sec===0)return m+' minute'+(m!==1?'s':'');return m+' minute'+(m!==1?'s':'')+' and '+sec+' second'+(sec!==1?'s':'');}
 
   function handleTimeExpired(){
     sfxFail();
     document.getElementById('table-form').querySelectorAll('input,button').forEach(function(el){el.disabled=true;});
-    SPRoom.timeUp({title:'Good Effort. The Clock Ran Out',message:'The five minutes ran out before you found the answer, but you know the table better now than when you started.',onPractice:switchToPractice});
-  }
-
-  function switchToPractice(){
-    try{localStorage.setItem('sp_doctor_mode','practice');}catch(e){}
-    practiceMode=true;
-    const feedback=document.getElementById('feedback-msg');
-    feedback.className='feedback-box';feedback.style.display='';feedback.textContent='';
-    document.getElementById('table-form').querySelectorAll('input,button').forEach(function(el){el.disabled=false;});
-    const d=document.getElementById('timer-display');
-    d.classList.remove('warning','critical');
-    d.textContent='No limit';
-    d.setAttribute('aria-label','Practice mode: no time limit');
-    document.getElementById('timer-instructions').textContent='Practice mode: no deadline. Take your time with the table.';
-    interval=setInterval(tick,1000);
-    focusEl(document.getElementById('timer-instructions'));
+    SPRoom.timeUp({title:'Good Effort. The Clock Ran Out',message:'The two and a half minutes ran out before you found the answer, but you know the table better now than when you started.'});
   }
 
   let narSpeaking=false,narUtterance=null;
@@ -447,7 +405,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
 
 
   // ── Room settings for the shared escape room script ──
-  SPRoom.init({modeKey:'sp_doctor_mode',hintWhere:'below the Submit Growth Answer button',hints:[
+  SPRoom.init({sessionKey:'sp_doctor_current_session',hintWhere:'below the Submit Growth Answer button',hints:[
     'Use your screen reader\'s table commands to move down the first column until you hear the first visit in your question. Then move across that row to the column you need.',
     'Do the same for the second visit, then subtract the smaller number from the larger one. For height, change feet to inches first: one foot is 12 inches.'
   ]});

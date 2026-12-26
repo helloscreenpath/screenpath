@@ -39,20 +39,6 @@ h3{font-size:1.1rem;font-weight:600;color:var(--amber);margin-bottom:1rem;}
 p{margin-bottom:1rem;}
 p:last-child{margin-bottom:0;}
 
-/* Landing gate (pre-start screen reader / mode gate for the whole series) */
-.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:.75rem;}
-#landing-gate h1{margin-bottom:1.1rem;}
-.synopsis{font-size:1.05rem;color:var(--text-muted);max-width:620px;line-height:1.75;margin-bottom:0;}
-.gate{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem 1.75rem 2rem;}
-.gate .field{margin-bottom:1.5rem;}
-.gate .field:last-of-type{margin-bottom:0;}
-.gate .field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:.5rem;color:var(--text);}
-.gate .field .req{color:var(--amber);font-weight:400;font-size:.82rem;}
-.gate select{width:100%;max-width:420px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:.75rem .9rem;font-size:1rem;font-family:var(--font);}
-.gate select:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
-.gate .help{color:var(--text-muted);font-size:.85rem;margin-top:.5rem;max-width:420px;min-height:1.2em;}
-.gate-actions{margin-top:1rem;padding-top:1.5rem;border-top:1px solid var(--border);}
-.gate-note{color:var(--text-muted);font-size:.85rem;margin-top:1rem;}
 
 /* Skill focus */
 
@@ -136,46 +122,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
 <main id="main-content" tabindex="-1">
   <a href="doctors-visit.html" class="back-link">Back to The Doctor's Visit</a>
 
-  <div id="landing-gate">
-    <span class="eyebrow">Escape Rooms</span>
-    <h1>The Doctor's Visit</h1>
-    <p class="synopsis">Check in, get seen, and check out. A visit to the doctor's office told across four rooms, one story, at your own pace.</p>
-
-    <div class="room-section" style="border-bottom:none;">
-      <h2 id="gate-heading">Before you start</h2>
-      <div class="gate">
-        <div class="field">
-          <label for="gate-screen-reader">Screen reader <span class="req">(required)</span></label>
-          <select id="gate-screen-reader" required aria-required="true">
-            <option value="">Choose one&hellip;</option>
-            <option value="JAWS">JAWS</option>
-            <option value="NVDA">NVDA</option>
-            <option value="VoiceOver">VoiceOver</option>
-            <option value="Narrator">Narrator</option>
-            <option value="ChromeVox">ChromeVox</option>
-            <option value="TalkBack">TalkBack</option>
-            <option value="Prefer not to say">Prefer not to say</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="gate-mode">Mode <span class="req">(required)</span></label>
-          <select id="gate-mode" required aria-required="true">
-            <option value="">Choose one&hellip;</option>
-            <option value="practice">Practice: same four rooms, no timer, build confidence</option>
-            <option value="challenge">Challenge: same four rooms, timed, the real test</option>
-            <option value="moy">Mr. Moy Mode: same four rooms, half the time, the hardest test</option>
-          </select>
-          <p class="help" id="gate-mode-help"></p>
-        </div>
-        <div class="gate-actions">
-          <button type="button" id="gate-continue-btn" class="btn btn-primary" disabled aria-describedby="gate-note">Continue to Room 1</button>
-          <p class="gate-note" id="gate-note">Choose a screen reader and a mode above to continue. Both choices apply to all four rooms. You can change them each time you come back to Room 1.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div id="room-content" hidden>
   <div class="room-header">
     <div class="room-meta">
       <p class="room-badge">The Doctor's Visit, Room 1 of 4</p>
@@ -192,7 +138,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
   <div class="room-section">
     <h2 id="situation-heading">Where You Are</h2>
     <p id="scene-p1">It is Friday afternoon and you have big plans with your friends this weekend, maybe even a sleepover. Then you remember: your mom mentioned a doctor's appointment today. The last thing you want is to lose the whole afternoon sitting in a waiting room instead of hanging out with your friends. If you want any chance of making it to your friends on time, you need to move through this checkup fast.</p>
-    <p id="scene-p2">You arrive at the front desk. The receptionist hands you a tablet and says she needs your registration finished now, while she still has an open slot for you. She only has a few minutes before she has to call the next patient in line, and if your form is not done in time, your spot goes to someone else and you wait even longer. Press Start below and your registration details will appear above the form, ready for you to match.</p>
+    <p id="scene-p2">You arrive at the front desk. The receptionist hands you a tablet and says she needs your registration finished now, while she still has an open slot for you. She only has a few minutes before she has to call the next patient in line, and if your form is not done in time, your spot goes to someone else and you wait even longer. Your registration details are just above the form, ready for you to match.</p>
 
     <div class="narration-row">
       <button class="narrate-btn" id="narrate-btn" onclick="toggleNarration()" aria-pressed="false" aria-label="Play Scene, hear the situation read aloud">
@@ -236,8 +182,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
         </button>
       </div>
       <p class="sound-note">Sound effects play during the room including timer warnings and feedback on your answers. Turn them off here before starting if you prefer silence.</p>
-      <p class="timer-instructions" id="timer-instructions">Review your registration details above. When you are ready, press the button below to unlock the form and start the five minute clock.</p>
-      <span id="timer-display" aria-live="off" aria-label="Time remaining: 5 minutes 0 seconds">5:00</span>
+      <p class="timer-instructions" id="timer-instructions">Review your registration details above. When you are ready, choose Start to unlock the form and start the two and a half minute clock.</p>
+      <span id="timer-display" aria-live="off" aria-label="Time remaining: 2 minutes and 30 seconds">2:30</span>
       <div>
         <button class="btn btn-primary" id="start-timer-btn" onclick="startRoomTimer()">Start: Begin the Intake Form</button>
       </div>
@@ -317,7 +263,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
       <a href="mission-2b.html" class="btn btn-primary">Enter Room 2: The Exam Room</a>
     </div>
   </div>
-  </div>
 </main>
 
 <footer><div class="sp-footer"><p><strong>ScreenPath</strong>: free screen reader practice.</p><p>Built by Moises Betancourt for screen reader learners everywhere.</p><div class="sp-actions"><a href="progress.html#privacy">How your results are saved</a></div></div></footer>
@@ -340,81 +285,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
 
   function todayStr(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 
-  // ── Practice vs Challenge: set by the landing gate below ───────
-  let practiceMode=false;
-
-  // ── Landing gate: screen reader and practice or challenge, asked each time Room 1 opens ──
-  (function(){
-    var gate=document.getElementById('landing-gate');
-    var roomContent=document.getElementById('room-content');
-    var srSelect=document.getElementById('gate-screen-reader');
-    var modeSelect=document.getElementById('gate-mode');
-    var continueBtn=document.getElementById('gate-continue-btn');
-    var modeHelp=document.getElementById('gate-mode-help');
-
-    function checkReady(){
-      continueBtn.disabled=!(srSelect.value!==''&&modeSelect.value!=='');
-    }
-    srSelect.addEventListener('change',checkReady);
-    function showModeHelp(){
-      if(modeSelect.value==='practice'){
-        modeHelp.textContent='Practice mode: the timer never starts. You can take as long as you need.';
-      } else if(modeSelect.value==='challenge'){
-        modeHelp.textContent='Challenge mode: Room 1 gives you 5 minutes, Room 2 gives you 3, Room 3 gives you 5, Room 4 gives you 5.';
-      } else if(modeSelect.value==='moy'){
-        modeHelp.textContent='Mr. Moy Mode: half the Challenge time. Room 1 gives you 2 and a half minutes, Room 2 gives you 1 and a half, Room 3 gives you 2 and a half, Room 4 gives you 2 and a half. Can you keep up with Mr. Moy?';
-      } else {
-        modeHelp.textContent='';
-      }
-    }
-    modeSelect.addEventListener('change',function(){
-      checkReady();
-      showModeHelp();
-      if(modeHelp.textContent)announce(modeHelp.textContent);
-    });
-
-    function revealRoomContent(focusHeading){
-      gate.hidden=true;
-      roomContent.hidden=false;
-      if(focusHeading){
-        var h=roomContent.querySelector('h1');
-        if(h){
-          if(!h.hasAttribute('tabindex'))h.setAttribute('tabindex','-1');
-          h.focus({preventScroll:false});
-        }
-        announce('Settings saved. Room 1, The Check-In Desk, is ready.');
-      }
-    }
-
-    continueBtn.addEventListener('click',function(){
-      var sr=srSelect.value,mode=modeSelect.value;
-      if(!sr||!mode)return;
-      try{
-        localStorage.setItem('sp_doctor_screenreader',sr);
-        localStorage.setItem('sp_doctor_mode',mode);
-        var today=todayStr();
-        var sess=JSON.parse(localStorage.getItem('sp_doctor_current_session')||'null')||{startDate:today,workDates:[today],screenReader:'',rooms:[]};
-        sess.screenReader=sr;
-        if(!sess.workDates)sess.workDates=[];
-        if(sess.workDates.indexOf(today)===-1)sess.workDates.push(today);
-        localStorage.setItem('sp_doctor_current_session',JSON.stringify(sess));
-      }catch(e){}
-      if(SPRoom.clockNeedsReload(mode)){SPRoom.reloadAfterSetup('Settings saved. Room 1, The Check-In Desk, is ready.');return;}
-      practiceMode=(mode==='practice');
-      revealRoomContent(true);
-    });
-
-    // Straight after this screen or Try Again, go to the room. Otherwise ask, with the last choices filled in.
-    if(SPRoom.setupDone()){
-      try{practiceMode=(localStorage.getItem('sp_doctor_mode')==='practice');}catch(e){}
-      revealRoomContent(false);
-    } else {
-      SPRoom.fillSetup(srSelect,modeSelect,'sp_doctor_mode');
-      checkReady();
-      showModeHelp();
-    }
-  })();
-
   // ── Patient profiles ───────────────────────────
   // Every patient is 13 on the day of the visit, the same age as the last row of the growth history in Room 3
   function bornOn(monthDay){
@@ -436,7 +306,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
   ];
   let currentTarget=null;
   (function(){
-    currentTarget=patientProfiles[Math.floor(Math.random()*patientProfiles.length)];
+    currentTarget=SPRoom.pick(patientProfiles,'doctor1');
     document.getElementById('profile-file-num').textContent='Patient Record File #'+currentTarget.file;
     document.getElementById('disp-name').textContent=currentTarget.name;
     document.getElementById('disp-dob').textContent=currentTarget.dob;
@@ -511,7 +381,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
   }
 
   // ── Timer ──────────────────────────────────────
-  const TOTAL=SPRoom.seconds(5*60,'sp_doctor_mode');
+  const TOTAL=2*60+30;
   let secondsLeft=TOTAL,elapsed=0,interval=null,started=false,complete=false,attempts=0;
 
   function startRoomTimer(){
@@ -520,24 +390,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
     document.getElementById('personal-fieldset').disabled=false;
     document.getElementById('visit-fieldset').disabled=false;
     document.getElementById('submit-btn').disabled=false;
-    SPRoom.markStarted('start-timer-btn',practiceMode);
+    SPRoom.markStarted('start-timer-btn');
     const tog=document.getElementById('sound-toggle');tog.disabled=true;tog.setAttribute('aria-disabled','true');
     sfxStart();
-    if(practiceMode){
-      const d=document.getElementById('timer-display');
-      d.textContent='No limit';
-      d.setAttribute('aria-label','Practice mode: no time limit');
-      document.getElementById('timer-instructions').textContent='Form unlocked. Practice mode: no deadline. Fill in the edit fields and combo boxes using the details above at your own pace.';
-      announce('Form unlocked. Practice mode: no deadline. Fill in the edit fields and combo boxes using your registration details above.');
-    } else {
-      document.getElementById('timer-instructions').textContent='Form unlocked. Fill in the edit fields and combo boxes using the details above. Five minutes on the clock.';
-      announce('Form unlocked. Five minutes. Fill in the edit fields and combo boxes using your registration details above.');
-    }
+    document.getElementById('timer-instructions').textContent='Form unlocked. Fill in the edit fields and combo boxes using the details above. Two and a half minutes on the clock.';
+    announce('Form unlocked. Two and a half minutes. Fill in the edit fields and combo boxes using your registration details above.');
     interval=setInterval(tick,1000);
   }
 
   function tick(){
-    if(practiceMode){elapsed++;return;}
     secondsLeft--;elapsed++;
     updateDisplay();
     const m=Math.floor(secondsLeft/60),s=secondsLeft%60;
@@ -551,29 +412,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
     const m=Math.floor(secondsLeft/60),s=secondsLeft%60;
     const d=document.getElementById('timer-display');
     d.textContent=m+':'+String(s).padStart(2,'0');
-    d.setAttribute('aria-label','Time remaining: '+m+' minutes and '+s+' seconds');
+    d.setAttribute('aria-label','Time remaining: '+fmtElapsed(secondsLeft));
   }
   function fmtElapsed(s){const m=Math.floor(s/60),sec=s%60;if(m===0)return sec+' second'+(sec!==1?'s':'');if(sec===0)return m+' minute'+(m!==1?'s':'');return m+' minute'+(m!==1?'s':'')+' and '+sec+' second'+(sec!==1?'s':'');}
 
   function handleTimeExpired(){
     sfxFail();
     document.getElementById('clinic-form').querySelectorAll('input,select,button').forEach(function(el){el.disabled=true;});
-    SPRoom.timeUp({title:'Good Effort. The Clock Ran Out',message:'The five minutes ran out before the form was submitted, but you know the fields better now than when you started.',onPractice:switchToPractice});
-  }
-
-  function switchToPractice(){
-    try{localStorage.setItem('sp_doctor_mode','practice');}catch(e){}
-    practiceMode=true;
-    const feedback=document.getElementById('feedback-msg');
-    feedback.className='feedback-box';feedback.style.display='';feedback.textContent='';
-    document.getElementById('clinic-form').querySelectorAll('input,select,button').forEach(function(el){el.disabled=false;});
-    const d=document.getElementById('timer-display');
-    d.classList.remove('warning','critical');
-    d.textContent='No limit';
-    d.setAttribute('aria-label','Practice mode: no time limit');
-    document.getElementById('timer-instructions').textContent='Practice mode: no deadline. Take your time with the intake form.';
-    interval=setInterval(tick,1000);
-    focusEl(document.getElementById('timer-instructions'));
+    SPRoom.timeUp({title:'Good Effort. The Clock Ran Out',message:'The two and a half minutes ran out before the form was submitted, but you know the fields better now than when you started.'});
   }
 
   function stripAccents(str){return str.normalize('NFD').replace(/[̀-ͯ]/g,'');}
@@ -667,7 +513,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
       var today=todayStr();
       var sess=JSON.parse(localStorage.getItem('sp_doctor_current_session')||'null');
       if(!sess){
-        sess={startDate:today,workDates:[today],screenReader:localStorage.getItem('sp_doctor_screenreader')||'',rooms:[]};
+        sess={startDate:today,workDates:[today],screenReader:'',rooms:[]};
         localStorage.setItem('sp_doctor_current_session',JSON.stringify(sess));
       } else {
         if(!sess.workDates)sess.workDates=[];
@@ -678,7 +524,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
 
 
   // ── Room settings for the shared escape room script ──
-  SPRoom.init({modeKey:'sp_doctor_mode',hintWhere:'below the Submit Registration Form button',hints:[
+  SPRoom.init({sessionKey:'sp_doctor_current_session',hintWhere:'below the Submit Registration Form button',hints:[
     'Move through the form one field at a time and listen to each label and field type. For an edit field, type the value exactly as it appears in your registration details.',
     'For a combo box, move through its options with your screen reader until you hear the exact option from your registration details, then select it.'
   ]});
