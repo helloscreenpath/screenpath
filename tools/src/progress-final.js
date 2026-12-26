@@ -1551,7 +1551,8 @@
     // sp_NAME_drill_sessions = [ { date, durationSeconds, incorrectTries, hintsUsed } ]
     var SKILL_DRILLS = [
       { id: 'links-drill', key: 'sp_links_drill_sessions', name: 'Links Drill', skill: 'finding the right link and going back' },
-      { id: 'tables-drill', key: 'sp_tables_drill_sessions', name: 'Tables Drill', skill: 'moving through tables by row and column' }
+      { id: 'tables-drill', key: 'sp_tables_drill_sessions', name: 'Tables Drill', skill: 'moving through tables by row and column' },
+      { id: 'forms-drill', key: 'sp_forms_drill_sessions', name: 'Forms Drill', skill: 'filling in and sending a form' }
     ];
     function renderSkillDrills(){ SKILL_DRILLS.forEach(renderSkillDrill); }
     function loadSkillDrill(drill){ var s = recall(drill.key, []); return Array.isArray(s) ? s : []; }

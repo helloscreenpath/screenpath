@@ -178,7 +178,8 @@ function getMostRecentActivity(){
     {label:'Form Lab',sessionsKeys:['sp_formskills_sessions'],href:'form-lab.html'},
     {label:'Headings Drill',sessionsKeys:['sp_headings_drill_sessions'],href:'headings-drill.html'},
     {label:'Links Drill',sessionsKeys:['sp_links_drill_sessions'],href:'links-drill.html'},
-    {label:'Tables Drill',sessionsKeys:['sp_tables_drill_sessions'],href:'tables-drill.html'}
+    {label:'Tables Drill',sessionsKeys:['sp_tables_drill_sessions'],href:'tables-drill.html'},
+    {label:'Forms Drill',sessionsKeys:['sp_forms_drill_sessions'],href:'forms-drill.html'}
   ];
   gameConfigs.forEach(function(cfg){try{var mostRecent=null;
     cfg.sessionsKeys.forEach(function(k){var arr=JSON.parse(localStorage.getItem(k)||'[]');if(arr.length>0){var last=arr[arr.length-1];if(!mostRecent||new Date(last.date)>new Date(mostRecent))mostRecent=last.date;}});
@@ -257,6 +258,7 @@ sd_body = hero('Activities','Skill Drills',[]) + f"""<div class="main-wrap">
 {item('headings-drill.html','Headings Drill',['Read a school newsletter and track down the answers by moving from heading to heading. The tasks and answers change every round.','Skills practiced: moving by heading and by heading level.'],'headings-drill.svg')}
 {item('links-drill.html','Links Drill',['Visit a school homepage and find the page each task describes, then go back with its number. Some links have clear names, and others only make sense in their sentence.','Skills practiced: moving by link, reading around a link, and going back to the page before.'],'links-drill.svg')}
 {item('tables-drill.html','Tables Drill',['Look up classes, buses, and basketball scores in three school tables. Some answers are in one spot, and others ask you to compare two.','Skills practiced: moving through tables by row and column, and listening for headers.'],'tables-drill.svg')}
+{item('forms-drill.html','Forms Drill',['Check out a library book for a made up student, one field at a time, then send the form. The student and the book change every round.','Skills practiced: edit fields, combo boxes, radio buttons, checkboxes, and submitting forms.'],'forms-drill.svg')}
 </ul>
 <a class="back-link" href="index.html">Back to all activities</a>
 </div>"""
@@ -568,6 +570,7 @@ pg_body = hero('My Progress','Your Learning Journey',
 {pg_series('headings-drill','Headings Drill','Headings Drill')}
 {pg_series('links-drill','Links Drill','Links Drill')}
 {pg_series('tables-drill','Tables Drill','Tables Drill')}
+{pg_series('forms-drill','Forms Drill','Forms Drill')}
 </div>
 <div class="pg-cat narrow" style="margin-left:0;">
 <h2 id="privacy">How your results are saved</h2>
