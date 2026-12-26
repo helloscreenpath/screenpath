@@ -410,17 +410,26 @@ function buildSkillFocusHTML(mode, sr){
   return txt;
 }
 
+// ---- the move in date is always coming up: the first day of the month after next ----
+var MOVE_IN=(function(){
+  var now=new Date(), d=new Date(now.getFullYear(),now.getMonth()+2,1);
+  return {
+    say:d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}),
+    value:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-01'
+  };
+})();
+
 // ---- setup screen, tabs, and timer live in form-lab.js ----
 FL.setup({
   scenario: {
-    intro: 'You are Dorothy Gale. You are 19 and applying for your first apartment. Use these details to fill in the application.',
+    intro: 'You are Dorothy Gale, and you are applying for your first apartment. Use these details to fill in the application.',
     buttonsBefore: ['submit-acc','submit-na'],
     items: [['Full legal name','Dorothy Gale'],['Date of birth','March 14, 2007'],['Phone number','801 555 0187'],['Email address','dorothy.gale@example.com'],
       ['Current street address','1275 North Willow Creek Drive'],['City','Layton'],['State','Utah'],['ZIP code','84041'],
       ['Time at current address','More than 5 years'],['Employer name','MoyCheese'],['Job title','Crew Member'],
       ['Monthly income before taxes','$1,850'],['Time at this job','1 to 3 years'],['Pets','No'],['Smoking','No'],
       ['Emergency contact name','Em Gale'],['Emergency contact phone','801 555 0163'],['Relationship to you','Aunt'],
-      ['Desired move in date','January 1, 2027'],['Lease term','12 months'],['Signature','Type your full legal name']]
+      ['Desired move in date',MOVE_IN.say],['Lease term','12 months'],['Signature','Type your full legal name']]
   },
   skillFocus: buildSkillFocusHTML,
   startAccessible: 'Practice started on the accessible version of the form.',
@@ -566,7 +575,7 @@ var SCENARIO_CHECKS=[
   {label:'Emergency contact name',field:'ecname',expect:'Em Gale'},
   {label:'Emergency contact phone',field:'ecphone',expect:'801 555 0163',type:'digits'},
   {label:'Relationship to you',field:'ecrel',expect:'Aunt'},
-  {label:'Desired move in date',field:'movein',expect:'2027-01-01',type:'date'},
+  {label:'Desired move in date',field:'movein',expect:MOVE_IN.value,type:'date'},
   {label:'Lease term',field:'lease',expect:'12 months'},
   {label:'Signature',field:'signature',expect:'Dorothy Gale'}
 ];

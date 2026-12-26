@@ -40,7 +40,7 @@
     p { margin-bottom:1rem; }
     p:last-child { margin-bottom:0; }
 
-    /* Landing gate: screen reader and practice or challenge, chosen once for all three rooms */
+    /* Landing gate: screen reader and practice or challenge, asked each time Room 1 opens */
     #landing-gate h1 { margin-bottom:1.1rem; }
     .synopsis { font-size:1.05rem; color:var(--text-muted); max-width:620px; line-height:1.75; margin-bottom:0; }
     .gate { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.75rem 1.75rem 2rem; }
@@ -167,7 +167,7 @@
           </div>
           <div class="gate-actions">
             <button type="button" id="gate-continue-btn" class="btn btn-primary" disabled aria-describedby="gate-note">Continue to Room 1</button>
-            <p class="gate-note" id="gate-note">Choose a screen reader and a mode above to continue. Both choices apply to all three rooms, you will not be asked again.</p>
+            <p class="gate-note" id="gate-note">Choose a screen reader and a mode above to continue. Both choices apply to all three rooms. You can change them each time you come back to Room 1.</p>
           </div>
         </div>
       </div>
@@ -337,7 +337,7 @@
     // ── Practice vs Challenge: set by the landing gate below ───────
     let practiceMode = false;
 
-    // ── Landing gate: screen reader and practice or challenge, chosen once for all three rooms ──
+    // ── Landing gate: screen reader and practice or challenge, asked each time Room 1 opens ──
     (function(){
       var gate = document.getElementById('landing-gate');
       var roomContent = document.getElementById('room-content');
@@ -350,8 +350,7 @@
         continueBtn.disabled = !(srSelect.value !== '' && modeSelect.value !== '');
       }
       srSelect.addEventListener('change', checkReady);
-      modeSelect.addEventListener('change', function(){
-        checkReady();
+      function showModeHelp(){
         if(modeSelect.value === 'practice'){
           modeHelp.textContent = 'Practice mode: the timer never starts. You can take as long as you need.';
         } else if(modeSelect.value === 'challenge'){
@@ -361,6 +360,10 @@
         } else {
           modeHelp.textContent = '';
         }
+      }
+      modeSelect.addEventListener('change', function(){
+        checkReady();
+        showModeHelp();
         if(modeHelp.textContent) announce(modeHelp.textContent);
       });
 
@@ -385,20 +388,20 @@
           localStorage.setItem('sp_school_mode', mode);
           updateSessionSR(sr);
         }catch(e){}
-        if(mode === 'moy'){ SPRoom.reloadAfterSetup('Settings saved. Room 1, The School Office, is ready.'); return; }
+        if(SPRoom.clockNeedsReload(mode)){ SPRoom.reloadAfterSetup('Settings saved. Room 1, The School Office, is ready.'); return; }
         practiceMode = (mode === 'practice');
         revealRoomContent(true);
       });
 
-      // If a student already made both choices (e.g. returning to Room 1), skip straight to the room.
-      try{
-        var savedMode = localStorage.getItem('sp_school_mode');
-        var savedSR = localStorage.getItem('sp_school_screenreader');
-        if(savedMode && savedSR){
-          practiceMode = (savedMode === 'practice');
-          revealRoomContent(false);
-        }
-      }catch(e){}
+      // Straight after this screen or Try Again, go to the room. Otherwise ask, with the last choices filled in.
+      if(SPRoom.setupDone()){
+        try{ practiceMode = (localStorage.getItem('sp_school_mode') === 'practice'); }catch(e){}
+        revealRoomContent(false);
+      } else {
+        SPRoom.fillSetup(srSelect, modeSelect, 'sp_school_mode');
+        checkReady();
+        showModeHelp();
+      }
     })();
 
     // ── Targets ────────────────────────────────────

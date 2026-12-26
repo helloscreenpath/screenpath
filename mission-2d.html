@@ -61,6 +61,7 @@ tr:hover td{background:rgba(57,217,138,.05);}
 .date-btn,.slot-btn{background:transparent;border:1px solid var(--green);color:var(--green);font-family:var(--font);font-weight:700;font-size:.9rem;cursor:pointer;padding:.4rem .8rem;border-radius:6px;transition:background .2s,color .2s,transform .1s;width:100%;}
 .date-btn:hover,.date-btn:focus,.slot-btn:hover,.slot-btn:focus{color:#000;background:var(--green);transform:scale(1.02);}
 .date-btn:focus-visible,.slot-btn:focus-visible{outline:3px solid var(--green);outline-offset:2px;}
+.date-btn:disabled,.slot-btn:disabled,.date-btn:disabled:hover,.slot-btn:disabled:hover{background:transparent;color:var(--green);transform:none;cursor:not-allowed;}
 .slot-btn.slot-closed{border-color:var(--border);color:var(--text-muted);}
 .slot-btn.slot-closed:hover,.slot-btn.slot-closed:focus{background:var(--red-dim);color:var(--red);border-color:var(--red);}
 
@@ -152,7 +153,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
         </button>
       </div>
       <p class="sound-note">Sound effects play during the room including timer warnings, booking feedback, and the finish. Turn them off here before starting if you prefer silence.</p>
-      <p class="timer-instructions" id="timer-instructions">Explore the calendar below first if you like. When you are ready, press the button to hear which date to look for and start the five minute clock.</p>
+      <p class="timer-instructions" id="timer-instructions">Read through the calendar below first if you like. Its dates open when the clock starts. When you are ready, choose Start to hear which date to look for and start the five minute clock.</p>
       <span id="timer-display" aria-live="off" aria-label="Time remaining: 5 minutes 0 seconds">5:00</span>
       <div>
         <button class="btn btn-primary" id="start-timer-btn" onclick="startRoomTimer()">Start: Ask the Receptionist</button>
@@ -185,44 +186,44 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
           <tr>
             <td class="cal-empty" aria-hidden="true"></td>
             <td class="cal-empty" aria-hidden="true"></td>
-            <td><button type="button" class="date-btn" onclick="loadTimeSlots(1)" aria-label="September 1, view appointment times">1</button></td>
-            <td><button type="button" class="date-btn" onclick="loadTimeSlots(2)" aria-label="September 2, view appointment times">2</button></td>
-            <td><button type="button" class="date-btn" onclick="loadTimeSlots(3)" aria-label="September 3, view appointment times">3</button></td>
-            <td><button type="button" class="date-btn" onclick="loadTimeSlots(4)" aria-label="September 4, view appointment times">4</button></td>
+            <td><button type="button" class="date-btn" disabled onclick="loadTimeSlots(1)" aria-label="September 1, view appointment times">1</button></td>
+            <td><button type="button" class="date-btn" disabled onclick="loadTimeSlots(2)" aria-label="September 2, view appointment times">2</button></td>
+            <td><button type="button" class="date-btn" disabled onclick="loadTimeSlots(3)" aria-label="September 3, view appointment times">3</button></td>
+            <td><button type="button" class="date-btn" disabled onclick="loadTimeSlots(4)" aria-label="September 4, view appointment times">4</button></td>
             <td class="cal-closed"><span class="cal-daynum">5</span><span class="cal-closed-tag">Closed</span></td>
           </tr>
           <tr>
             <td class="cal-closed"><span class="cal-daynum">6</span><span class="cal-closed-tag">Closed</span></td>
-            <td><button type="button" class="date-btn" onclick="loadTimeSlots(7)" aria-label="September 7, view appointment times">7</button></td>
-            <td><button type="button" class="date-btn" onclick="loadTimeSlots(8)" aria-label="September 8, view appointment times">8</button></td>
-            <td><button type="button" class="date-btn" onclick="loadTimeSlots(9)" aria-label="September 9, view appointment times">9</button></td>
-            <td><button type="button" class="date-btn" onclick="loadTimeSlots(10)" aria-label="September 10, view appointment times">10</button></td>
-            <td><button type="button" class="date-btn" onclick="loadTimeSlots(11)" aria-label="September 11, view appointment times">11</button></td>
+            <td class="cal-closed"><span class="cal-daynum">7</span><span class="cal-closed-tag">Closed</span></td>
+            <td><button type="button" class="date-btn" disabled onclick="loadTimeSlots(8)" aria-label="September 8, view appointment times">8</button></td>
+            <td><button type="button" class="date-btn" disabled onclick="loadTimeSlots(9)" aria-label="September 9, view appointment times">9</button></td>
+            <td><button type="button" class="date-btn" disabled onclick="loadTimeSlots(10)" aria-label="September 10, view appointment times">10</button></td>
+            <td><button type="button" class="date-btn" disabled onclick="loadTimeSlots(11)" aria-label="September 11, view appointment times">11</button></td>
             <td class="cal-closed"><span class="cal-daynum">12</span><span class="cal-closed-tag">Closed</span></td>
           </tr>
           <tr>
             <td class="cal-closed"><span class="cal-daynum">13</span><span class="cal-closed-tag">Closed</span></td>
-            <td><button type="button" class="date-btn" onclick="loadTimeSlots(14)" aria-label="September 14, view appointment times">14</button></td>
-            <td><button type="button" class="date-btn" onclick="loadTimeSlots(15)" aria-label="September 15, view appointment times">15</button></td>
-            <td><button type="button" class="date-btn" onclick="loadTimeSlots(16)" aria-label="September 16, view appointment times">16</button></td>
-            <td><button type="button" class="date-btn" onclick="loadTimeSlots(17)" aria-label="September 17, view appointment times">17</button></td>
-            <td><button type="button" class="date-btn" onclick="loadTimeSlots(18)" aria-label="September 18, view appointment times">18</button></td>
+            <td><button type="button" class="date-btn" disabled onclick="loadTimeSlots(14)" aria-label="September 14, view appointment times">14</button></td>
+            <td><button type="button" class="date-btn" disabled onclick="loadTimeSlots(15)" aria-label="September 15, view appointment times">15</button></td>
+            <td><button type="button" class="date-btn" disabled onclick="loadTimeSlots(16)" aria-label="September 16, view appointment times">16</button></td>
+            <td><button type="button" class="date-btn" disabled onclick="loadTimeSlots(17)" aria-label="September 17, view appointment times">17</button></td>
+            <td><button type="button" class="date-btn" disabled onclick="loadTimeSlots(18)" aria-label="September 18, view appointment times">18</button></td>
             <td class="cal-closed"><span class="cal-daynum">19</span><span class="cal-closed-tag">Closed</span></td>
           </tr>
           <tr>
             <td class="cal-closed"><span class="cal-daynum">20</span><span class="cal-closed-tag">Closed</span></td>
-            <td><button type="button" class="date-btn" onclick="loadTimeSlots(21)" aria-label="September 21, view appointment times">21</button></td>
-            <td><button type="button" class="date-btn" onclick="loadTimeSlots(22)" aria-label="September 22, view appointment times">22</button></td>
-            <td><button type="button" class="date-btn" onclick="loadTimeSlots(23)" aria-label="September 23, view appointment times">23</button></td>
-            <td><button type="button" class="date-btn" onclick="loadTimeSlots(24)" aria-label="September 24, view appointment times">24</button></td>
-            <td><button type="button" class="date-btn" onclick="loadTimeSlots(25)" aria-label="September 25, view appointment times">25</button></td>
+            <td><button type="button" class="date-btn" disabled onclick="loadTimeSlots(21)" aria-label="September 21, view appointment times">21</button></td>
+            <td><button type="button" class="date-btn" disabled onclick="loadTimeSlots(22)" aria-label="September 22, view appointment times">22</button></td>
+            <td><button type="button" class="date-btn" disabled onclick="loadTimeSlots(23)" aria-label="September 23, view appointment times">23</button></td>
+            <td><button type="button" class="date-btn" disabled onclick="loadTimeSlots(24)" aria-label="September 24, view appointment times">24</button></td>
+            <td><button type="button" class="date-btn" disabled onclick="loadTimeSlots(25)" aria-label="September 25, view appointment times">25</button></td>
             <td class="cal-closed"><span class="cal-daynum">26</span><span class="cal-closed-tag">Closed</span></td>
           </tr>
           <tr>
             <td class="cal-closed"><span class="cal-daynum">27</span><span class="cal-closed-tag">Closed</span></td>
-            <td><button type="button" class="date-btn" onclick="loadTimeSlots(28)" aria-label="September 28, view appointment times">28</button></td>
-            <td><button type="button" class="date-btn" onclick="loadTimeSlots(29)" aria-label="September 29, view appointment times">29</button></td>
-            <td><button type="button" class="date-btn" onclick="loadTimeSlots(30)" aria-label="September 30, view appointment times">30</button></td>
+            <td><button type="button" class="date-btn" disabled onclick="loadTimeSlots(28)" aria-label="September 28, view appointment times">28</button></td>
+            <td><button type="button" class="date-btn" disabled onclick="loadTimeSlots(29)" aria-label="September 29, view appointment times">29</button></td>
+            <td><button type="button" class="date-btn" disabled onclick="loadTimeSlots(30)" aria-label="September 30, view appointment times">30</button></td>
             <td class="cal-empty" aria-hidden="true"></td>
             <td class="cal-empty" aria-hidden="true"></td>
             <td class="cal-empty" aria-hidden="true"></td>
@@ -361,7 +362,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
 
   const datePool=[
     {dateNum:3,openTime:"10:15 AM",code:"APT-303"},
-    {dateNum:7,openTime:"9:30 AM",code:"APT-707"},
+    {dateNum:8,openTime:"9:30 AM",code:"APT-808"},
     {dateNum:9,openTime:"1:45 PM",code:"APT-909"},
     {dateNum:14,openTime:"2:15 PM",code:"APT-414"},
     {dateNum:15,openTime:"11:30 AM",code:"APT-515"},
@@ -378,6 +379,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
     currentTargetTime=chosen.openTime;
     currentTargetCode=chosen.code;
   })();
+
+  // The dates, the Book buttons and the code open with the clock, and close if time runs out
+  function setBookingOpen(open){
+    document.querySelectorAll('.date-btn,.slot-btn,#show-code-btn').forEach(function(b){b.disabled=!open;});
+  }
 
   function loadTimeSlots(dayNum){
     selectedDateNum=dayNum;
@@ -477,6 +483,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
     document.getElementById('target-question-text').textContent='Mom leans over and says, "September '+currentTargetDateNum+' is the only opening left. Let\'s get it locked in before it is gone."';
     document.getElementById('code-input').disabled=false;
     document.getElementById('submit-btn').disabled=false;
+    setBookingOpen(true);
     SPRoom.markStarted('start-timer-btn',practiceMode);
     const tog=document.getElementById('sound-toggle');tog.disabled=true;tog.setAttribute('aria-disabled','true');
     sfxStart();
@@ -515,6 +522,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
     var cd=document.getElementById('code-dialog'); if(cd&&cd.open) cd.close();
     sfxFail();
     document.getElementById('confirm-form').querySelectorAll('input,button').forEach(function(el){el.disabled=true;});
+    setBookingOpen(false);
     SPRoom.timeUp({title:'Good Effort. The Clock Ran Out',message:'The five minutes ran out before you booked the appointment, but you know the calendar better now than when you started.',onPractice:switchToPractice});
   }
 
@@ -524,6 +532,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
     const feedback=document.getElementById('feedback-msg');
     feedback.className='feedback-box';feedback.style.display='';feedback.textContent='';
     document.getElementById('confirm-form').querySelectorAll('input,button').forEach(function(el){el.disabled=false;});
+    setBookingOpen(true);
     const d=document.getElementById('timer-display');
     d.classList.remove('warning','critical');
     d.textContent='No limit';
