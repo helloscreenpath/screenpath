@@ -191,7 +191,7 @@
     if (!d) {
       d = document.createElement('dialog');
       d.id = 'results-dialog'; d.className = 'sp-dialog'; d.setAttribute('aria-labelledby', 'results-heading');
-      d.innerHTML = '<p class="results-label" aria-hidden="true">Escape Room Complete</p>' +
+      d.innerHTML = '<p class="results-label" id="results-label" aria-hidden="true">Escape Room Complete</p>' +
         '<h2 id="results-heading" tabindex="-1"></h2><p class="results-sub" id="results-sub"></p>' +
         '<div class="results-rows" id="results-rows"></div>' +
         '<div class="results-btns"><button type="button" class="btn btn-primary" id="res-email-btn">Email Results</button>' +
@@ -202,6 +202,8 @@
       document.getElementById('res-skip-btn').addEventListener('click', function () { d.close(); });
     }
     d._onClose = opts.onClose;
+    // The small label above the heading; games pass their own (default: Escape Room Complete)
+    document.getElementById('results-label').textContent = opts.label || 'Escape Room Complete';
     document.getElementById('results-heading').textContent = opts.heading;
     document.getElementById('results-sub').textContent = opts.sub || 'Your results for every room';
     var rows = document.getElementById('results-rows'); rows.innerHTML = '';
