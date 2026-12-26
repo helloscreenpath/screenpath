@@ -1,4 +1,4 @@
-/* ScreenPath Form Lab: shared styles for every Form Lab activity.
+/* ScreenPath Real Life Forms: shared styles for every Real Life Forms activity.
    Each form loads this file first, then keeps only its own styles inline. */
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}

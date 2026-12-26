@@ -82,11 +82,11 @@ tr.picked{background:var(--green-dim);}
 
 <main id="main-content" tabindex="-1">
 <div class="wrap">
-  <a class="back-link" href="form-lab.html">Back to Form Lab</a>
+  <a class="back-link" href="form-lab.html">Back to Real Life Forms</a>
 
   <!-- ============ SETUP SCREEN ============ -->
   <div id="setup-section">
-    <p class="lead" style="margin-bottom:.25rem;font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);">Form Lab</p>
+    <p class="lead" style="margin-bottom:.25rem;font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);">Real Life Forms</p>
     <h1 id="setup-title">MoyCheese Online Order</h1>
     <p class="lead">Order a meal from MoyCheese, a burger and sandwich restaurant, using its online menu. Pick your food, choose pickup or delivery, add a tip, and check your total before you place the order.</p>
 
@@ -184,7 +184,7 @@ tr.picked{background:var(--green-dim);}
     <div class="modal-actions">
       <button type="button" class="btn primary" id="copy-btn">Copy to Clipboard</button>
       <a href="#" class="btn" id="email-btn">Email My Teacher</a>
-      <a href="form-lab.html" class="btn">Back to Form Lab</a>
+      <a href="form-lab.html" class="btn">Back to Real Life Forms</a>
       <button type="button" class="btn" id="skip-btn">Close</button>
     </div>
   </div>
@@ -483,14 +483,14 @@ function finish(p){
   var sl=document.getElementById('stat-list'); sl.innerHTML='';
   stats.forEach(function(s){ var li=document.createElement('li'); li.innerHTML='<span>'+s[0]+'</span><strong>'+esc(s[1])+'</strong>'; sl.appendChild(li); });
 
-  var lines=['ScreenPath Form Lab Practice','Form: MoyCheese Online Order','Screen reader used: '+FL.state.sr,'Version practiced: '+modeLabel];
+  var lines=['ScreenPath Real Life Forms Practice','Form: MoyCheese Online Order','Screen reader used: '+FL.state.sr,'Version practiced: '+modeLabel];
   if(FL.state.mode!=='accessible') lines.push('Accessible tab checked: '+FL.state.hintViews+' time'+(FL.state.hintViews===1?'':'s')+(FL.state.hintViews?' ('+hintSeconds+' sec total)':''));
   lines.push('Order attempts: '+FL.state.attempts,'Time to complete: '+timeStr,'Order: '+o.items.map(function(i){ return i.qty+' '+i.name; }).join(', '),'Pickup or delivery: '+o.get,'Tip: '+Math.round(o.tipRate*100)+' percent','Total: '+money(o.total)+' (subtotal '+money(o.sub)+', tax '+money(o.tax)+(o.tip?', tip '+money(o.tip):'')+(o.fee?', delivery '+money(o.fee):'')+')','Date: '+new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}));
   lines=lines.concat(FL.matchLines(match));
   document.getElementById('summary-text').value=lines.join('\n');
   FL.showMatch(match);
 
-  var compact=['ScreenPath Form Lab: MoyCheese Online Order','SR: '+FL.state.sr+' | Mode: '+modeLabel+' | Time: '+Math.floor(seconds/60)+':'+(seconds%60<10?'0':'')+(seconds%60)+' | Attempts: '+FL.state.attempts+(FL.state.mode!=='accessible'?' | Hint tab: '+FL.state.hintViews+'x':''),'Items: '+o.count+' | '+o.get+' | Tip '+Math.round(o.tipRate*100)+'% | Total '+money(o.total),'Date: '+new Date().toLocaleDateString('en-US'),'Match: '+match.matched+'/'+match.total+(match.mismatches.length?' (check: '+match.mismatches.map(function(m){ return m.label; }).join(', ')+')':''),'','Talk it over answers:'].join('\n');
+  var compact=['ScreenPath Real Life Forms: MoyCheese Online Order','SR: '+FL.state.sr+' | Mode: '+modeLabel+' | Time: '+Math.floor(seconds/60)+':'+(seconds%60<10?'0':'')+(seconds%60)+' | Attempts: '+FL.state.attempts+(FL.state.mode!=='accessible'?' | Hint tab: '+FL.state.hintViews+'x':''),'Items: '+o.count+' | '+o.get+' | Tip '+Math.round(o.tipRate*100)+'% | Total '+money(o.total),'Date: '+new Date().toLocaleDateString('en-US'),'Match: '+match.matched+'/'+match.total+(match.mismatches.length?' (check: '+match.mismatches.map(function(m){ return m.label; }).join(', ')+')':''),'','Talk it over answers:'].join('\n');
   FL.setEmail('ScreenPath Practice Summary: MoyCheese Online Order', compact);
 
   FL.saveSession({category:'MoyCheese Online Order',elapsedSeconds:seconds,itemCount:o.count,orderTotal:Math.round(o.total*100)/100,fulfillment:o.get,tipPercent:Math.round(o.tipRate*100),matched:match.matched,matchTotal:match.total,mismatchFields:match.mismatches.map(function(m){ return m.label; })});

@@ -52,11 +52,11 @@
 
 <main id="main-content" tabindex="-1">
 <div class="wrap">
-  <a class="back-link" href="form-lab.html">Back to Form Lab</a>
+  <a class="back-link" href="form-lab.html">Back to Real Life Forms</a>
 
   <!-- ============ SETUP SCREEN ============ -->
   <div id="setup-section">
-    <p class="lead" style="margin-bottom:.25rem;font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);">Form Lab</p>
+    <p class="lead" style="margin-bottom:.25rem;font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);">Real Life Forms</p>
     <h1 id="setup-title">Rental Property Application</h1>
     <p class="lead">Practice filling out a realistic rental application with your screen reader. Choose a clean version to build speed and comfort, or a version with real accessibility problems built in on purpose, the same kind you may run into with real forms one day.</p>
 
@@ -385,7 +385,7 @@
     <div class="modal-actions">
       <button type="button" class="btn primary" id="copy-btn">Copy to Clipboard</button>
       <a href="#" class="btn" id="email-btn">Email My Teacher</a>
-      <a href="form-lab.html" class="btn">Back to Form Lab</a>
+      <a href="form-lab.html" class="btn">Back to Real Life Forms</a>
       <button type="button" class="btn" id="skip-btn">Close</button>
     </div>
   </div>
@@ -587,7 +587,7 @@ var TYPE_ORDER=['text','email','tel','date','select','radioGroup','checkbox','te
 
 function buildFullSummary(modeLabel, timeStr, hintSeconds, stats, totalFilled, totalFields, dateStr){
   var lines=[
-    'ScreenPath Form Lab Practice',
+    'ScreenPath Real Life Forms Practice',
     'Form: Rental Property Application',
     'Screen reader used: '+FL.state.sr,
     'Version practiced: '+modeLabel
@@ -610,7 +610,7 @@ function buildCompactSummary(modeLabel, timeShort, hintSeconds, stats, totalFill
   TYPE_ORDER.forEach(function(k){
     if(stats.counts[k]>0){ fieldsParts.push(TYPE_ABBR[k]+' '+stats.filled[k]+'/'+stats.counts[k]); }
   });
-  var line1='ScreenPath Form Lab: Rental Property Application';
+  var line1='ScreenPath Real Life Forms: Rental Property Application';
   var line2='SR: '+FL.state.sr+' | Mode: '+modeLabel+' | Time: '+timeShort+' | Attempts: '+FL.state.attempts;
   if(FL.state.mode!=='accessible'){
     line2+=' | Hint tab: '+FL.state.hintViews+'x ('+hintSeconds+'s)';
@@ -668,7 +668,7 @@ function finishPractice(workingPanel){
   FL.saveSession({ category:'Rental Property Application', elapsedSeconds:seconds, totalFields:totalFields, totalFilled:totalFilled,
     fieldCounts:stats.counts, fieldFilled:stats.filled, matched:match.matched, matchTotal:match.total,
     mismatchFields:match.mismatches.map(function(m){ return m.label; }) });
-  FL.openCompletion('Practice complete. Your summary is ready. Choose copy to clipboard, email your teacher, go back to Form Lab, or close.');
+  FL.openCompletion('Practice complete. Your summary is ready. Choose copy to clipboard, email your teacher, go back to Real Life Forms, or close.');
 }
 </script>
 </body></html>

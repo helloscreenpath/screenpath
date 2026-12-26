@@ -1415,7 +1415,7 @@
 
 
 
-    // ---------- SKILL DRILLS: FORM LAB ----------
+    // ---------- SKILL DRILLS: REAL LIFE FORMS ----------
     // sp_formskills_sessions = [ { category, mode, screenReader, attempts, elapsedSeconds, date,
     //   totalFilled, totalFields (rental) | itemCount, orderTotal, fulfillment (MoyCheese) } ]
     function loadFormLabSessions(){ return recall('sp_formskills_sessions', []) || []; }
@@ -1430,7 +1430,7 @@
       return 'Completed';
     }
     function formLabText(s, n){
-      return ['Skill Drills: Form Lab','Attempt ' + n + ': ' + fmtDate(s.date),'Form: ' + (s.category||'Form'),
+      return ['Skill Drills: Real Life Forms','Attempt ' + n + ': ' + fmtDate(s.date),'Form: ' + (s.category||'Form'),
         'Version: ' + (s.mode||'Accessible'),'Screen reader: ' + (s.screenReader||'Not given'),
         'Submit attempts: ' + (s.attempts!=null?s.attempts:'None'),'Time: ' + fmtTime(s.elapsedSeconds),'Result: ' + formLabResult(s)].join('\n');
     }
@@ -1441,7 +1441,7 @@
       var globalBtns = document.getElementById('form-lab-global-btns');
       if (!sessions.length){
         badge.textContent = 'Not Started'; badge.className = 'series-status status-notstarted';
-        container.innerHTML = '<div class="no-data"><p>You have not filled out a Form Lab form yet. <a href="form-lab.html">Go to Form Lab</a></p></div>';
+        container.innerHTML = '<div class="no-data"><p>You have not filled out one of these forms yet. <a href="form-lab.html">Go to Real Life Forms</a></p></div>';
         globalBtns.style.display = 'none';
         return;
       }
@@ -1449,7 +1449,7 @@
       badge.className = 'series-status status-complete';
       var wrap = document.createElement('div'); wrap.className = 'data-table-wrap';
       var table = document.createElement('table');
-      table.innerHTML = '<caption class="visually-hidden">Form Lab attempts</caption><thead><tr><th scope="col">Attempt</th><th scope="col">Date</th><th scope="col">Form</th><th scope="col">Version</th><th scope="col">Screen reader</th><th scope="col">Time</th><th scope="col">Submit attempts</th><th scope="col">Result</th></tr></thead>';
+      table.innerHTML = '<caption class="visually-hidden">Real Life Forms attempts</caption><thead><tr><th scope="col">Attempt</th><th scope="col">Date</th><th scope="col">Form</th><th scope="col">Version</th><th scope="col">Screen reader</th><th scope="col">Time</th><th scope="col">Submit attempts</th><th scope="col">Result</th></tr></thead>';
       var tb = document.createElement('tbody');
       sessions.forEach(function(s, i){
         var tr = document.createElement('tr');
@@ -1479,9 +1479,9 @@
         copyText(all, document.getElementById('form-lab-copy-all'), 'Copy All Sessions');
       };
       document.getElementById('form-lab-reset').onclick = function(){
-        if (!confirm('This will delete all Form Lab history. This cannot be undone. Are you sure?')) return;
+        if (!confirm('This will delete all Real Life Forms history. This cannot be undone. Are you sure?')) return;
         try { localStorage.removeItem('sp_formskills_sessions'); localStorage.removeItem('sp_moycheese_interview_code'); } catch(e){}
-        renderFormLabHistory(); announce('Progress for Form Lab has been reset.');
+        renderFormLabHistory(); announce('Progress for Real Life Forms has been reset.');
       };
     }
 
