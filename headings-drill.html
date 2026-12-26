@@ -245,7 +245,11 @@ function announce(msg) {
   var el = $('live');
   clearTimeout(liveTimer);
   el.textContent = '';
-  liveTimer = setTimeout(function () { el.textContent = msg; }, 120);
+  liveTimer = setTimeout(function () {
+    el.textContent = msg;
+    // Clear it once it has been spoken, so nobody finds an old message at the top of the page.
+    liveTimer = setTimeout(function () { el.textContent = ''; }, 6000);
+  }, 120);
 }
 function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
 
